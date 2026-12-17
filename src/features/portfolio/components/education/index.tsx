@@ -1,13 +1,13 @@
+import { IndexDisclosure, IndexList } from "@/components/index-list"
+import { DetailBullets } from "@/features/portfolio/components/detail-bullets"
 import {
   Panel,
+  PanelContent,
   PanelHeader,
   PanelTitle,
 } from "@/features/portfolio/components/panel"
 import { PanelTitleCopy } from "@/features/portfolio/components/panel-title-copy"
 import { EDUCATION } from "@/features/portfolio/data/education"
-import type { Education } from "@/features/portfolio/types/education"
-
-import { EducationItem } from "./education-item"
 
 const ID = "education"
 
@@ -21,15 +21,31 @@ export function Education() {
         </PanelTitle>
       </PanelHeader>
 
-      {EDUCATION.map((item) => (
-        <div
-          key={item.id}
-          id={`education-${item.id}`}
-          className="screen-line-bottom scroll-mt-14 p-4 pr-2"
-        >
-          <EducationItem key={item.id} item={item} />
-        </div>
-      ))}
+      <PanelContent>
+        <IndexList lead="10ch">
+          {EDUCATION.map((item) => {
+            const [month, year] = item.period.start.split(".")
+            return (
+              <IndexDisclosure
+                key={item.id}
+                id={`education-${item.id}`}
+                lead={`${year}.${month}`}
+                main={item.school}
+                trail={[item.degree, item.fieldOfStudy]
+                  .filter(Boolean)
+                  .join(" in ")}
+                defaultOpen={item.isExpanded}
+              >
+                <DetailBullets
+                  description={item.description}
+                  listLabel="Skills"
+                  list={item.skills}
+                />
+              </IndexDisclosure>
+            )
+          })}
+        </IndexList>
+      </PanelContent>
     </Panel>
   )
 }

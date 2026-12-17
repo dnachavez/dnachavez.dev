@@ -154,12 +154,14 @@ export function IndexMore({
 
 /** Index row that toggles a detail block aligned under its main column. */
 export function IndexDisclosure({
+  id,
   lead,
   main,
   trail,
   defaultOpen,
   children,
 }: {
+  id?: string
   lead: ReactNode
   main: ReactNode
   trail?: ReactNode
@@ -167,7 +169,7 @@ export function IndexDisclosure({
   children: ReactNode
 }) {
   return (
-    <li>
+    <li id={id} className="scroll-mt-14">
       <details className="group/disclosure" open={defaultOpen}>
         <summary className="index-row">
           <span className="text-faint">

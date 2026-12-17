@@ -1,6 +1,5 @@
-import { Prose } from "@/components/ui/typography"
 import { IndexDisclosure, IndexList, IndexRow } from "@/components/index-list"
-import { Markdown } from "@/components/markdown"
+import { DetailBullets } from "@/features/portfolio/components/detail-bullets"
 import {
   Panel,
   PanelContent,
@@ -72,30 +71,12 @@ function ProjectRow({ project }: { project: Project }) {
       main={project.title}
       defaultOpen={project.isExpanded}
     >
-      <Prose className="prose-sm leading-[1.72] prose-ul:my-0 prose-li:my-1">
-        <div className="plate">
-          <Markdown>{toBullets(project)}</Markdown>
-        </div>
-      </Prose>
+      <DetailBullets
+        description={project.description}
+        listLabel="Stack"
+        list={project.skills}
+        link={project.link}
+      />
     </IndexDisclosure>
   )
-}
-
-function toBullets({ description, skills, link }: Project) {
-  const lines: string[] = []
-  if (description) {
-    lines.push(
-      ...description
-        .split("\n")
-        .filter((line) => line.trim())
-        .map((line) => (line.startsWith("- ") ? line : `- ${line}`))
-    )
-  }
-  if (skills.length > 0) lines.push(`- Stack: ${skills.join(", ")}`)
-  if (link) lines.push(`- Visit: [${displayUrl(link)}](${link})`)
-  return lines.join("\n")
-}
-
-function displayUrl(url: string) {
-  return url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")
 }
