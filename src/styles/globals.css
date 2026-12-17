@@ -688,6 +688,13 @@
     margin: 0 -1ch;
     padding: 0 1ch;
   }
+  summary.index-row {
+    cursor: pointer;
+    list-style: none;
+  }
+  summary.index-row::-webkit-details-marker {
+    display: none;
+  }
   .index-row > * {
     min-width: 0;
   }
@@ -700,17 +707,18 @@
   .index-trail {
     text-align: right;
   }
-  a.index-row:hover,
-  a.index-row:focus-visible {
+  :is(a, summary).index-row:hover,
+  :is(a, summary).index-row:focus-visible {
     background: var(--ink);
     outline: none;
   }
-  a.index-row:hover *,
-  a.index-row:focus-visible * {
-    color: var(--bg);
+  :is(a, summary).index-row:hover *,
+  :is(a, summary).index-row:focus-visible * {
+    /* cells carry a text-* utility, and utilities outrank this layer */
+    color: var(--bg) !important;
   }
-  a.index-row:hover :is(.plate, .plate-inline),
-  a.index-row:focus-visible :is(.plate, .plate-inline) {
+  :is(a, summary).index-row:hover :is(.plate, .plate-inline),
+  :is(a, summary).index-row:focus-visible :is(.plate, .plate-inline) {
     background: transparent;
   }
   @media (max-width: 640px) {
@@ -799,8 +807,8 @@
   }
   .plate,
   .plate-inline,
-  a.index-row:hover,
-  a.index-row:focus-visible,
+  :is(a, summary).index-row:hover,
+  :is(a, summary).index-row:focus-visible,
   .skyline {
     position: relative;
     z-index: 2;
