@@ -4,6 +4,7 @@ import {
   TESTIMONIALS_1,
   TESTIMONIALS_2,
 } from "@/features/portfolio/data/testimonials"
+import type { Testimonial as TestimonialType } from "@/features/portfolio/types/testimonials"
 
 import { Panel, PanelContent, PanelHeader, PanelTitle } from "./panel"
 import { PanelViewAll } from "./panel-view-all"
@@ -22,28 +23,32 @@ export function Testimonials() {
       </PanelHeader>
 
       <PanelContent>
-        <IndexList lead="25ch">
-          {TESTIMONIALS.map((item) => (
-            <IndexDisclosure
-              key={item.url}
-              lead={
-                <span className="whitespace-nowrap">{item.authorName}</span>
-              }
-              main={null}
-              alignDetail="lead"
-              trail={item.authorTagline}
-            >
-              <DetailBullets
-                description={item.quote}
-                link={item.url}
-                linkLabel="Source"
-              />
-            </IndexDisclosure>
-          ))}
-        </IndexList>
+        <TestimonialList items={TESTIMONIALS} />
       </PanelContent>
 
       <PanelViewAll href="/testimonials">Show more</PanelViewAll>
     </Panel>
+  )
+}
+
+export function TestimonialList({ items }: { items: TestimonialType[] }) {
+  return (
+    <IndexList lead="25ch">
+      {items.map((item) => (
+        <IndexDisclosure
+          key={item.url}
+          lead={<span className="whitespace-nowrap">{item.authorName}</span>}
+          main={null}
+          alignDetail="lead"
+          trail={item.authorTagline}
+        >
+          <DetailBullets
+            description={item.quote}
+            link={item.url}
+            linkLabel="Source"
+          />
+        </IndexDisclosure>
+      ))}
+    </IndexList>
   )
 }
