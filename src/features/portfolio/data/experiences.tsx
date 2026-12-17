@@ -21,6 +21,7 @@ export const EXPERIENCES: Experience[] = [
     companyLogo: "/images/companies/aeva.svg",
     companyWebsite: "https://www.aevaai.com",
     location: "Auckland, New Zealand",
+    locationShort: "AKL, NZ",
     locationType: "Remote",
     positions: [
       {
@@ -54,6 +55,7 @@ export const EXPERIENCES: Experience[] = [
     companyLogo: "/images/companies/goteam.webp",
     companyWebsite: "https://go.team",
     location: "Virginia Beach, VA",
+    locationShort: "VB, US",
     locationType: "Remote",
     positions: [
       {
@@ -91,6 +93,7 @@ export const EXPERIENCES: Experience[] = [
     companyName: "Framework",
     companyIcon: <BriefcaseBusinessIcon strokeWidth={1.8} />,
     location: "Cebu City, Philippines",
+    locationShort: "CEB, PH",
     locationType: "Remote",
     positions: [
       {
@@ -122,6 +125,7 @@ export const EXPERIENCES: Experience[] = [
     companyLogo: "/images/companies/tolstoy.svg",
     companyWebsite: "https://www.gotolstoy.com",
     location: "Denver, CO",
+    locationShort: "DEN, US",
     locationType: "Remote",
     positions: [
       {
@@ -163,6 +167,7 @@ export const EXPERIENCES: Experience[] = [
     companyName: "Bilis Delivery",
     companyLogo: "/images/companies/bilis.webp",
     location: "Cebu City, Philippines",
+    locationShort: "CEB, PH",
     locationType: "Remote",
     positions: [
       {
@@ -200,6 +205,7 @@ export const EXPERIENCES: Experience[] = [
     companyLogo: "/images/companies/developkreativity.webp",
     companyWebsite: "https://www.developkreativity.com",
     location: "Cebu City, Philippines",
+    locationShort: "CEB, PH",
     locationType: "Remote",
     positions: [
       {
@@ -241,6 +247,7 @@ export const EXPERIENCES: Experience[] = [
     companyLogo: "/images/companies/uspf.webp",
     companyWebsite: "https://uspf.edu.ph",
     location: "Cebu City, Philippines",
+    locationShort: "CEB, PH",
     locationType: "On-site",
     positions: [
       {
@@ -277,6 +284,7 @@ export const EXPERIENCES: Experience[] = [
     companyLogo: "/images/companies/mytoolz.webp",
     companyWebsite: "https://mytoolz.net",
     location: "Bangladesh",
+    locationShort: "BD",
     locationType: "Remote",
     positions: [
       {

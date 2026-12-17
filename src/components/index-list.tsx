@@ -157,6 +157,7 @@ export function IndexDisclosure({
   id,
   lead,
   main,
+  sub,
   trail,
   defaultOpen,
   children,
@@ -164,6 +165,8 @@ export function IndexDisclosure({
   id?: string
   lead: ReactNode
   main: ReactNode
+  /** Second line under `main`, shown while collapsed too. */
+  sub?: ReactNode
   trail?: ReactNode
   defaultOpen?: boolean
   children: ReactNode
@@ -187,6 +190,11 @@ export function IndexDisclosure({
           {trail && (
             <span className="index-trail index-trail-stack text-faint">
               <span className="plate-inline">{trail}</span>
+            </span>
+          )}
+          {sub && (
+            <span className="col-start-2 col-end-[-1] text-body">
+              <span className="plate-inline">{sub}</span>
             </span>
           )}
         </summary>
