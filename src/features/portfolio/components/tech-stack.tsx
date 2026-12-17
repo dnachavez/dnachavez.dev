@@ -1,9 +1,6 @@
+import { Fragment } from "react"
+
 import { TECH_STACK } from "../data/tech-stack"
-import {
-  getSvgViewBox,
-  TECH_STACK_SPRITE_URL,
-  techStackSymbolId,
-} from "../lib/tech-stack-sprite"
 import type { TechStack as TechStackType } from "../types/tech-stack"
 import { Panel, PanelHeader, PanelTitle } from "./panel"
 import { PanelTitleCopy } from "./panel-title-copy"
@@ -20,72 +17,32 @@ export function TechStack() {
         </PanelTitle>
       </PanelHeader>
 
-      <div className="relative [--badge-height:--spacing(6)] [--col-left-width:--spacing(48)]">
-        <div
-          className="pointer-events-none absolute inset-y-0 left-(--col-left-width) -z-1 w-px bg-[linear-gradient(to_bottom,var(--line)_4px,transparent_2px)] bg-size-[1px_6px] bg-repeat-y max-sm:hidden"
-          aria-hidden
-        />
-
+      <dl className="grid gap-y-2 px-4 pt-3 font-mono text-sm sm:grid-cols-[22ch_minmax(0,1fr)] sm:gap-x-[3ch]">
         {Object.entries(groupByCategory(TECH_STACK)).map(
-          ([category, items], index) => {
-            const categoryId = `${ID}-${category
-              .toLowerCase()
-              .replace(/[^a-z0-9]+/g, "-")
-              .replace(/(^-|-$)/g, "")}`
-
-            return (
-              <div
-                key={category}
-                className="grid items-start gap-y-2 border-b border-line py-4 last:border-none sm:grid-cols-[var(--col-left-width)_1fr]"
-              >
-                <div
-                  id={categoryId}
-                  className="pl-4 text-sm/(--badge-height) text-muted-foreground"
-                >
-                  <span
-                    className="mr-1.5 font-mono text-muted-foreground/50 select-none"
-                    aria-hidden
-                  >
-                    {(index + 1).toString().padStart(2, "0")}
-                  </span>
-                  {category}
-                </div>
-
-                <ul
-                  aria-labelledby={categoryId}
-                  className="flex flex-wrap gap-1.5 px-4"
-                >
-                  {items.map((item) => {
-                    return (
-                      <li key={item.key} className="flex">
-                        <a
-                          href={item.href}
-                          target="_blank"
-                          rel="noopener"
-                          className="tech-badge"
-                        >
-                          {/*
-                            References the shared sprite instead of inlining the
-                            icon's paths on every badge. The viewBox is read from
-                            the icon itself rather than assumed: not every icon
-                            is 24x24, and forcing one distorts the others.
-                          */}
-                          <svg viewBox={getSvgViewBox(item.icon)} aria-hidden>
-                            <use
-                              href={`${TECH_STACK_SPRITE_URL}#${techStackSymbolId(item.key)}`}
-                            />
-                          </svg>
-                          {item.title}
-                        </a>
-                      </li>
-                    )
-                  })}
-                </ul>
-              </div>
-            )
-          }
+          ([category, items]) => (
+            <div key={category} className="contents">
+              <dt className="text-faint max-sm:mt-2">
+                <span className="plate-inline">{category}</span>
+              </dt>
+              <dd className="text-ink">
+                {items.map((item, index) => (
+                  <Fragment key={item.key}>
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener"
+                      className="underline-offset-4 hover:underline"
+                    >
+                      {item.title}
+                    </a>
+                    {index < items.length - 1 && ", "}
+                  </Fragment>
+                ))}
+              </dd>
+            </div>
+          )
         )}
-      </div>
+      </dl>
     </Panel>
   )
 }
