@@ -32,10 +32,10 @@ export function Education() {
                 id={`education-${item.id}`}
                 lead={`${year}.${month}`}
                 main={item.school}
+                sub={program(item)}
                 defaultOpen={item.isExpanded}
               >
                 <DetailBullets
-                  first={program(item)}
                   description={item.description}
                   listLabel="Skills"
                   list={item.skills}
@@ -49,9 +49,8 @@ export function Education() {
   )
 }
 
+/** "Bachelor of Science in Computer Science", or "Senior High School, STEM Strand". */
 function program({ degree, fieldOfStudy }: EducationType) {
-  const strand = fieldOfStudy?.match(/^(.+) Strand$/)?.[1]
-  if (strand) return `Strand: ${strand}`
-  const name = [degree, fieldOfStudy].filter(Boolean).join(" in ")
-  return name ? `Degree: ${name}` : undefined
+  const joiner = fieldOfStudy?.endsWith(" Strand") ? ", " : " in "
+  return [degree, fieldOfStudy].filter(Boolean).join(joiner) || undefined
 }
