@@ -49,8 +49,10 @@ export function Education() {
   )
 }
 
-/** "Bachelor of Science in Computer Science", or "Senior High School, STEM Strand". */
+/** "Bachelor of Science in Computer Science", or "<strand> (SHS)" for senior high school. */
 function program({ degree, fieldOfStudy }: EducationType) {
-  const joiner = fieldOfStudy?.endsWith(" Strand") ? ", " : " in "
-  return [degree, fieldOfStudy].filter(Boolean).join(joiner) || undefined
+  if (degree === "Senior High School" && fieldOfStudy) {
+    return `${fieldOfStudy} (SHS)`
+  }
+  return [degree, fieldOfStudy].filter(Boolean).join(" in ") || undefined
 }

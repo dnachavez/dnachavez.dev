@@ -691,7 +691,7 @@ export const CORPUS_ENTRIES: readonly CorpusEntry[] = [
       "Dumalag Central National High School",
       "dumalag-cnhs",
       "Senior High School",
-      "STEM Strand",
+      "Science, Technology, Engineering, and Mathematics",
       "App Development",
       "Mobile Development",
       "STEM",
@@ -705,7 +705,7 @@ export const CORPUS_ENTRIES: readonly CorpusEntry[] = [
       "graduate",
       "thesis"
     ],
-    "text": "School: Dumalag Central National High School\nDegree: Senior High School, STEM Strand\nPeriod: 08.2020 – 07.2022\nSkills: App Development, Mobile Development, STEM, Prototyping\n\n- Completed Senior High School under the Science, Technology, Engineering, and Mathematics (STEM) strand.\n- Designed and built TrackTrace, a COVID-19 contact-tracing application, earning 3rd Place at the TCS Digital Innovation goIT App Development competition.",
+    "text": "School: Dumalag Central National High School\nDegree: Senior High School, Science, Technology, Engineering, and Mathematics\nPeriod: 08.2020 – 07.2022\nSkills: App Development, Mobile Development, STEM, Prototyping\n\n- Completed Senior High School under the Science, Technology, Engineering, and Mathematics (STEM) strand.\n- Designed and built TrackTrace, a COVID-19 contact-tracing application, earning 3rd Place at the TCS Digital Innovation goIT App Development competition.",
     "question": "What did you study at Dumalag Central National High School?",
     "followUps": [
       "What did you achieve at Dumalag Central National High School?",

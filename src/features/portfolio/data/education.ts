@@ -34,7 +34,7 @@ export const EDUCATION: Education[] = [
     id: "dumalag-cnhs",
     school: "Dumalag Central National High School",
     degree: "Senior High School",
-    fieldOfStudy: "STEM Strand",
+    fieldOfStudy: "Science, Technology, Engineering, and Mathematics",
     period: {
       start: "08.2020",
       end: "07.2022",

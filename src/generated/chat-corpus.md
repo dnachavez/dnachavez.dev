@@ -527,12 +527,12 @@ Skills: AWS, OpenAI, Cloud-Native Architecture, Serverless, AI Agents, IoT, Dist
 - Kind: education
 - Title: Dumalag Central National High School
 - URL: /#education
-- Tokens: ~109
-- Keywords: Dumalag Central National High School, dumalag-cnhs, Senior High School, STEM Strand, App Development, Mobile Development, STEM, Prototyping, school, degree, study, university, education, gpa, graduate, thesis
+- Tokens: ~119
+- Keywords: Dumalag Central National High School, dumalag-cnhs, Senior High School, Science, Technology, Engineering, and Mathematics, App Development, Mobile Development, STEM, Prototyping, school, degree, study, university, education, gpa, graduate, thesis
 - Follow-ups: What did you achieve at Dumalag Central National High School? / What did you study at University of Southern Philippines Foundation? / What did you build for TCS Digital Innovation goIT App Development? / What did you build for DICT REGION VII HACKFORGOV2: Capture-the-Flag?
 
 School: Dumalag Central National High School
-Degree: Senior High School, STEM Strand
+Degree: Senior High School, Science, Technology, Engineering, and Mathematics
 Period: 08.2020 – 07.2022
 Skills: App Development, Mobile Development, STEM, Prototyping
 
