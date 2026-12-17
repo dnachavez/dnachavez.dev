@@ -8,7 +8,11 @@ import { VerifiedIcon } from "./verified-icon"
 
 export function ProfileHeader() {
   return (
-    <div className="flex items-center gap-5 px-4 pt-10">
+    <div
+      // Raised above the backdrop and opaque behind the name, then fading out
+      // to the right so the cloud reaches the empty part of the row.
+      className="relative z-2 flex items-center gap-5 bg-background px-4 pt-10 pb-2 md:bg-transparent md:bg-linear-to-r md:from-background md:from-60% md:to-transparent"
+    >
       <AvatarLightsToggle className="group/avatar-lights-toggle flex shrink-0 rounded-full outline-none">
         <AvatarLights
           className="size-16 ring-border ring-offset-background group-focus-visible/avatar-lights-toggle:ring-1 group-focus-visible/avatar-lights-toggle:ring-offset-2 min-[24rem]:size-16 sm:size-20"

@@ -24,8 +24,10 @@ export function SiteHeader() {
     category: doc.metadata.category,
   }))
 
+  // Not sticky: like jarocki.me, the header sits below a tall band of open
+  // space where the backdrop shows.
   return (
-    <header className="sticky top-0 z-50 max-w-screen overflow-x-clip bg-background/90 px-2 backdrop-blur-sm">
+    <header className="relative z-2 max-w-screen overflow-x-clip px-2 pt-[clamp(32px,9vh,96px)]">
       <div className="mx-auto flex h-(--header-height) items-center gap-4 px-4 group-has-data-[slot=layout-wide]/layout:container md:max-w-3xl">
         <BrandContextMenu>
           <Link
