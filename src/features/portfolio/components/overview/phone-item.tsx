@@ -4,7 +4,6 @@ import { useId } from "react"
 import { copyToClipboardWithEvent } from "@/utils/copy"
 import { decodePhoneNumber, formatPhoneNumber } from "@/utils/string"
 import { useTiks } from "@rexa-developer/tiks/react"
-import { PhoneIcon } from "lucide-react"
 import { useHotkeys } from "react-hotkeys-hook"
 import { toast } from "sonner"
 
@@ -15,7 +14,7 @@ import { CopyButton } from "@/components/copy-button"
 import {
   IntroItem,
   IntroItemContent,
-  IntroItemIcon,
+  IntroItemLabel,
   IntroItemLink,
 } from "./intro-item"
 import { RevealEncodedTextScript } from "./reveal-encoded-text"
@@ -46,11 +45,9 @@ export function PhoneItem({ phoneNumberB64 }: PhoneItemProps) {
 
   return (
     <IntroItem className="group">
-      <IntroItemIcon>
-        <PhoneIcon />
-      </IntroItemIcon>
+      <IntroItemLabel>Phone</IntroItemLabel>
 
-      <IntroItemContent className="flex">
+      <IntroItemContent className="flex items-center">
         <IntroItemLink
           id={id}
           href={isClient ? `tel:${phoneNumberDecoded}` : ""}
@@ -58,26 +55,26 @@ export function PhoneItem({ phoneNumberB64 }: PhoneItemProps) {
         >
           {isClient ? phoneNumberFormatted : ""}
         </IntroItemLink>
+
+        <span className="ml-1 inline-flex translate-y-px opacity-0 transition-opacity ease-out group-hover:opacity-100">
+          <CopyButton
+            className="rounded-md border-none text-muted-foreground [&_svg:not([class*='size-'])]:size-4"
+            variant="ghost"
+            size="icon-xs"
+            text={() => phoneNumberDecoded}
+            onCopySuccess={() => {
+              trackEvent({
+                name: "copy_phone_number",
+                properties: {
+                  method: "button",
+                },
+              })
+            }}
+          />
+        </span>
+
+        <RevealEncodedTextScript id={id} textB64={btoa(phoneNumberFormatted)} />
       </IntroItemContent>
-
-      <div className="-translate-x-3 translate-y-px opacity-0 transition-opacity ease-out group-hover:opacity-100">
-        <CopyButton
-          className="rounded-md border-none text-muted-foreground [&_svg:not([class*='size-'])]:size-4"
-          variant="ghost"
-          size="icon-xs"
-          text={() => phoneNumberDecoded}
-          onCopySuccess={() => {
-            trackEvent({
-              name: "copy_phone_number",
-              properties: {
-                method: "button",
-              },
-            })
-          }}
-        />
-      </div>
-
-      <RevealEncodedTextScript id={id} textB64={btoa(phoneNumberFormatted)} />
     </IntroItem>
   )
 }

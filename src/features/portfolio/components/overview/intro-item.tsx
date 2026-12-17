@@ -7,7 +7,7 @@ export function IntroItem({
   return (
     <div
       className={cn(
-        "flex items-center gap-3 font-mono text-sm text-ink",
+        "grid grid-cols-[12ch_minmax(0,1fr)] items-baseline gap-x-[3ch] font-mono text-sm text-ink max-sm:grid-cols-[10ch_minmax(0,1fr)] max-sm:gap-x-[2ch]",
         className
       )}
       {...props}
@@ -15,19 +15,15 @@ export function IntroItem({
   )
 }
 
-export function IntroItemIcon({
+export function IntroItemLabel({
   className,
+  children,
   ...props
-}: React.ComponentProps<"div">) {
+}: React.ComponentProps<"span">) {
   return (
-    <div
-      className={cn(
-        "flex size-4 shrink-0 items-center justify-center",
-        "[&_svg]:pointer-events-none [&_svg]:text-faint [&_svg:not([class*='size-'])]:size-4",
-        className
-      )}
-      {...props}
-    />
+    <span className={cn("text-faint", className)} {...props}>
+      <span className="plate-inline">{children}</span>
+    </span>
   )
 }
 

@@ -4,7 +4,7 @@ import { useEffect, useId, useState } from "react"
 
 import { InlineScript } from "@/components/inline-script"
 
-import { IntroItem, IntroItemContent, IntroItemIcon } from "./intro-item"
+import { IntroItem, IntroItemContent, IntroItemLabel } from "./intro-item"
 
 export function CurrentLocalTimeItem({ timeZone }: CurrentLocalTimeItemProps) {
   const uid = useId()
@@ -16,16 +16,11 @@ export function CurrentLocalTimeItem({ timeZone }: CurrentLocalTimeItemProps) {
 
   const [timeString, setTimeString] = useState<string>("")
   const [diffText, setDiffText] = useState<string>("")
-  // Deterministic 12:00 for SSR; the inline script corrects it before paint.
-  const [handsPath, setHandsPath] = useState<string>(() =>
-    clockHandsPath(12, 0)
-  )
 
   useEffect(() => {
     const updateTime = () => {
-      const { time, hour, minute, diff } = computeClock(timeZone)
+      const { time, diff } = computeClock(timeZone)
       setTimeString(time)
-      setHandsPath(clockHandsPath(hour, minute))
       setDiffText(diff)
     }
 
@@ -37,21 +32,7 @@ export function CurrentLocalTimeItem({ timeZone }: CurrentLocalTimeItemProps) {
 
   return (
     <IntroItem>
-      <IntroItemIcon>
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden
-        >
-          <circle cx="12" cy="12" r="10" />
-          <path id={ids.hands} d={handsPath} suppressHydrationWarning />
-        </svg>
-      </IntroItemIcon>
+      <IntroItemLabel>Local time</IntroItemLabel>
 
       <IntroItemContent>
         <span id={ids.time} suppressHydrationWarning>

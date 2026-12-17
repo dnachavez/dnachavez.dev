@@ -1,14 +1,6 @@
 import { urlToName } from "@/utils/url"
-import {
-  LinkIcon,
-  MapPinIcon,
-  MarsIcon,
-  NonBinaryIcon,
-  VenusIcon,
-} from "lucide-react"
 
 import { USER } from "@/features/portfolio/data/user"
-import type { User } from "@/features/portfolio/types/user"
 
 import { Panel, PanelContent } from "../panel"
 import { CurrentLocalTimeItem } from "./current-local-time-item"
@@ -16,7 +8,7 @@ import { EmailItem } from "./email-item"
 import {
   IntroItem,
   IntroItemContent,
-  IntroItemIcon,
+  IntroItemLabel,
   IntroItemLink,
 } from "./intro-item"
 import { JobItem } from "./job-item"
@@ -32,7 +24,7 @@ export function Overview() {
        */}
       <h2 className="sr-only">Who is {USER.displayName}?</h2>
 
-      <PanelContent className="grid gap-x-[3ch] gap-y-1 sm:grid-cols-2">
+      <PanelContent className="grid gap-y-0.5">
         {USER.jobs.map((job, index) => {
           return (
             <JobItem
@@ -46,9 +38,7 @@ export function Overview() {
         })}
 
         <IntroItem>
-          <IntroItemIcon>
-            <MapPinIcon />
-          </IntroItemIcon>
+          <IntroItemLabel>Location</IntroItemLabel>
           <IntroItemContent>
             <IntroItemLink
               href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(USER.address)}`}
@@ -66,9 +56,7 @@ export function Overview() {
         <EmailItem emailB64={USER.emailB64} />
 
         <IntroItem>
-          <IntroItemIcon>
-            <LinkIcon />
-          </IntroItemIcon>
+          <IntroItemLabel>Website</IntroItemLabel>
           <IntroItemContent>
             <IntroItemLink
               href={USER.website}
@@ -80,7 +68,7 @@ export function Overview() {
         </IntroItem>
 
         <IntroItem>
-          <IntroItemIcon>{getGenderIcon(USER.gender)}</IntroItemIcon>
+          <IntroItemLabel>Pronouns</IntroItemLabel>
           <IntroItemContent aria-label={`Pronouns: ${USER.pronouns}`}>
             {USER.pronouns}
           </IntroItemContent>
@@ -88,15 +76,4 @@ export function Overview() {
       </PanelContent>
     </Panel>
   )
-}
-
-function getGenderIcon(gender: User["gender"]) {
-  switch (gender) {
-    case "male":
-      return <MarsIcon />
-    case "female":
-      return <VenusIcon />
-    case "non-binary":
-      return <NonBinaryIcon />
-  }
 }
