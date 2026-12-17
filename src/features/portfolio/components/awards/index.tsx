@@ -1,16 +1,15 @@
 import { compareDesc } from "date-fns"
 
-import { CollapsibleList } from "@/components/collapsible-list"
+import { IndexList, IndexRow } from "@/components/index-list"
 import {
   Panel,
+  PanelContent,
   PanelHeader,
   PanelTitle,
   PanelTitleSup,
 } from "@/features/portfolio/components/panel"
 import { PanelTitleCopy } from "@/features/portfolio/components/panel-title-copy"
 import { AWARDS } from "@/features/portfolio/data/awards"
-
-import { AwardItem } from "./award-item"
 
 const SORTED_AWARDS = [...AWARDS].sort((a, b) => {
   return compareDesc(new Date(a.date), new Date(b.date))
@@ -29,12 +28,24 @@ export function Awards() {
         </PanelTitle>
       </PanelHeader>
 
-      <CollapsibleList
-        items={SORTED_AWARDS}
-        max={6}
-        keyExtractor={(item) => item.id}
-        renderItem={(item) => <AwardItem award={item} />}
-      />
+      <PanelContent>
+        <IndexList lead="10ch">
+          {SORTED_AWARDS.map((item) => (
+            <IndexRow
+              key={item.id}
+              href={item.referenceLink}
+              external
+              lead={
+                <time dateTime={item.date}>{item.date.replace("-", ".")}</time>
+              }
+              main={item.title}
+              trail={item.prize}
+              stackTrail
+              clip
+            />
+          ))}
+        </IndexList>
+      </PanelContent>
     </Panel>
   )
 }
