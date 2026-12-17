@@ -40,13 +40,13 @@ export default function HomePage() {
         <div className="mx-auto pb-24 md:max-w-3xl">
           {/*
             Opaque and raised above the backdrop (z-index 1 in globals.css),
-            so the cloud never crosses the profile details.
+            so the cloud never crosses the profile details or the GitHub skyline.
           */}
           <div className="relative z-2 bg-background pb-2">
             <ProfileHeader />
             <Overview />
+            <GitHubContributions />
           </div>
-          <GitHubContributions />
 
           <Hello />
 
