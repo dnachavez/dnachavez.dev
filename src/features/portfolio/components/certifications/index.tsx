@@ -37,8 +37,7 @@ export function Certifications() {
                 </time>
               }
               main={item.title}
-              trail={item.issuer}
-              stackTrail
+              sub={item.issuer}
               clip
             />
           ))}

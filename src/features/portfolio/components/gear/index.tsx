@@ -2,7 +2,6 @@ import { Fragment } from "react"
 
 import {
   Panel,
-  PanelDescription,
   PanelHeader,
   PanelTitle,
   PanelTitleSup,
@@ -22,11 +21,6 @@ export function Gear() {
           <PanelTitleSup>({GEAR.length})</PanelTitleSup>
           <PanelTitleCopy id={ID} />
         </PanelTitle>
-
-        <PanelDescription>
-          The hardware and tools I use to build, create and stay productive — my
-          desk configuration, daily carry.
-        </PanelDescription>
       </PanelHeader>
 
       <dl className="grid gap-y-2 px-4 pt-3 font-mono text-sm sm:grid-cols-[22ch_minmax(0,1fr)] sm:gap-x-[3ch]">

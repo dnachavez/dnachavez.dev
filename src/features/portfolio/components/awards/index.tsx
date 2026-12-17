@@ -52,15 +52,14 @@ function AwardRow({ award }: { award: Award }) {
         external
         lead={date}
         main={award.title}
-        trail={award.prize}
-        stackTrail
+        sub={award.prize}
         clip
       />
     )
   }
 
   return (
-    <IndexDisclosure lead={date} main={award.title} trail={award.prize}>
+    <IndexDisclosure lead={date} main={award.title} sub={award.prize}>
       <AwardDescription>{award.description}</AwardDescription>
     </IndexDisclosure>
   )

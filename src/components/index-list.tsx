@@ -67,6 +67,7 @@ export function IndexRow({
   external,
   lead,
   main,
+  sub,
   trail,
   leadTone = "faint",
   mainTone = "ink",
@@ -78,6 +79,8 @@ export function IndexRow({
   external?: boolean
   lead: ReactNode
   main: ReactNode
+  /** Second line under `main`. */
+  sub?: ReactNode
   trail?: ReactNode
   leadTone?: Tone
   mainTone?: Tone
@@ -97,6 +100,11 @@ export function IndexRow({
           className={cn("index-trail", stackTrail && "index-trail-stack")}
         >
           {trail}
+        </Cell>
+      )}
+      {sub && (
+        <Cell tone="body" className="col-start-2 col-end-[-1]">
+          {sub}
         </Cell>
       )}
     </>
