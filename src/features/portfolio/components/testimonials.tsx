@@ -1,8 +1,5 @@
-import {
-  ExternalLink,
-  IndexDisclosure,
-  IndexList,
-} from "@/components/index-list"
+import { IndexDisclosure, IndexList } from "@/components/index-list"
+import { DetailBullets } from "@/features/portfolio/components/detail-bullets"
 import {
   TESTIMONIALS_1,
   TESTIMONIALS_2,
@@ -25,22 +22,22 @@ export function Testimonials() {
       </PanelHeader>
 
       <PanelContent>
-        <IndexList lead="1ch">
+        <IndexList lead="25ch">
           {TESTIMONIALS.map((item) => (
             <IndexDisclosure
               key={item.url}
-              lead={null}
-              main={item.authorName}
-              sub={item.authorTagline}
+              lead={
+                <span className="whitespace-nowrap">{item.authorName}</span>
+              }
+              main={null}
+              alignDetail="lead"
+              trail={item.authorTagline}
             >
-              <div className="plate space-y-1">
-                <p className="font-serif text-base leading-relaxed text-body">
-                  {item.quote}
-                </p>
-                <ExternalLink href={item.url} className="faint-link">
-                  Source <span aria-hidden>↗</span>
-                </ExternalLink>
-              </div>
+              <DetailBullets
+                description={item.quote}
+                link={item.url}
+                linkLabel="Source"
+              />
             </IndexDisclosure>
           ))}
         </IndexList>

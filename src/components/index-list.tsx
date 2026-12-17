@@ -174,6 +174,7 @@ export function IndexDisclosure({
   sub,
   trail,
   defaultOpen,
+  alignDetail = "main",
   children,
 }: {
   id?: string
@@ -183,6 +184,8 @@ export function IndexDisclosure({
   sub?: ReactNode
   trail?: ReactNode
   defaultOpen?: boolean
+  /** Start the detail under the main column, or under the lead past its marker. */
+  alignDetail?: "main" | "lead"
   children: ReactNode
 }) {
   return (
@@ -214,7 +217,15 @@ export function IndexDisclosure({
         </summary>
 
         <div className="index-row pt-1 pb-3">
-          <div className="col-start-2 col-end-[-1]">{children}</div>
+          <div
+            className={
+              alignDetail === "lead"
+                ? "col-start-1 col-end-[-1] pl-[2ch]"
+                : "col-start-2 col-end-[-1]"
+            }
+          >
+            {children}
+          </div>
         </div>
       </details>
     </li>
