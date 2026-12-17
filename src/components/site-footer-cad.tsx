@@ -3,16 +3,11 @@ import Link from "next/link"
 import { LICENSE, SOURCE_CODE_GITHUB_URL } from "@/config/site"
 import type { BuildInfo } from "@/lib/build-info"
 import { getBuildInfo, getStack } from "@/lib/build-info"
-import { cn } from "@/lib/utils"
 import { BackToTop } from "@/components/back-to-top"
 import { DmcaIcon, GitHubIcon, LinkedInIcon, XIcon } from "@/components/icons"
 import { SiteFooterInteractiveLogotype } from "@/components/site-footer-brand"
 import { getBlogPosts } from "@/features/doc/data/documents"
 import { SOCIAL } from "@/features/portfolio/data/social-links"
-
-// Imported here rather than through `@/config/site`, which client components
-// pull in, to keep the manifest out of client bundles.
-import packageJson from "../../package.json"
 
 const INSPIRED_BY = [
   "Bartosz Jarocki",
@@ -33,8 +28,6 @@ const OPENPANEL_URL =
 // would read `dnachavez.localhost` in dev.
 const SITE_TITLE = "dnachavez.dev"
 
-const SITE_SUBTITLE = packageJson.description
-
 /** Footer laid out as the title block of a technical drawing. */
 export function SiteFooterCad() {
   const xLink = SOCIAL.x
@@ -53,14 +46,7 @@ export function SiteFooterCad() {
         </div>
 
         <div className="relative">
-          <div className="screen-line-bottom flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-4 py-3 font-mono text-sm">
-            <span className="font-pixel text-base leading-none">
-              {SITE_TITLE}
-            </span>
-            <span className="text-faint">{SITE_SUBTITLE}</span>
-          </div>
-
-          <dl className="grid grid-cols-2 gap-px border-y border-rule bg-rule font-mono md:grid-cols-4">
+          <dl className="flex flex-col gap-0.5 px-4 font-mono text-sm">
             <Field label="Crafted by">
               <a
                 className="link-underline"
@@ -112,7 +98,7 @@ export function SiteFooterCad() {
 
             <Field label="Typeface">Geist Mono, Geist Pixel</Field>
 
-            <Field className="col-span-2" label="Stack">
+            <Field label="Stack">
               <ul className="flex flex-col gap-0.5">
                 {stack.map((entry) => (
                   <li key={entry}>{entry}</li>
@@ -120,7 +106,7 @@ export function SiteFooterCad() {
               </ul>
             </Field>
 
-            <Field className="col-span-2" label="Analytics">
+            <Field label="Analytics">
               <ul className="flex flex-col gap-0.5">
                 <li>
                   <a
@@ -136,15 +122,10 @@ export function SiteFooterCad() {
               </ul>
             </Field>
 
-            <Field className="col-span-2 md:col-span-4" label="Inspired by">
-              {/*
-                Cancelling the cell padding and repeating the parent's column
-                count and gap lands these columns on the same grid lines as the
-                cells above, rather than dividing the padded width.
-              */}
-              <ol className="-mx-4 grid grid-cols-2 gap-x-px gap-y-0.5 md:grid-cols-4">
+            <Field label="Inspired by">
+              <ol className="flex flex-col gap-0.5">
                 {INSPIRED_BY.map((name, index) => (
-                  <li className="flex gap-2 px-4" key={name}>
+                  <li className="flex gap-2" key={name}>
                     {/* Hidden: the list element already conveys the position. */}
                     <span
                       className="font-mono text-muted-foreground/80"
@@ -268,23 +249,16 @@ function Separator() {
 }
 
 function Field({
-  className,
   label,
   children,
 }: {
-  className?: string
   label: string
   children: React.ReactNode
 }) {
   return (
-    <div
-      className={cn(
-        "flex min-w-0 flex-col gap-1 bg-background px-4 py-3",
-        className
-      )}
-    >
-      <dt className="text-xs text-faint">{label}</dt>
-      <dd className="text-sm">{children}</dd>
+    <div className="grid grid-cols-[12ch_minmax(0,1fr)] items-baseline gap-x-[3ch] max-sm:grid-cols-[10ch_minmax(0,1fr)] max-sm:gap-x-[2ch]">
+      <dt className="text-faint">{label}</dt>
+      <dd className="min-w-0 text-ink">{children}</dd>
     </div>
   )
 }
