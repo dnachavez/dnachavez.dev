@@ -6,7 +6,10 @@ export function IntroItem({
 }: React.ComponentProps<"div">) {
   return (
     <div
-      className={cn("flex items-center gap-4 font-mono text-sm", className)}
+      className={cn(
+        "flex items-center gap-3 font-mono text-sm text-ink",
+        className
+      )}
       {...props}
     />
   )
@@ -19,8 +22,8 @@ export function IntroItemIcon({
   return (
     <div
       className={cn(
-        "flex size-6 shrink-0 items-center justify-center rounded-md border border-muted-foreground/15 bg-muted ring-1 ring-line ring-offset-1 ring-offset-background",
-        "[&_svg]:pointer-events-none [&_svg]:text-muted-foreground [&_svg:not([class*='size-'])]:size-4",
+        "flex size-4 shrink-0 items-center justify-center",
+        "[&_svg]:pointer-events-none [&_svg]:text-faint [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}
@@ -41,7 +44,7 @@ export function IntroItemLink({
 }: React.ComponentProps<"a">) {
   return (
     <a
-      className={cn("link", className)}
+      className={cn("text-link", className)}
       target="_blank"
       rel="noopener"
       {...props}

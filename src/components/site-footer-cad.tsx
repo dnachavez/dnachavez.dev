@@ -5,7 +5,6 @@ import type { BuildInfo } from "@/lib/build-info"
 import { getBuildInfo, getStack } from "@/lib/build-info"
 import { cn } from "@/lib/utils"
 import { BackToTop } from "@/components/back-to-top"
-import { ChanhDaiMark } from "@/components/chanhdai-mark"
 import { DmcaIcon, GitHubIcon, LinkedInIcon, XIcon } from "@/components/icons"
 import { SiteFooterInteractiveLogotype } from "@/components/site-footer-brand"
 import { getBlogPosts } from "@/features/doc/data/documents"
@@ -16,6 +15,7 @@ import { SOCIAL } from "@/features/portfolio/data/social-links"
 import packageJson from "../../package.json"
 
 const INSPIRED_BY = [
+  "Bartosz Jarocki",
   "Chánh Đại",
   "Tailwind CSS",
   "shadcn/ui",
@@ -48,19 +48,19 @@ export function SiteFooterCad() {
   return (
     <footer className="max-w-screen overflow-x-clip px-2">
       <div className="mx-auto border-x border-line group-has-data-[slot=layout-wide]/layout:container md:max-w-3xl">
-        <div className="screen-line-top screen-line-bottom after:z-1 after:bg-border">
+        <div className="screen-line-bottom screen-line-top after:z-1 after:bg-border">
           <div className="stripe-divider h-12" />
         </div>
 
         <div className="relative">
           <div className="screen-line-bottom flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-4 py-3 font-mono text-sm">
-            <span className="font-medium">{SITE_TITLE}</span>
-            <span className="font-sans text-muted-foreground">
-              {SITE_SUBTITLE}
+            <span className="font-pixel text-base leading-none">
+              {SITE_TITLE}
             </span>
+            <span className="text-faint">{SITE_SUBTITLE}</span>
           </div>
 
-          <dl className="grid grid-cols-2 gap-px bg-line font-mono md:grid-cols-4">
+          <dl className="grid grid-cols-2 gap-px border-y border-rule bg-rule font-mono md:grid-cols-4">
             <Field label="Crafted by">
               <a
                 className="link-underline"
@@ -110,7 +110,7 @@ export function SiteFooterCad() {
               </a>
             </Field>
 
-            <Field label="Typeface">Geist</Field>
+            <Field label="Typeface">Geist Mono, Geist Pixel</Field>
 
             <Field className="col-span-2" label="Stack">
               <ul className="flex flex-col gap-0.5">
@@ -142,7 +142,7 @@ export function SiteFooterCad() {
                 count and gap lands these columns on the same grid lines as the
                 cells above, rather than dividing the padded width.
               */}
-              <ol className="-mx-4 grid grid-cols-2 gap-x-px gap-y-0.5 font-sans md:grid-cols-4">
+              <ol className="-mx-4 grid grid-cols-2 gap-x-px gap-y-0.5 md:grid-cols-4">
                 {INSPIRED_BY.map((name, index) => (
                   <li className="flex gap-2 px-4" key={name}>
                     {/* Hidden: the list element already conveys the position. */}
@@ -162,9 +162,12 @@ export function SiteFooterCad() {
 
         <div className="screen-line-top h-4" />
 
-        <div className="screen-line-top screen-line-bottom flex items-center gap-2 px-4 py-3 text-muted-foreground sm:gap-3">
-          <Link href="/" className="mr-auto text-foreground">
-            <ChanhDaiMark className="h-4" />
+        <div className="screen-line-bottom screen-line-top flex items-center gap-2 px-4 py-3 text-muted-foreground sm:gap-3">
+          <Link
+            href="/"
+            className="mr-auto font-pixel text-base leading-none text-ink"
+          >
+            {SITE_TITLE}
           </Link>
 
           <a
@@ -280,9 +283,7 @@ function Field({
         className
       )}
     >
-      <dt className="text-[0.625rem]/4 font-medium tracking-wider text-muted-foreground uppercase">
-        {label}
-      </dt>
+      <dt className="text-xs text-faint">{label}</dt>
       <dd className="text-sm">{children}</dd>
     </div>
   )

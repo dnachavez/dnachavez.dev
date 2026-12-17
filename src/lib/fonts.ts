@@ -1,5 +1,6 @@
 import { IBM_Plex_Serif } from "next/font/google"
 import { GeistMono } from "geist/font/mono"
+import { GeistPixelSquare } from "geist/font/pixel"
 import { GeistSans } from "geist/font/sans"
 
 import { cn } from "@/lib/utils"
@@ -40,6 +41,7 @@ export const fontVariables = cn(
   fontSans.variable,
   fontMono.variable,
   fontSerif.variable,
+  GeistPixelSquare.variable,
   "[--font-sans:var(--font-geist-sans)]",
   "[--font-mono:var(--font-geist-mono)]"
 )

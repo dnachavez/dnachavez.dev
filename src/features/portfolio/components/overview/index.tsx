@@ -24,7 +24,7 @@ import { PhoneItem } from "./phone-item"
 
 export function Overview() {
   return (
-    <Panel className="screen-line-bottom-none">
+    <Panel className="pt-8 first:pt-8">
       {/*
         Question-shaped rather than a label ("Overview") because it is invisible
         to readers anyway, and a question is the shape AI search extracts
@@ -32,7 +32,7 @@ export function Overview() {
        */}
       <h2 className="sr-only">Who is {USER.displayName}?</h2>
 
-      <PanelContent className="grid gap-x-4 gap-y-2.5 sm:grid-cols-2">
+      <PanelContent className="grid gap-x-[3ch] gap-y-1 sm:grid-cols-2">
         {USER.jobs.map((job, index) => {
           return (
             <JobItem
@@ -86,8 +86,6 @@ export function Overview() {
           </IntroItemContent>
         </IntroItem>
       </PanelContent>
-
-      <div className="pointer-events-none absolute top-px bottom-0 left-1/2 -z-1 w-px -translate-x-2.25 bg-[linear-gradient(to_bottom,var(--line)_4px,transparent_2px)] bg-size-[1px_6px] bg-repeat-y max-sm:hidden" />
     </Panel>
   )
 }

@@ -22,6 +22,12 @@
 }
 
 @theme inline {
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-body: var(--body);
+  --color-faint: var(--faint);
+  --color-rule: var(--rule);
+  --color-wash: var(--wash);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-primary: var(--primary);
@@ -57,6 +63,9 @@
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
   --font-serif: var(--font-serif);
+  --font-pixel:
+    var(--font-geist-pixel-square), var(--font-geist-mono), ui-monospace,
+    monospace;
   --font-heading: var(--font-sans);
 
   --default-mono-font-feature-settings: "ss11" 1, "zero" 1, "tnum" 1;
@@ -136,36 +145,25 @@
   @apply underline decoration-current/30 decoration-1 underline-offset-3 transition-colors hover:decoration-current;
 }
 
+/*
+ * The full-bleed rules, dashed rules and stripe bands of the old grid-paper
+ * layout. Kept as no-op utilities so the many call sites stay valid while the
+ * page reads as a plain column.
+ */
 @utility screen-line-top {
   @apply relative;
-  &:before {
-    content: "";
-    @apply absolute top-0 left-[-100vw] -z-1 h-px w-[200vw] bg-line;
-  }
 }
 
 @utility screen-line-bottom {
   @apply relative;
-  &:after {
-    content: "";
-    @apply absolute bottom-0 left-[-100vw] -z-1 h-px w-[200vw] bg-line;
-  }
 }
 
 @utility screen-dashed-line-top {
-  @apply screen-line-top;
-  &:before {
-    content: "";
-    @apply bg-inherit bg-[linear-gradient(to_right,var(--line)_4px,transparent_2px)] bg-size-[6px_1px] bg-repeat-x;
-  }
+  @apply relative;
 }
 
 @utility screen-dashed-line-bottom {
-  @apply screen-line-bottom;
-  &:after {
-    content: "";
-    @apply bg-inherit bg-[linear-gradient(to_right,var(--line)_4px,transparent_2px)] bg-size-[6px_1px] bg-repeat-x;
-  }
+  @apply relative;
 }
 
 @utility screen-line-top-none {
@@ -177,16 +175,12 @@
 }
 
 @utility diagonal-stripes {
-  @apply [--pattern-foreground:var(--color-line)]/56;
+  @apply [--pattern-foreground:var(--color-rule)]/56;
   @apply bg-[repeating-linear-gradient(315deg,var(--pattern-foreground)_0,var(--pattern-foreground)_1px,transparent_0,transparent_50%)] bg-size-[10px_10px];
 }
 
 @utility stripe-divider {
   @apply relative h-8;
-  &:before {
-    content: "";
-    @apply absolute left-[-100vw] -z-1 h-full w-[200vw] diagonal-stripes;
-  }
 }
 
 @utility step {
@@ -235,61 +229,67 @@
 }
 
 :root {
-  /* white */
-  --background: oklch(1 0 0);
+  /* Ink-on-paper palette after jarocki.me; the shadcn tokens below resolve to it. */
+  --bg: oklch(98.4% 0.0025 95);
+  --ink: oklch(21% 0.006 70);
+  --body: oklch(40% 0.006 70);
+  --faint: oklch(54% 0.005 70);
+  --rule: oklch(91% 0.004 80);
+  --wash: oklch(95.6% 0.004 85);
+
+  --background: var(--bg);
+
+  --foreground: var(--ink);
 
   /* zinc-950 */
-  --foreground: oklch(0.141 0.005 285.823);
-
-  /* zinc-950 */
-  --primary: oklch(0.141 0.005 285.823);
+  --primary: var(--ink);
 
   /* zinc-50 */
-  --primary-foreground: oklch(0.985 0 0);
+  --primary-foreground: var(--bg);
 
   /* zinc-100 */
-  --secondary: oklch(0.967 0.001 286.375);
+  --secondary: var(--wash);
 
   /* zinc-950 */
-  --secondary-foreground: oklch(0.141 0.005 285.823);
+  --secondary-foreground: var(--ink);
 
   /* zinc-100 */
-  --muted: oklch(0.967 0.001 286.375);
+  --muted: var(--wash);
 
   /* zinc-500 */
-  --muted-foreground: oklch(0.552 0.016 285.938);
+  --muted-foreground: var(--faint);
 
   /* white */
-  --card: oklch(1 0 0);
+  --card: var(--bg);
 
   /* zinc-950 */
-  --card-foreground: oklch(0.141 0.005 285.823);
+  --card-foreground: var(--ink);
 
   /* white */
-  --popover: oklch(1 0 0);
+  --popover: var(--bg);
 
   /* zinc-950 */
-  --popover-foreground: oklch(0.141 0.005 285.823);
+  --popover-foreground: var(--ink);
 
   /* zinc-100 */
-  --accent: oklch(0.967 0.001 286.375);
+  --accent: var(--wash);
 
   --accent-muted: color-mix(in oklab, var(--accent) 50%, transparent);
 
   /* zinc-900 */
-  --accent-foreground: oklch(0.21 0.006 285.885);
+  --accent-foreground: var(--ink);
 
   /* zinc-200 */
-  --border: oklch(0.92 0.004 286.32);
+  --border: var(--rule);
 
-  /* color-mix */
-  --line: color-mix(in oklab, var(--border) 64%, var(--background));
+  /* The old layout's frame borders; transparent so the column reads unframed. */
+  --line: transparent;
 
   /* zinc-200 */
-  --input: oklch(0.92 0.004 286.32);
+  --input: var(--rule);
 
   /* zinc-400 */
-  --ring: oklch(0.705 0.015 286.067);
+  --ring: var(--faint);
 
   --info: oklch(0.67 0.17 244.98);
 
@@ -300,13 +300,13 @@
   --destructive: oklch(0.577 0.245 27.325);
 
   /* blue-700 */
-  --link: oklch(0.488 0.243 264.376);
+  --link: var(--ink);
 
   /* zinc-50 */
-  --surface: oklch(0.985 0 0);
+  --surface: var(--wash);
 
   /* zinc-950 */
-  --surface-foreground: oklch(0.141 0.005 285.823);
+  --surface-foreground: var(--ink);
 
   --code: var(--background);
   --code-foreground: var(--foreground);
@@ -314,10 +314,10 @@
   --code-highlight: oklch(0.49 0.18 257.61 / 0.06);
 
   /* zinc-950 */
-  --selection: oklch(0.141 0.005 285.823);
+  --selection: var(--ink);
 
   /* zinc-50 */
-  --selection-foreground: oklch(0.985 0 0);
+  --selection-foreground: var(--bg);
 
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.141 0.005 285.823);
@@ -397,59 +397,64 @@
 }
 
 .dark {
-  /* zinc-950 */
-  --background: oklch(0.141 0.005 285.823);
+  --bg: oklch(15.5% 0.004 70);
+  --ink: oklch(94% 0.004 80);
+  --body: oklch(76% 0.004 80);
+  --faint: oklch(60% 0.004 80);
+  --rule: oklch(27% 0.004 70);
+  --wash: oklch(20% 0.004 70);
+
+  --background: var(--bg);
+
+  --foreground: var(--ink);
 
   /* zinc-50 */
-  --foreground: oklch(0.985 0 0);
-
-  /* zinc-50 */
-  --primary: oklch(0.985 0 0);
+  --primary: var(--ink);
 
   /* zinc-950 */
-  --primary-foreground: oklch(0.141 0.005 285.823);
+  --primary-foreground: var(--bg);
 
   /* zinc-800 */
-  --secondary: oklch(0.274 0.006 286.033);
+  --secondary: var(--wash);
 
   /* zinc-50 */
-  --secondary-foreground: oklch(0.985 0 0);
+  --secondary-foreground: var(--ink);
 
   /* zinc-800 */
-  --muted: oklch(0.274 0.006 286.033);
+  --muted: var(--wash);
 
   /* zinc-400 */
-  --muted-foreground: oklch(0.705 0.015 286.067);
+  --muted-foreground: var(--faint);
 
   /* zinc-900 */
-  --card: oklch(0.21 0.006 285.885);
+  --card: var(--bg);
 
   /* zinc-50 */
-  --card-foreground: oklch(0.985 0 0);
+  --card-foreground: var(--ink);
 
   /* zinc-900 */
-  --popover: oklch(0.21 0.006 285.885);
+  --popover: var(--bg);
 
   /* zinc-50 */
-  --popover-foreground: oklch(0.985 0 0);
+  --popover-foreground: var(--ink);
 
   /* zinc-800 */
-  --accent: oklch(0.274 0.006 286.033);
+  --accent: var(--wash);
 
   --accent-muted: color-mix(in oklab, var(--accent) 20%, transparent);
 
   /* zinc-50 */
-  --accent-foreground: oklch(0.985 0 0);
+  --accent-foreground: var(--ink);
 
   /* zinc-800 */
-  --border: oklch(0.274 0.006 286.033);
+  --border: var(--rule);
 
   /* --line: color-mix(in oklab, var(--border) 64%, var(--background)); */
 
-  --input: lab(100% 0 0 / 0.15);
+  --input: var(--rule);
 
   /* zinc-500 */
-  --ring: oklch(0.552 0.016 285.938);
+  --ring: var(--faint);
 
   /* green-500 */
   --success: oklch(0.723 0.219 149.579);
@@ -458,13 +463,13 @@
   --destructive: oklch(0.505 0.213 27.518);
 
   /* blue-500 */
-  --link: oklch(0.623 0.214 259.815);
+  --link: var(--ink);
 
   /* zinc-900 */
-  --surface: oklch(0.21 0.006 285.885);
+  --surface: var(--wash);
 
   /* zinc-50 */
-  --surface-foreground: oklch(0.985 0 0);
+  --surface-foreground: var(--ink);
 
   --code: var(--background);
   --code-foreground: var(--foreground);
@@ -472,10 +477,10 @@
   --code-highlight: oklch(0.71 0.24 42.36 / 0.06);
 
   /* zinc-50 */
-  --selection: oklch(0.985 0 0);
+  --selection: var(--ink);
 
   /* zinc-950 */
-  --selection-foreground: oklch(0.141 0.005 285.823);
+  --selection-foreground: var(--bg);
 
   --sidebar: oklch(0.21 0.006 285.885);
   --sidebar-foreground: oklch(0.985 0 0);
@@ -519,7 +524,7 @@
   }
 
   body {
-    @apply bg-background text-foreground antialiased;
+    @apply bg-background font-mono text-[14px]/[1.72] text-foreground antialiased;
     font-synthesis-weight: none;
     text-rendering: optimizeLegibility;
   }
@@ -648,12 +653,276 @@
     margin: 0 0.05em 0 0.1em;
     vertical-align: -0.1em;
   }
+}
 
-  .activity-mosaic-cell {
-    @apply data-[level=0]:fill-muted-foreground/10;
-    @apply data-[level=1]:fill-muted-foreground/20;
-    @apply data-[level=2]:fill-muted-foreground/40;
-    @apply data-[level=3]:fill-muted-foreground/60;
-    @apply data-[level=4]:fill-muted-foreground/80;
+/* Index layout, plates, contribution skyline and backdrop, after https://github.com/BartoszJarocki/jarocki.me */
+@layer components {
+  .text-link {
+    color: var(--ink);
+    text-decoration-line: underline;
+    text-decoration-color: var(--faint);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.28em;
+    transition: text-decoration-color 150ms;
+  }
+  .text-link:hover {
+    text-decoration-color: var(--ink);
+  }
+
+  .faint-link {
+    color: var(--faint);
+    transition: color 150ms;
+  }
+  .faint-link:hover {
+    color: var(--ink);
+  }
+
+  /* the backdrop must never draw over faint or body text, which drop under 4.5:1 where the cloud
+     crosses them, so a plate rises above it. A plate on text that wraps inline, like a lede's, is
+     .plate-inline, whose 3px of block padding covers the lines' half-leading. */
+  .plate,
+  .plate-inline {
+    margin-inline: -1ch;
+    padding-inline: 1ch;
+    background: var(--bg);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  .plate-inline {
+    padding-block: 3px;
+  }
+
+  /* main is sized before trail, so a long trail (a note's tags) clips instead of the title */
+  .index-row {
+    display: grid;
+    grid-template-columns: var(--c1, 10ch) auto minmax(0, 1fr);
+    column-gap: 3ch;
+    margin: 0 -1ch;
+    padding: 0 1ch;
+  }
+  .index-row > * {
+    min-width: 0;
+  }
+  .index-clip,
+  .index-trail {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .index-trail {
+    text-align: right;
+  }
+  a.index-row:hover,
+  a.index-row:focus-visible {
+    background: var(--ink);
+    outline: none;
+  }
+  a.index-row:hover *,
+  a.index-row:focus-visible * {
+    color: var(--bg);
+  }
+  a.index-row:hover :is(.plate, .plate-inline),
+  a.index-row:focus-visible :is(.plate, .plate-inline) {
+    background: transparent;
+  }
+  @media (max-width: 640px) {
+    .index-row {
+      grid-template-columns: var(--c1m, var(--c1, 10ch)) minmax(0, 1fr);
+      column-gap: 2ch;
+    }
+    .index-trail {
+      display: none;
+    }
+    .index-trail-stack {
+      display: block;
+      grid-column: 2;
+      text-align: left;
+      white-space: normal;
+    }
+    .index-clip {
+      white-space: normal;
+    }
+  }
+
+  .contributions {
+    --gap: 2px;
+    --cell: round(
+      down,
+      min(10px, (100cqw - (var(--weeks) - 1) * var(--gap)) / var(--weeks)),
+      1px
+    );
+    container-type: inline-size;
+  }
+  .contribution-bars,
+  .contribution-caption {
+    width: calc(var(--weeks) * (var(--cell) + var(--gap)) - var(--gap));
+  }
+  .contribution-bars {
+    display: flex;
+    gap: var(--gap);
+  }
+  .contribution-bars > span {
+    --fill: var(--ink);
+    width: var(--cell);
+    height: calc(var(--rows) * (var(--cell) + var(--gap)) - var(--gap));
+    background: repeating-linear-gradient(
+        to top,
+        var(--fill) 0 var(--cell),
+        transparent 0 calc(var(--cell) + var(--gap))
+      )
+      bottom / 100% calc(var(--h) * (var(--cell) + var(--gap))) no-repeat;
+  }
+  .contribution-bars > .empty {
+    --fill: var(--rule);
+  }
+  @media (max-width: 640px) {
+    .contributions {
+      --gap: 1px;
+    }
+  }
+
+  .backdrop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 460px;
+    /* the stage paints above the page text, so Chrome keeps that text in its opaque root layer,
+       with subpixel antialiasing. darken (lighten in dark) leaves bg as if the stage sat behind,
+       because the scene draws only mixes of bg and ink. Anything opaque in the band rises above. */
+    z-index: 1;
+    mix-blend-mode: darken;
+    /* ink text keeps 4.5:1 over the stage only up to about 42%; above that it needs plates too */
+    opacity: 0.4;
+    pointer-events: none;
+    overflow: hidden;
+    /* the scene lifts a wide stage's band into this unfaded top (WIDE_LIFT in
+       src/lib/embeddings/scene.ts) */
+    --unfaded: 55%;
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      #000 var(--unfaded),
+      transparent
+    );
+    mask-image: linear-gradient(to bottom, #000 var(--unfaded), transparent);
+  }
+  .dark .backdrop {
+    mix-blend-mode: lighten;
+  }
+  .plate,
+  .plate-inline,
+  a.index-row:hover,
+  a.index-row:focus-visible,
+  .skyline {
+    position: relative;
+    z-index: 2;
+  }
+  /* the home lede's raised plate, later in the DOM, would paint over the lower edge of a focused
+     link's ring on the line above, so the link rises past it */
+  .text-link:focus-visible {
+    position: relative;
+    z-index: 3;
+  }
+  /* Chrome drops a clipped line's ellipsis when the text sits in a raised inline, so a clipping
+     cell rises in place of its plate */
+  :is(.index-clip, .index-trail):has(> .plate-inline) {
+    position: relative;
+    z-index: 2;
+  }
+  :is(.index-clip, .index-trail):has(> .plate-inline) > .plate-inline {
+    position: static;
+  }
+  .backdrop > canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .backdrop:not([data-phase="ready"]) > canvas {
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .backdrop[data-phase="ready"] > canvas {
+      animation: fade-in 200ms;
+    }
+  }
+  /* printing drops background graphics, so the plates would vanish and text would print over the
+     cloud. Forced colors give each line of text a backplate, which the stage would paint over */
+  @media print, (forced-colors: active) {
+    .backdrop {
+      display: none;
+    }
+  }
+
+  .skyline {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 672 / 300;
+    max-height: 300px;
+    min-height: 150px;
+    touch-action: pan-y;
+    user-select: none;
+  }
+  .skyline[data-phase="ready"] {
+    cursor: grab;
+  }
+  .skyline[data-dragging] {
+    cursor: grabbing;
+  }
+  .skyline > canvas,
+  .skyline-overlay,
+  .skyline-placeholder {
+    position: absolute;
+    inset: 0;
+  }
+  .skyline > canvas {
+    width: 100%;
+    height: 100%;
+  }
+  /* the scene adds its canvas before React marks the stage ready */
+  .skyline:not([data-phase="ready"]) > canvas,
+  .skyline:not([data-phase="ready"]) > .skyline-overlay {
+    opacity: 0;
+  }
+  .skyline-overlay {
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .skyline-month {
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-size: 11px;
+    line-height: 1;
+    color: var(--faint);
+    white-space: nowrap;
+    will-change: transform;
+  }
+  /* hidden by default, so a browser without the scripting media feature gets the empty stage too */
+  .skyline-placeholder {
+    display: none;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+  }
+  @media (scripting: none) {
+    .skyline-placeholder {
+      display: flex;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .skyline[data-phase="ready"] > canvas,
+    .skyline[data-phase="ready"] > .skyline-overlay {
+      animation: fade-in 200ms;
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @media (max-width: 640px) {
+    .skyline-more {
+      display: none;
+    }
   }
 }

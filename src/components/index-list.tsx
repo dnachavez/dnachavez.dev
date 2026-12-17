@@ -1,0 +1,152 @@
+// Credit: https://github.com/BartoszJarocki/jarocki.me (MIT)
+
+import type { ComponentPropsWithoutRef, CSSProperties, ReactNode } from "react"
+import type { Route } from "next"
+import Link from "next/link"
+
+import { cn } from "@/lib/utils"
+
+type Tone = "ink" | "body" | "faint"
+
+const TONE_CLASS: Record<Tone, string> = {
+  ink: "text-ink",
+  body: "text-body",
+  faint: "text-faint",
+}
+
+export function ExternalLink({
+  children,
+  ...props
+}: ComponentPropsWithoutRef<"a">) {
+  return (
+    <a target="_blank" rel="noopener noreferrer" {...props}>
+      {children}
+      <span className="sr-only"> (opens in new tab)</span>
+    </a>
+  )
+}
+
+export function IndexList({
+  lead,
+  leadMobile,
+  children,
+}: {
+  /** Width of the lead column, e.g. `14ch`. */
+  lead?: string
+  leadMobile?: string
+  children: ReactNode
+}) {
+  const columns = { "--c1": lead, "--c1m": leadMobile } as CSSProperties
+  return <ul style={columns}>{children}</ul>
+}
+
+// Only ink keeps 4.5:1 over the backdrop, so body and faint text sit on a plate that hugs the text.
+function Cell({
+  tone,
+  className,
+  children,
+}: {
+  tone: Tone
+  className?: string
+  children: ReactNode
+}) {
+  return (
+    <span className={cn(TONE_CLASS[tone], className)}>
+      {tone === "ink" ? (
+        children
+      ) : (
+        <span className="plate-inline">{children}</span>
+      )}
+    </span>
+  )
+}
+
+export function IndexRow({
+  href,
+  external,
+  lead,
+  main,
+  trail,
+  leadTone = "faint",
+  mainTone = "ink",
+  clip,
+  stackTrail,
+  download,
+}: {
+  href?: string
+  external?: boolean
+  lead: ReactNode
+  main: ReactNode
+  trail?: ReactNode
+  leadTone?: Tone
+  mainTone?: Tone
+  clip?: boolean
+  stackTrail?: boolean
+  download?: boolean
+}) {
+  const cells = (
+    <>
+      <Cell tone={leadTone}>{lead}</Cell>
+      <Cell tone={mainTone} className={clip ? "index-clip" : undefined}>
+        {main}
+      </Cell>
+      {trail && (
+        <Cell
+          tone="faint"
+          className={cn("index-trail", stackTrail && "index-trail-stack")}
+        >
+          {trail}
+        </Cell>
+      )}
+    </>
+  )
+
+  if (href && external) {
+    return (
+      <li>
+        <ExternalLink href={href} className="index-row">
+          {cells}
+        </ExternalLink>
+      </li>
+    )
+  }
+
+  if (href && download) {
+    return (
+      <li>
+        <a href={href} download className="index-row">
+          {cells}
+        </a>
+      </li>
+    )
+  }
+
+  return (
+    <li>
+      {href ? (
+        <Link href={href as Route} className="index-row">
+          {cells}
+        </Link>
+      ) : (
+        <div className="index-row">{cells}</div>
+      )}
+    </li>
+  )
+}
+
+/** Faint "more" link that sits at the end of a homepage section. */
+export function IndexMore({
+  href,
+  children,
+}: {
+  href: Route
+  children: ReactNode
+}) {
+  return (
+    <div className="mt-3 flex justify-end px-4">
+      <Link href={href} className="faint-link plate">
+        {children} <span aria-hidden>→</span>
+      </Link>
+    </div>
+  )
+}
