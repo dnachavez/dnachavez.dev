@@ -4,7 +4,7 @@ import { LICENSE, SOURCE_CODE_GITHUB_URL } from "@/config/site"
 import type { BuildInfo } from "@/lib/build-info"
 import { getBuildInfo, getStack } from "@/lib/build-info"
 import { BackToTop } from "@/components/back-to-top"
-import { DmcaIcon, GitHubIcon, LinkedInIcon, XIcon } from "@/components/icons"
+import { DmcaIcon } from "@/components/icons"
 import { SiteFooterInteractiveLogotype } from "@/components/site-footer-brand"
 import { getBlogPosts } from "@/features/doc/data/documents"
 import { SOCIAL } from "@/features/portfolio/data/social-links"
@@ -31,8 +31,6 @@ const SITE_TITLE = "dnachavez.dev"
 /** Footer laid out as the title block of a technical drawing. */
 export function SiteFooterCad() {
   const xLink = SOCIAL.x
-  const githubLink = SOCIAL.github
-  const linkedinLink = SOCIAL.linkedin
 
   const build = getBuildInfo()
   const stack = getStack()
@@ -46,6 +44,16 @@ export function SiteFooterCad() {
         </div>
 
         <div className="relative">
+          <div className="mb-4 flex items-baseline justify-between gap-[3ch] px-4">
+            <Link
+              href="/"
+              className="font-pixel text-base leading-none text-ink"
+            >
+              {SITE_TITLE}
+            </Link>
+            <BackToTop className="faint-link plate" />
+          </div>
+
           <dl className="flex flex-col gap-0.5 px-4 font-mono text-sm">
             <Field label="Crafted by">
               <a
@@ -122,6 +130,21 @@ export function SiteFooterCad() {
               </ul>
             </Field>
 
+            <Field label="Protected by">
+              <a
+                className="inline-flex items-center text-faint transition-[color] hover:text-ink"
+                href={
+                  process.env.NEXT_PUBLIC_DMCA_URL ||
+                  "https://www.dmca.com/ProtectionPro.aspx"
+                }
+                target="_blank"
+                rel="noopener"
+                aria-label="DMCA.com Protection Status"
+              >
+                <DmcaIcon className="h-4 w-auto" />
+              </a>
+            </Field>
+
             <Field label="Inspired by">
               <ol className="flex flex-col gap-0.5">
                 {INSPIRED_BY.map((name, index) => (
@@ -139,70 +162,6 @@ export function SiteFooterCad() {
               </ol>
             </Field>
           </dl>
-        </div>
-
-        <div className="screen-line-top h-4" />
-
-        <div className="screen-line-bottom screen-line-top flex items-center gap-2 px-4 py-3 text-muted-foreground sm:gap-3">
-          <Link
-            href="/"
-            className="mr-auto font-pixel text-base leading-none text-ink"
-          >
-            {SITE_TITLE}
-          </Link>
-
-          <a
-            className="flex items-center transition-[color] hover:text-foreground"
-            href={xLink.href}
-            target="_blank"
-            rel="noopener"
-            aria-label="X Profile"
-          >
-            <XIcon className="size-4" />
-          </a>
-
-          <Separator />
-
-          <a
-            className="flex items-center transition-[color] hover:text-foreground"
-            href={githubLink.href}
-            target="_blank"
-            rel="noopener"
-            aria-label="GitHub Profile"
-          >
-            <GitHubIcon className="size-4" />
-          </a>
-
-          <Separator />
-
-          <a
-            className="flex items-center transition-[color] hover:text-foreground"
-            href={linkedinLink.href}
-            target="_blank"
-            rel="noopener"
-            aria-label="LinkedIn Profile"
-          >
-            <LinkedInIcon className="size-4" />
-          </a>
-
-          <Separator />
-
-          <a
-            className="flex items-center transition-[color] hover:text-foreground"
-            href={
-              process.env.NEXT_PUBLIC_DMCA_URL ||
-              "https://www.dmca.com/ProtectionPro.aspx"
-            }
-            target="_blank"
-            rel="noopener"
-            aria-label="DMCA.com Protection Status"
-          >
-            <DmcaIcon className="h-4 w-auto" />
-          </a>
-
-          <Separator />
-
-          <BackToTop />
         </div>
       </div>
 
@@ -242,10 +201,6 @@ function BuildValue({ build }: { build: BuildInfo }) {
       )}
     </>
   )
-}
-
-function Separator() {
-  return <div className="h-4 w-px self-center bg-border" />
 }
 
 function Field({
