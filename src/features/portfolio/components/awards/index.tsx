@@ -81,7 +81,7 @@ function AwardRow({ award }: { award: Award }) {
         </summary>
 
         <div className="index-row pt-1 pb-3">
-          <Prose className="col-start-2 col-end-[-1] prose-sm leading-[1.72] prose-ul:my-0 prose-ul:ps-0 prose-li:my-1 prose-li:ps-0">
+          <Prose className="col-start-2 col-end-[-1] prose-sm leading-[1.72] prose-ul:my-0 prose-li:my-1">
             <div className="plate">
               <Markdown>{award.description}</Markdown>
             </div>
