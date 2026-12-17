@@ -28,7 +28,7 @@ export function SiteHeader() {
   // space where the backdrop shows.
   return (
     <header className="relative z-2 max-w-screen overflow-x-clip px-2 pt-[clamp(32px,9vh,96px)]">
-      <div className="mx-auto flex h-(--header-height) items-center gap-4 px-4 group-has-data-[slot=layout-wide]/layout:container md:max-w-3xl">
+      <div className="relative z-2 mx-auto flex h-(--header-height) items-center gap-4 bg-background px-4 group-has-data-[slot=layout-wide]/layout:container md:max-w-3xl">
         <BrandContextMenu>
           <Link
             href="/"
