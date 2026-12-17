@@ -69,16 +69,16 @@ export default function TestimonialsPage() {
       />
 
       <div className="min-h-svh">
-        <PageHeading>
-          <PageHeadingBackLink href="/">Home</PageHeadingBackLink>
-          <PageHeadingTitle>Trusted by clients</PageHeadingTitle>
-        </PageHeading>
+        <div className="relative z-2 bg-background pb-4">
+          <PageHeading>
+            <PageHeadingBackLink href="/">Home</PageHeadingBackLink>
+            <PageHeadingTitle>Trusted by clients</PageHeadingTitle>
+          </PageHeading>
 
-        <div className="px-4 pt-4">
-          <TestimonialList items={TESTIMONIALS} />
+          <div className="px-4 pt-4">
+            <TestimonialList items={TESTIMONIALS} />
+          </div>
         </div>
-
-        <div className="h-4" />
       </div>
     </>
   )
