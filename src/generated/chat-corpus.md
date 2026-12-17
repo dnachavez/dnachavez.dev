@@ -642,12 +642,12 @@ Stage: University
 - Kind: certification
 - Title: TOPCIT Level 4 (Test of Practical Competency in ICT)
 - URL: /#certs
-- Tokens: ~68
-- Keywords: TOPCIT Level 4 (Test of Practical Competency in ICT), IITP/Ministry of Science and ICT (Korea), certification, certificate, credential, course
+- Tokens: ~61
+- Keywords: TOPCIT Level 4 (Test of Practical Competency in ICT), IITP Korea, certification, certificate, credential, course
 - Follow-ups: What other certifications do you hold? / Tell me about your Google Data Analytics Professional Certificate.
 
 Certification: TOPCIT Level 4 (Test of Practical Competency in ICT)
-Issuer: IITP/Ministry of Science and ICT (Korea)
+Issuer: IITP Korea
 Issued: 2025-12-10
 Credential URL: https://www.linkedin.com/posts/dnachavez_i-am-excited-to-announce-that-i-have-recently-activity-7425749891106353153-7eEK
 

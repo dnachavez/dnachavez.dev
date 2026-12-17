@@ -3,7 +3,7 @@ import type { Certification } from "../types/certifications"
 export const CERTIFICATIONS: Certification[] = [
   {
     title: "TOPCIT Level 4 (Test of Practical Competency in ICT)",
-    issuer: "IITP/Ministry of Science and ICT (Korea)",
+    issuer: "IITP Korea",
     issueDate: "2025-12-10",
     credentialID: "",
     credentialURL:

@@ -859,13 +859,13 @@ export const CORPUS_ENTRIES: readonly CorpusEntry[] = [
     "url": "/#certs",
     "keywords": [
       "TOPCIT Level 4 (Test of Practical Competency in ICT)",
-      "IITP/Ministry of Science and ICT (Korea)",
+      "IITP Korea",
       "certification",
       "certificate",
       "credential",
       "course"
     ],
-    "text": "Certification: TOPCIT Level 4 (Test of Practical Competency in ICT)\nIssuer: IITP/Ministry of Science and ICT (Korea)\nIssued: 2025-12-10\nCredential URL: https://www.linkedin.com/posts/dnachavez_i-am-excited-to-announce-that-i-have-recently-activity-7425749891106353153-7eEK",
+    "text": "Certification: TOPCIT Level 4 (Test of Practical Competency in ICT)\nIssuer: IITP Korea\nIssued: 2025-12-10\nCredential URL: https://www.linkedin.com/posts/dnachavez_i-am-excited-to-announce-that-i-have-recently-activity-7425749891106353153-7eEK",
     "question": "Tell me about your TOPCIT Level 4 (Test of Practical Competency in ICT).",
     "followUps": [
       "What other certifications do you hold?",
