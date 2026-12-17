@@ -74,6 +74,7 @@ export function IndexRow({
   clip,
   stackTrail,
   download,
+  indent,
 }: {
   href?: string
   external?: boolean
@@ -87,10 +88,15 @@ export function IndexRow({
   clip?: boolean
   stackTrail?: boolean
   download?: boolean
+  /** Leaves room for the toggle marker of neighbouring IndexDisclosure rows. */
+  indent?: boolean
 }) {
   const cells = (
     <>
-      <Cell tone={leadTone}>{lead}</Cell>
+      <Cell tone={leadTone}>
+        {indent && <span className="inline-block w-[2ch]" aria-hidden />}
+        {lead}
+      </Cell>
       <Cell tone={mainTone} className={clip ? "index-clip" : undefined}>
         {main}
       </Cell>
@@ -185,13 +191,13 @@ export function IndexDisclosure({
         <summary className="index-row">
           <span className="text-faint">
             <span className="plate-inline">
-              {lead}{" "}
               <span aria-hidden className="group-open/disclosure:hidden">
                 +
               </span>
               <span aria-hidden className="hidden group-open/disclosure:inline">
                 −
-              </span>
+              </span>{" "}
+              {lead}
             </span>
           </span>
           <span className="index-clip text-ink">{main}</span>

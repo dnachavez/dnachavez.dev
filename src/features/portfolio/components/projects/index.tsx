@@ -56,6 +56,7 @@ function ProjectRow({ project }: { project: Project }) {
   if (!hasDetail) {
     return (
       <IndexRow
+        indent
         href={project.link}
         external
         lead={lead}

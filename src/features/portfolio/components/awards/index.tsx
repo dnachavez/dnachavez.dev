@@ -48,6 +48,7 @@ function AwardRow({ award }: { award: Award }) {
   if (!award.description) {
     return (
       <IndexRow
+        indent
         href={award.referenceLink}
         external
         lead={date}
