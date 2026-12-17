@@ -1,4 +1,8 @@
-import { IndexList, IndexRow } from "@/components/index-list"
+import {
+  ExternalLink,
+  IndexDisclosure,
+  IndexList,
+} from "@/components/index-list"
 import {
   TESTIMONIALS_1,
   TESTIMONIALS_2,
@@ -21,18 +25,23 @@ export function Testimonials() {
       </PanelHeader>
 
       <PanelContent>
-        <IndexList lead="21ch">
+        <IndexList lead="1ch">
           {TESTIMONIALS.map((item) => (
-            <IndexRow
+            <IndexDisclosure
               key={item.url}
-              href={item.url}
-              external
-              lead={
-                <span className="whitespace-nowrap">{item.authorName}</span>
-              }
-              main={item.quote}
-              clip
-            />
+              lead={null}
+              main={item.authorName}
+              sub={item.authorTagline}
+            >
+              <div className="plate space-y-1">
+                <p className="font-serif text-base leading-relaxed text-body">
+                  {item.quote}
+                </p>
+                <ExternalLink href={item.url} className="faint-link">
+                  Source <span aria-hidden>↗</span>
+                </ExternalLink>
+              </div>
+            </IndexDisclosure>
           ))}
         </IndexList>
       </PanelContent>
