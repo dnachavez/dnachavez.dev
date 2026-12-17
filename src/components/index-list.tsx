@@ -151,3 +151,48 @@ export function IndexMore({
     </div>
   )
 }
+
+/** Index row that toggles a detail block aligned under its main column. */
+export function IndexDisclosure({
+  lead,
+  main,
+  trail,
+  defaultOpen,
+  children,
+}: {
+  lead: ReactNode
+  main: ReactNode
+  trail?: ReactNode
+  defaultOpen?: boolean
+  children: ReactNode
+}) {
+  return (
+    <li>
+      <details className="group/disclosure" open={defaultOpen}>
+        <summary className="index-row">
+          <span className="text-faint">
+            <span className="plate-inline">
+              {lead}{" "}
+              <span aria-hidden className="group-open/disclosure:hidden">
+                +
+              </span>
+              <span aria-hidden className="hidden group-open/disclosure:inline">
+                −
+              </span>
+            </span>
+          </span>
+          <span className="index-clip text-ink">{main}</span>
+          {trail && (
+            <span className="index-trail index-trail-stack text-faint">
+              <span className="plate-inline">{trail}</span>
+            </span>
+          )}
+        </summary>
+
+        <div className="index-row pt-1 pb-3">
+          <div className="col-start-2 col-end-[-1]">{children}</div>
+        </div>
+      </details>
+    </li>
+  )
+}

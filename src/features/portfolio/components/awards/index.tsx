@@ -1,7 +1,7 @@
 import { compareDesc } from "date-fns"
 
 import { Prose } from "@/components/ui/typography"
-import { IndexList, IndexRow } from "@/components/index-list"
+import { IndexDisclosure, IndexList, IndexRow } from "@/components/index-list"
 import { Markdown } from "@/components/markdown"
 import {
   Panel,
@@ -60,34 +60,18 @@ function AwardRow({ award }: { award: Award }) {
   }
 
   return (
-    <li>
-      <details className="group/award">
-        <summary className="index-row">
-          <span className="text-faint">
-            <span className="plate-inline">
-              {date}{" "}
-              <span aria-hidden className="group-open/award:hidden">
-                +
-              </span>
-              <span aria-hidden className="hidden group-open/award:inline">
-                −
-              </span>
-            </span>
-          </span>
-          <span className="index-clip text-ink">{award.title}</span>
-          <span className="index-trail index-trail-stack text-faint">
-            <span className="plate-inline">{award.prize}</span>
-          </span>
-        </summary>
+    <IndexDisclosure lead={date} main={award.title} trail={award.prize}>
+      <AwardDescription>{award.description}</AwardDescription>
+    </IndexDisclosure>
+  )
+}
 
-        <div className="index-row pt-1 pb-3">
-          <Prose className="col-start-2 col-end-[-1] prose-sm leading-[1.72] prose-ul:my-0 prose-li:my-1">
-            <div className="plate">
-              <Markdown>{award.description}</Markdown>
-            </div>
-          </Prose>
-        </div>
-      </details>
-    </li>
+function AwardDescription({ children }: { children: string }) {
+  return (
+    <Prose className="prose-sm leading-[1.72] prose-ul:my-0 prose-li:my-1">
+      <div className="plate">
+        <Markdown>{children}</Markdown>
+      </div>
+    </Prose>
   )
 }
