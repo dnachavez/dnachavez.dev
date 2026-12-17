@@ -164,7 +164,7 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
       />
 
       <DocPageRoot>
-        <DocContainer>
+        <DocContainer className="relative z-2 bg-background">
           <div className="screen-line-bottom h-px" />
 
           <div className="flex items-center justify-between p-2 pl-4">
@@ -281,7 +281,7 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
         <DocGrid>
           <DocLeftCol />
 
-          <DocContentCol>
+          <DocContentCol className="relative z-2 bg-background">
             <Prose className="px-(--page-padding) pt-8 font-sans [--page-padding:--spacing(4)]">
               <p className="text-muted-foreground">
                 {doc.metadata.description}
