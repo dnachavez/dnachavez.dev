@@ -83,16 +83,19 @@ function PositionRow({
 }) {
   const [month, year] = position.employmentPeriod.start.split(".")
   const lead = year ? `${year}.${month}` : month
-  const role = experience.locationType
-    ? `${position.title} (${experience.locationType})`
-    : position.title
+  const location = [
+    experience.locationShort ?? experience.location,
+    experience.locationType && `(${experience.locationType})`,
+  ]
+    .filter(Boolean)
+    .join(" ")
 
   return (
     <IndexDisclosure
       lead={lead}
       main={experience.companyName}
-      sub={role}
-      trail={experience.locationShort ?? experience.location}
+      sub={position.title}
+      trail={location}
       defaultOpen={position.isExpanded}
     >
       <DetailBullets
