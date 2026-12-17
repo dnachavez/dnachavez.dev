@@ -92,6 +92,10 @@ function toBullets({ description, skills, link }: Project) {
     )
   }
   if (skills.length > 0) lines.push(`- Stack: ${skills.join(", ")}`)
-  if (link) lines.push(`- [Visit ↗](${link})`)
+  if (link) lines.push(`- Visit: [${displayUrl(link)}](${link})`)
   return lines.join("\n")
+}
+
+function displayUrl(url: string) {
+  return url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")
 }
