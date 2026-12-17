@@ -172,7 +172,10 @@ export function SiteFooterCad() {
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
           <EmbeddingsBackdrop className="backdrop-bottom" />
         </div>
-        <SiteFooterInteractiveLogotype />
+        {/* Raised above the backdrop (z-index 1) so the cloud does not show through the letters. */}
+        <div className="relative z-2">
+          <SiteFooterInteractiveLogotype />
+        </div>
         <div className="h-(--fade-bottom-height)" />
         <div className="pb-[env(safe-area-inset-bottom,0)]" />
       </div>
