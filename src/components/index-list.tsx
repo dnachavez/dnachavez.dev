@@ -75,6 +75,7 @@ export function IndexRow({
   stackTrail,
   download,
   indent,
+  id,
 }: {
   href?: string
   external?: boolean
@@ -90,6 +91,7 @@ export function IndexRow({
   download?: boolean
   /** Leaves room for the toggle marker of neighbouring IndexDisclosure rows. */
   indent?: boolean
+  id?: string
 }) {
   const cells = (
     <>
@@ -118,7 +120,7 @@ export function IndexRow({
 
   if (href && external) {
     return (
-      <li>
+      <li id={id} className={id ? "scroll-mt-14" : undefined}>
         <ExternalLink href={href} className="index-row">
           {cells}
         </ExternalLink>
@@ -128,7 +130,7 @@ export function IndexRow({
 
   if (href && download) {
     return (
-      <li>
+      <li id={id} className={id ? "scroll-mt-14" : undefined}>
         <a href={href} download className="index-row">
           {cells}
         </a>
@@ -137,7 +139,7 @@ export function IndexRow({
   }
 
   return (
-    <li>
+    <li id={id} className={id ? "scroll-mt-14" : undefined}>
       {href ? (
         <Link href={href as Route} className="index-row">
           {cells}

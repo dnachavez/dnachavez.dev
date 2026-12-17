@@ -49,13 +49,14 @@ function toYearMonth(period: string) {
   return `${year}.${month}`
 }
 
-function ProjectRow({ project }: { project: Project }) {
+export function ProjectRow({ project }: { project: Project }) {
   const lead = toYearMonth(project.period.start)
   const hasDetail = !!project.description || project.skills.length > 0
 
   if (!hasDetail) {
     return (
       <IndexRow
+        id={`project-${project.id}`}
         indent
         href={project.link}
         external
@@ -68,6 +69,7 @@ function ProjectRow({ project }: { project: Project }) {
 
   return (
     <IndexDisclosure
+      id={`project-${project.id}`}
       lead={lead}
       main={project.title}
       defaultOpen={project.isExpanded}

@@ -39,9 +39,9 @@ const EXPAND_DELAY = 120
 /**
  * Base UI's collapsible is uncontrolled here and rendered from server
  * components, so its open state is only reachable through its trigger. Clicking
- * it is what a visitor would do, and it keeps `ExperiencePositionItem` and
- * `ProjectItem` on the server — turning both into client components to accept an
- * `open` prop would be a far larger change for the same result.
+ * it is what a visitor would do, and it keeps `ExperiencePositionItem` on the
+ * server — turning it into a client component to accept an `open` prop would
+ * be a far larger change for the same result.
  */
 function expandAncestors(target: Element) {
   let node: Element | null = target
@@ -59,6 +59,17 @@ function expandAncestors(target: Element) {
     if (trigger?.getAttribute("aria-expanded") === "false") trigger.click()
 
     node = collapsible.parentElement
+  }
+
+  // Index rows disclose with a native <details>: the anchor sits on the row's li,
+  // so its own <details> opens along with any that enclose it.
+  target.querySelector(":scope > details")?.setAttribute("open", "")
+  for (
+    let d = target.closest("details");
+    d;
+    d = d.parentElement?.closest("details") ?? null
+  ) {
+    d.open = true
   }
 }
 

@@ -5,12 +5,13 @@ import { X_HANDLE } from "@/config/site"
 import { jsonLdBreadcrumbList, JsonLdScript } from "@/lib/json-ld"
 import { baseOpenGraph } from "@/lib/metadata"
 import { absoluteUrl } from "@/lib/utils"
+import { IndexList } from "@/components/index-list"
 import {
   PageHeading,
   PageHeadingBackLink,
   PageHeadingTitle,
 } from "@/components/page-heading"
-import { ProjectItem } from "@/features/portfolio/components/projects/project-item"
+import { ProjectRow } from "@/features/portfolio/components/projects"
 import { PROJECTS } from "@/features/portfolio/data/projects"
 
 const title = "Projects"
@@ -90,20 +91,20 @@ export default function Page() {
       />
 
       <div className="min-h-svh">
-        <PageHeading>
-          <PageHeadingBackLink href="/">Home</PageHeadingBackLink>
-          <PageHeadingTitle>{title}</PageHeadingTitle>
-        </PageHeading>
+        <div className="relative z-2 bg-background pb-4">
+          <PageHeading>
+            <PageHeadingBackLink href="/">Home</PageHeadingBackLink>
+            <PageHeadingTitle>{title}</PageHeadingTitle>
+          </PageHeading>
 
-        <ul className="screen-line-bottom">
-          {PROJECTS.map((project) => (
-            <li key={project.id} className="border-b border-line">
-              <ProjectItem project={project} headingAs="h2" />
-            </li>
-          ))}
-        </ul>
-
-        <div className="h-4" />
+          <div className="px-4 pt-4">
+            <IndexList lead="10ch">
+              {PROJECTS.map((project) => (
+                <ProjectRow key={project.id} project={project} />
+              ))}
+            </IndexList>
+          </div>
+        </div>
       </div>
     </>
   )
