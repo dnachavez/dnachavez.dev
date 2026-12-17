@@ -832,6 +832,19 @@
   :is(.index-clip, .index-trail):has(> .plate-inline) > .plate-inline {
     position: static;
   }
+  /* The footer's copy fills its box and fades upward into the page instead. */
+  .backdrop.backdrop-bottom {
+    top: auto;
+    bottom: 0;
+    height: 100%;
+    --unfaded: 45%;
+    -webkit-mask-image: linear-gradient(
+      to top,
+      #000 var(--unfaded),
+      transparent
+    );
+    mask-image: linear-gradient(to top, #000 var(--unfaded), transparent);
+  }
   .backdrop > canvas {
     display: block;
     width: 100%;

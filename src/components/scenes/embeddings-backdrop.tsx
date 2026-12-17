@@ -7,8 +7,9 @@ import { useEffect, useRef, useState } from "react"
 import { chunkLoadFailed } from "@/lib/scenes/chunk-load"
 import type { BackdropHandle } from "@/lib/scenes/embeddings-scene"
 import { release } from "@/lib/scenes/teardown"
+import { cn } from "@/lib/utils"
 
-export function EmbeddingsBackdrop() {
+export function EmbeddingsBackdrop({ className }: { className?: string }) {
   const stage = useRef<HTMLDivElement>(null)
   const [ready, setReady] = useState(false)
 
@@ -47,7 +48,7 @@ export function EmbeddingsBackdrop() {
     <div
       ref={stage}
       aria-hidden="true"
-      className="backdrop font-mono"
+      className={cn("backdrop font-mono", className)}
       data-phase={ready ? "ready" : "loading"}
     />
   )

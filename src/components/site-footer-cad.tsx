@@ -6,6 +6,7 @@ import { getBuildInfo, getStack } from "@/lib/build-info"
 import { cn } from "@/lib/utils"
 import { BackToTop } from "@/components/back-to-top"
 import { DmcaIcon } from "@/components/icons"
+import { EmbeddingsBackdrop } from "@/components/scenes/embeddings-backdrop"
 import { SiteFooterInteractiveLogotype } from "@/components/site-footer-brand"
 import { getBlogPosts } from "@/features/doc/data/documents"
 import { SOCIAL } from "@/features/portfolio/data/social-links"
@@ -167,10 +168,14 @@ export function SiteFooterCad() {
         </div>
       </div>
 
-      <SiteFooterInteractiveLogotype />
-
-      <div className="h-(--fade-bottom-height)" />
-      <div className="pb-[env(safe-area-inset-bottom,0)]" />
+      <div className="relative">
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
+          <EmbeddingsBackdrop className="backdrop-bottom" />
+        </div>
+        <SiteFooterInteractiveLogotype />
+        <div className="h-(--fade-bottom-height)" />
+        <div className="pb-[env(safe-area-inset-bottom,0)]" />
+      </div>
     </footer>
   )
 }
