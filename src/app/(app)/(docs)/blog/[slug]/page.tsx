@@ -260,7 +260,7 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
             </div>
           </div>
 
-          <div className="screen-line-top screen-line-bottom py-px">
+          <div className="screen-line-bottom screen-line-top py-px">
             <div className="h-4" />
           </div>
 
@@ -282,7 +282,7 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
           <DocLeftCol />
 
           <DocContentCol>
-            <Prose className="px-(--page-padding) pt-8 [--page-padding:--spacing(4)]">
+            <Prose className="px-(--page-padding) pt-8 font-sans [--page-padding:--spacing(4)]">
               <p className="text-muted-foreground">
                 {doc.metadata.description}
               </p>

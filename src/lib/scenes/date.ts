@@ -1,4 +1,5 @@
-// Credit: https://github.com/BartoszJarocki/jarocki.me (MIT)
+// Adapted from https://github.com/BartoszJarocki/jarocki.me
+// Copyright (c) 2022 Bartosz Jarocki, MIT License
 
 // Formats the date string itself, so server and browser time zones can't disagree on the day.
 export function dotDate(isoDate: string) {

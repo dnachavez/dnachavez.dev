@@ -1,6 +1,7 @@
 "use client"
 
-// Credit: https://github.com/BartoszJarocki/jarocki.me (MIT)
+// Adapted from https://github.com/BartoszJarocki/jarocki.me
+// Copyright (c) 2022 Bartosz Jarocki, MIT License
 import { useEffect, useMemo, useRef, useState } from "react"
 
 import type { Activity } from "@/lib/scenes/activity"

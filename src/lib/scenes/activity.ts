@@ -1,4 +1,5 @@
-// Credit: https://github.com/BartoszJarocki/jarocki.me (MIT)
+// Adapted from https://github.com/BartoszJarocki/jarocki.me
+// Copyright (c) 2022 Bartosz Jarocki, MIT License
 
 export type ContributionDay = { date: string; count: number }
 export type WeekTotal = { start: string; total: number }

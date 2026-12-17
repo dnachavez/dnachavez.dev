@@ -19,7 +19,7 @@ export function Nav({
   return (
     <nav
       data-active-id={activeId}
-      className={cn("flex items-center gap-[2.5ch]", className)}
+      className={cn("plate flex items-center gap-[2.5ch]", className)}
     >
       {items.map(({ title, href }) => {
         const isActive = exactMatch

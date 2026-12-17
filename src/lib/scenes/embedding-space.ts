@@ -1,4 +1,5 @@
-// Credit: https://github.com/BartoszJarocki/jarocki.me (MIT)
+// Adapted from https://github.com/BartoszJarocki/jarocki.me
+// Copyright (c) 2022 Bartosz Jarocki, MIT License
 
 // A toy token embedding table: N tokens in D dims, unit length. The scene draws dims 0 to DRAWN - 1,
 // so the drawing is a linear projection and vector arithmetic stays exact on screen.

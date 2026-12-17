@@ -85,7 +85,7 @@ export function ChatThinking({
       </CollapsibleTrigger>
 
       <CollapsibleContent className="overflow-hidden">
-        <ul className="mt-1.5 space-y-0.5 border-l border-line pl-3">
+        <ul className="mt-1.5 space-y-0.5 border-l border-border pl-3">
           {activity.flatMap((part, partIndex) =>
             /**
              * A resolved step contributes more than one line — what was asked

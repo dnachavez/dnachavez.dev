@@ -1,4 +1,5 @@
-// Credit: https://github.com/BartoszJarocki/jarocki.me (MIT)
+// Adapted from https://github.com/BartoszJarocki/jarocki.me
+// Copyright (c) 2022 Bartosz Jarocki, MIT License
 
 // run() drains the steps in reverse, each one even if an earlier one threw, then rethrows the first
 // error. A step added after run() runs at once.

@@ -63,7 +63,7 @@ export function PageHeadingBackLink({
       </div>
 
       {/* Ruled spacer band separating the back link from the title. */}
-      <div className="screen-line-top screen-line-bottom py-px">
+      <div className="screen-line-bottom screen-line-top py-px">
         <div className="h-4" />
       </div>
     </>
@@ -78,7 +78,7 @@ export function PageHeadingTagline({
     <div
       data-slot="page-heading-tagline"
       className={cn(
-        "px-4 pb-2 font-heading text-sm/none font-medium tracking-wider text-muted-foreground",
+        "plate mb-2 ml-4 w-fit font-mono text-sm/none text-faint",
         className
       )}
       {...props}
@@ -94,7 +94,7 @@ export function PageHeadingTitle({
     <h1
       data-slot="page-heading-title"
       className={cn(
-        "screen-line-top screen-line-bottom px-4",
+        "screen-line-bottom screen-line-top px-4",
         "font-heading text-4xl font-medium tracking-tight text-balance",
         className
       )}
@@ -105,16 +105,17 @@ export function PageHeadingTitle({
 
 export function PageHeadingDescription({
   className,
+  children,
   ...props
 }: React.ComponentProps<"p">) {
   return (
     <p
       data-slot="page-heading-description"
-      className={cn(
-        "p-4 text-base text-balance text-muted-foreground",
-        className
-      )}
+      className={cn("p-4 text-base text-balance text-body", className)}
       {...props}
-    />
+    >
+      {/* Keeps body text legible where the backdrop crosses it. */}
+      <span className="plate-inline">{children}</span>
+    </p>
   )
 }

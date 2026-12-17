@@ -26,7 +26,7 @@ export function GearItem({
   return (
     <Comp
       className={cn(
-        "group/gear relative flex flex-col overflow-hidden rounded-lg border border-line transition-colors hover:bg-accent-muted",
+        "group/gear relative flex flex-col overflow-hidden rounded-lg border border-border transition-colors hover:bg-accent-muted",
         className
       )}
       {...linkProps}
@@ -41,7 +41,7 @@ export function GearItem({
         />
       </div>
 
-      <div className="flex items-center gap-1.5 border-t border-line px-3 py-2.5">
+      <div className="flex items-center gap-1.5 border-t border-border px-3 py-2.5">
         <div className="min-w-0 flex-1">
           <h3 className="truncate text-sm leading-snug font-medium">
             {gear.name}
