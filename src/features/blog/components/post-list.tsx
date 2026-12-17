@@ -16,8 +16,8 @@ export function PostList({ posts }: { posts: Doc[] }) {
           <li
             key={post.slug}
             className={cn(
-              "max-sm:screen-line-bottom max-sm:screen-line-top",
-              "sm:nth-[2n+1]:screen-line-bottom sm:nth-[2n+1]:screen-line-top"
+              "max-sm:screen-line-top max-sm:screen-line-bottom",
+              "sm:nth-[2n+1]:screen-line-top sm:nth-[2n+1]:screen-line-bottom"
             )}
           >
             <PostItem
@@ -28,7 +28,7 @@ export function PostList({ posts }: { posts: Doc[] }) {
         ))}
 
         {posts.length === 0 && (
-          <li className="screen-line-bottom screen-line-top p-4">
+          <li className="screen-line-top screen-line-bottom p-4">
             <p className="font-mono text-sm">No posts found.</p>
           </li>
         )}
