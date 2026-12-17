@@ -38,9 +38,14 @@ export default function HomePage() {
 
       <div className="**:data-[slot=panel]:scroll-mt-(--header-height)">
         <div className="mx-auto pb-24 md:max-w-3xl">
-          <ProfileHeader />
-
-          <Overview />
+          {/*
+            Opaque and raised above the backdrop (z-index 1 in globals.css),
+            so the cloud never crosses the profile details.
+          */}
+          <div className="relative z-2 bg-background pb-2">
+            <ProfileHeader />
+            <Overview />
+          </div>
           <GitHubContributions />
 
           <Hello />
