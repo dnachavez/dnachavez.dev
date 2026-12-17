@@ -72,26 +72,26 @@ function ProjectRow({ project }: { project: Project }) {
       main={project.title}
       defaultOpen={project.isExpanded}
     >
-      <div className="plate space-y-2">
-        {project.description && (
-          <Prose className="prose-sm leading-[1.72] prose-p:my-0 prose-ul:my-0 prose-li:my-1">
-            <Markdown>{project.description}</Markdown>
-          </Prose>
-        )}
-        {project.skills.length > 0 && (
-          <p className="text-faint">{project.skills.join(", ")}</p>
-        )}
-        {project.link && (
-          <a
-            href={project.link}
-            target="_blank"
-            rel="noopener"
-            className="faint-link"
-          >
-            Visit <span aria-hidden>↗</span>
-          </a>
-        )}
-      </div>
+      <Prose className="prose-sm leading-[1.72] prose-ul:my-0 prose-li:my-1">
+        <div className="plate">
+          <Markdown>{toBullets(project)}</Markdown>
+        </div>
+      </Prose>
     </IndexDisclosure>
   )
+}
+
+function toBullets({ description, skills, link }: Project) {
+  const lines: string[] = []
+  if (description) {
+    lines.push(
+      ...description
+        .split("\n")
+        .filter((line) => line.trim())
+        .map((line) => (line.startsWith("- ") ? line : `- ${line}`))
+    )
+  }
+  if (skills.length > 0) lines.push(`- Stack: ${skills.join(", ")}`)
+  if (link) lines.push(`- [Visit ↗](${link})`)
+  return lines.join("\n")
 }
