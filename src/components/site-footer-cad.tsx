@@ -3,6 +3,7 @@ import Link from "next/link"
 import { LICENSE, SOURCE_CODE_GITHUB_URL } from "@/config/site"
 import type { BuildInfo } from "@/lib/build-info"
 import { getBuildInfo, getStack } from "@/lib/build-info"
+import { cn } from "@/lib/utils"
 import { BackToTop } from "@/components/back-to-top"
 import { DmcaIcon } from "@/components/icons"
 import { SiteFooterInteractiveLogotype } from "@/components/site-footer-brand"
@@ -130,9 +131,10 @@ export function SiteFooterCad() {
               </ul>
             </Field>
 
-            <Field label="Protected by">
+            {/* A badge has no text baseline, so this row centers on the line box. */}
+            <Field label="Protected by" className="items-center">
               <a
-                className="inline-flex items-center text-faint transition-[color] hover:text-ink"
+                className="flex h-5 items-center text-faint transition-[color] hover:text-ink"
                 href={
                   process.env.NEXT_PUBLIC_DMCA_URL ||
                   "https://www.dmca.com/ProtectionPro.aspx"
@@ -205,13 +207,20 @@ function BuildValue({ build }: { build: BuildInfo }) {
 
 function Field({
   label,
+  className,
   children,
 }: {
   label: string
+  className?: string
   children: React.ReactNode
 }) {
   return (
-    <div className="grid grid-cols-[12ch_minmax(0,1fr)] items-baseline gap-x-[3ch] max-sm:grid-cols-[10ch_minmax(0,1fr)] max-sm:gap-x-[2ch]">
+    <div
+      className={cn(
+        "grid grid-cols-[12ch_minmax(0,1fr)] items-baseline gap-x-[3ch] max-sm:grid-cols-[10ch_minmax(0,1fr)] max-sm:gap-x-[2ch]",
+        className
+      )}
+    >
       <dt className="text-faint">{label}</dt>
       <dd className="min-w-0 text-ink">{children}</dd>
     </div>
