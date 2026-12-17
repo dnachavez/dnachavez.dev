@@ -8,6 +8,7 @@ import {
 } from "@/features/portfolio/components/panel"
 import { PanelTitleCopy } from "@/features/portfolio/components/panel-title-copy"
 import { EDUCATION } from "@/features/portfolio/data/education"
+import type { Education as EducationType } from "@/features/portfolio/types/education"
 
 const ID = "education"
 
@@ -31,12 +32,10 @@ export function Education() {
                 id={`education-${item.id}`}
                 lead={`${year}.${month}`}
                 main={item.school}
-                trail={[item.degree, item.fieldOfStudy]
-                  .filter(Boolean)
-                  .join(" in ")}
                 defaultOpen={item.isExpanded}
               >
                 <DetailBullets
+                  first={program(item)}
                   description={item.description}
                   listLabel="Skills"
                   list={item.skills}
@@ -48,4 +47,11 @@ export function Education() {
       </PanelContent>
     </Panel>
   )
+}
+
+function program({ degree, fieldOfStudy }: EducationType) {
+  const strand = fieldOfStudy?.match(/^(.+) Strand$/)?.[1]
+  if (strand) return `Strand: ${strand}`
+  const name = [degree, fieldOfStudy].filter(Boolean).join(" in ")
+  return name ? `Degree: ${name}` : undefined
 }

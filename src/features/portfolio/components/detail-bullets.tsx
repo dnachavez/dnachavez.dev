@@ -4,17 +4,19 @@ import { Markdown } from "@/components/markdown"
 
 /** Description, a labelled list and an optional link, as one Markdown bullet list. */
 export function DetailBullets({
+  first,
   description,
   listLabel,
   list,
   link,
 }: {
+  first?: string
   description?: string
   listLabel: string
   list?: string[]
   link?: string
 }) {
-  const lines: string[] = []
+  const lines: string[] = first ? [`- ${first}`] : []
   if (description) {
     lines.push(
       ...description
