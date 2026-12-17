@@ -108,7 +108,7 @@ export function EducationItem({ item }: { item: Education }) {
 
         <CollapsibleContent className="overflow-hidden">
           {item.description && (
-            <Prose className="pt-2 pl-9">
+            <Prose className="prose-sm pt-2 pl-9">
               <Markdown>{item.description}</Markdown>
             </Prose>
           )}

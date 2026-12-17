@@ -114,7 +114,7 @@ export function AwardItem({
 
       {canExpand && (
         <CollapsibleContent className="overflow-hidden">
-          <Prose className="border-t border-line p-4">
+          <Prose className="prose-sm border-t border-line p-4">
             <Markdown>{award.description}</Markdown>
           </Prose>
         </CollapsibleContent>

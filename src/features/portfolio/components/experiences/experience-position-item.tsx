@@ -119,7 +119,7 @@ export function ExperiencePositionItem({
 
       <CollapsibleContent className="overflow-hidden">
         {position.description && (
-          <Prose className="pt-2 pl-9">
+          <Prose className="prose-sm pt-2 pl-9">
             <Markdown>{position.description}</Markdown>
           </Prose>
         )}

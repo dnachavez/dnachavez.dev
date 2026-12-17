@@ -68,7 +68,7 @@ export function Testimonials() {
         {TESTIMONIALS_MOBILE.map((item) => (
           <TestimonialItem
             key={item.url}
-            className="screen-line-top screen-line-bottom"
+            className="screen-line-bottom screen-line-top"
             {...item}
           />
         ))}

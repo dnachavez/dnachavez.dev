@@ -125,7 +125,7 @@ export function ProjectItem({
       <CollapsibleContent className="overflow-hidden">
         <div className="space-y-4 border-t border-line p-4">
           {project.description && (
-            <Prose>
+            <Prose className="prose-sm">
               <Markdown>{project.description}</Markdown>
             </Prose>
           )}
