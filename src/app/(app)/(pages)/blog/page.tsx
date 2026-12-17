@@ -96,28 +96,28 @@ export default function Page() {
       />
 
       <div className="min-h-svh">
-        <PageHeading>
-          <PageHeadingTagline>{title}</PageHeadingTagline>
-          <PageHeadingTitle>{description}</PageHeadingTitle>
-        </PageHeading>
+        <div className="relative z-2 bg-background pb-4">
+          <PageHeading>
+            <PageHeadingTagline>{title}</PageHeadingTagline>
+            <PageHeadingTitle>{description}</PageHeadingTitle>
+          </PageHeading>
 
-        <div className="h-4" />
+          <div className="h-4" />
 
-        <div className="screen-line-top screen-line-bottom p-2">
-          <Suspense
-            fallback={
-              <div className="flex h-9 w-full rounded-lg border border-input dark:bg-input/30" />
-            }
-          >
-            <PostSearchInput />
+          <div className="px-4">
+            <Suspense
+              fallback={
+                <div className="flex h-9 w-full rounded-lg border border-input dark:bg-input/30" />
+              }
+            >
+              <PostSearchInput />
+            </Suspense>
+          </div>
+
+          <Suspense fallback={<PostList posts={allPosts} />}>
+            <PostListWithSearch posts={allPosts} />
           </Suspense>
         </div>
-
-        <Suspense fallback={<PostList posts={allPosts} />}>
-          <PostListWithSearch posts={allPosts} />
-        </Suspense>
-
-        <div className="h-4" />
       </div>
     </>
   )

@@ -15,8 +15,6 @@ import type {
   ExperiencePosition,
 } from "@/features/portfolio/types/experiences"
 
-import { ExperienceItem } from "./experience-item"
-
 const ID = "experience"
 
 /** How many roles the homepage shows before linking to the full history. */
@@ -34,17 +32,7 @@ export function Experiences() {
       </PanelHeader>
 
       <PanelContent>
-        <IndexList lead="10ch">
-          {EXPERIENCES.slice(0, MAX).flatMap((experience) =>
-            experience.positions.map((position) => (
-              <PositionRow
-                key={`${experience.id}-${position.id}`}
-                experience={experience}
-                position={position}
-              />
-            ))
-          )}
-        </IndexList>
+        <ExperienceList experiences={EXPERIENCES.slice(0, MAX)} />
       </PanelContent>
 
       {EXPERIENCES.length > MAX && (
@@ -54,23 +42,19 @@ export function Experiences() {
   )
 }
 
-export function ExperienceList({
-  experiences,
-  headingAs,
-}: {
-  experiences: Experience[]
-  headingAs?: "h2" | "h3"
-}) {
+export function ExperienceList({ experiences }: { experiences: Experience[] }) {
   return (
-    <>
-      {experiences.map((experience) => (
-        <ExperienceItem
-          key={experience.id}
-          experience={experience}
-          headingAs={headingAs}
-        />
-      ))}
-    </>
+    <IndexList lead="10ch">
+      {experiences.flatMap((experience) =>
+        experience.positions.map((position) => (
+          <PositionRow
+            key={`${experience.id}-${position.id}`}
+            experience={experience}
+            position={position}
+          />
+        ))
+      )}
+    </IndexList>
   )
 }
 
@@ -92,6 +76,7 @@ function PositionRow({
 
   return (
     <IndexDisclosure
+      id={`position-${experience.id}-${position.id}`}
       lead={lead}
       main={experience.companyName}
       sub={position.title}

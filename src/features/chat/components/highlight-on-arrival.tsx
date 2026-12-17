@@ -37,11 +37,9 @@ const MAX_PHRASE_LENGTH = 300
 const EXPAND_DELAY = 120
 
 /**
- * Base UI's collapsible is uncontrolled here and rendered from server
- * components, so its open state is only reachable through its trigger. Clicking
- * it is what a visitor would do, and it keeps `ExperiencePositionItem` on the
- * server — turning it into a client component to accept an `open` prop would
- * be a far larger change for the same result.
+ * Base UI's collapsible is uncontrolled and rendered from server components, so
+ * its open state is only reachable through its trigger; clicking it is what a
+ * visitor would do.
  */
 function expandAncestors(target: Element) {
   let node: Element | null = target

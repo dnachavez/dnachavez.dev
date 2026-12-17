@@ -142,16 +142,16 @@ export default function Page() {
       />
 
       <div className="min-h-svh">
-        <PageHeading>
-          <PageHeadingBackLink href="/">Home</PageHeadingBackLink>
-          <PageHeadingTitle>{title}</PageHeadingTitle>
-        </PageHeading>
+        <div className="relative z-2 bg-background pb-4">
+          <PageHeading>
+            <PageHeadingBackLink href="/">Home</PageHeadingBackLink>
+            <PageHeadingTitle>{title}</PageHeadingTitle>
+          </PageHeading>
 
-        <div className="screen-line-bottom pr-2 pl-4">
-          <ExperienceList experiences={EXPERIENCES} headingAs="h2" />
+          <div className="px-4 pt-4">
+            <ExperienceList experiences={EXPERIENCES} />
+          </div>
         </div>
-
-        <div className="h-4" />
       </div>
     </>
   )
