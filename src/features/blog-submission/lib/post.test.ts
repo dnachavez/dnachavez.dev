@@ -82,7 +82,6 @@ describe("preparePost", () => {
       description: valid.description,
       createdAt: "2026-12-18",
       updatedAt: "2026-12-18",
-      new: true,
     })
     expect(parsed.content.trim()).toBe(valid.content)
   })

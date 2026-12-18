@@ -20,7 +20,7 @@ export type DocMetadata = {
    */
   topic?: string
   /**
-   * Flag to show a "New" badge/highlight in the UI.
+   * Set by getBlogPosts on the most recent post; not read from frontmatter.
    */
   new?: boolean
   updated?: boolean

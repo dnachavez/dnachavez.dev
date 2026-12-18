@@ -101,7 +101,6 @@ export function preparePost(
     ...(input.image ? { image: input.image } : {}),
     createdAt: date,
     updatedAt: date,
-    new: true,
   }
   const body = input.content.trim()
 

@@ -132,9 +132,23 @@ export const BLOG_CATEGORY = "blog"
 export const COMPONENTS_CATEGORY = "components"
 
 /** Blog posts — docs under the `blog/` content folder. */
-export function getBlogPosts() {
-  return getDocsByCategory(BLOG_CATEGORY)
-}
+export const getBlogPosts = cache(() => {
+  const posts = getDocsByCategory(BLOG_CATEGORY)
+  const newest = posts.reduce<Doc | undefined>(
+    (latest, post) =>
+      !latest ||
+      new Date(post.metadata.createdAt) > new Date(latest.metadata.createdAt)
+        ? post
+        : latest,
+    undefined
+  )
+
+  // "New" is derived so publishing a post never needs a second edit to clear the previous badge.
+  return posts.map((post) => ({
+    ...post,
+    metadata: { ...post.metadata, new: post === newest },
+  }))
+})
 
 /** Component docs — docs under the `components/` content folder. */
 export function getComponentDocs() {
