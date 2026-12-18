@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { POST } from "./route"
 
 const SECRET = "blog-secret"
+const PATH_TOKEN = "path-token"
 
 function rpc(
   method: string,
@@ -35,6 +36,7 @@ const fetchMock = vi.fn()
 beforeEach(() => {
   vi.stubEnv("BLOG_SUBMISSION_SECRET", SECRET)
   vi.stubEnv("BLOG_SUBMISSION_GITHUB_TOKEN", "github_pat_test")
+  vi.stubEnv("BLOG_SUBMISSION_MCP_PATH_TOKEN", PATH_TOKEN)
   fetchMock.mockReset().mockResolvedValue(new Response(null, { status: 503 }))
   vi.stubGlobal("fetch", fetchMock)
   vi.spyOn(console, "error").mockImplementation(() => {})
@@ -61,8 +63,21 @@ describe("/api/mcp", () => {
     expect((await rpc("tools/list", {})).status).toBe(401)
   })
 
-  it("lists the tool with the secret in the path", async () => {
-    const response = await rpc("tools/list", {}, { segments: [SECRET] })
+  it("never accepts the REST secret in the path", async () => {
+    expect((await rpc("tools/list", {}, { segments: [SECRET] })).status).toBe(
+      401
+    )
+  })
+
+  it("rejects path auth when no path token is configured", async () => {
+    vi.stubEnv("BLOG_SUBMISSION_MCP_PATH_TOKEN", "")
+    expect(
+      (await rpc("tools/list", {}, { segments: [PATH_TOKEN] })).status
+    ).toBe(401)
+  })
+
+  it("lists the tool with the path token", async () => {
+    const response = await rpc("tools/list", {}, { segments: [PATH_TOKEN] })
     expect(response.status).toBe(200)
     const { result } = (await response.json()) as RpcResult
     expect(result.tools.map((tool) => tool.name)).toEqual(["submit_blog_post"])

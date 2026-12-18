@@ -20,6 +20,7 @@ describe("postInputSchema", () => {
     ["unknown key", { pinned: true }],
     ["import line", { content: "import X from 'y'\n\nhi" }],
     ["export line", { content: "hi\nexport const a = 1" }],
+    ["file= fence", { content: "```ts file=../../.env\n```" }],
     ["oversize body", { content: "a".repeat(100_001) }],
     ["javascript image", { image: "javascript:alert(1)" }],
     ["empty title", { title: "  " }],

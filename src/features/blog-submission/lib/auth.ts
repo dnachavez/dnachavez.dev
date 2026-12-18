@@ -1,12 +1,20 @@
 import { createHash, timingSafeEqual } from "node:crypto"
 
-export type BlogSubmissionConfig = { secret: string; githubToken: string }
+export type BlogSubmissionConfig = {
+  secret: string
+  githubToken: string
+  mcpPathToken?: string
+}
 
 export function readConfig(): BlogSubmissionConfig | null {
   const secret = process.env.BLOG_SUBMISSION_SECRET
   const githubToken = process.env.BLOG_SUBMISSION_GITHUB_TOKEN
   if (!secret || !githubToken) return null
-  return { secret, githubToken }
+  return {
+    secret,
+    githubToken,
+    mcpPathToken: process.env.BLOG_SUBMISSION_MCP_PATH_TOKEN || undefined,
+  }
 }
 
 /** Hashing first gives equal-length buffers, so the length leaks nothing either. */

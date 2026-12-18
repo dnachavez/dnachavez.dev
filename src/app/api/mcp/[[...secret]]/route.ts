@@ -38,9 +38,9 @@ function createServer(githubToken: string) {
 }
 
 /**
- * The secret is accepted as a bearer token or as the last path segment
- * (/api/mcp/<secret>), because a ChatGPT plugin may only offer "no auth"
- * besides OAuth.
+ * A ChatGPT plugin may offer only OAuth or no auth, so the server also accepts
+ * /api/mcp/<token>. That token is its own env var: a URL ends up in logs and
+ * history, and the REST secret should never be one.
  */
 async function handle(request: Request, context: Context) {
   const config = readConfig()
@@ -49,10 +49,11 @@ async function handle(request: Request, context: Context) {
   const segments = (await context.params).secret ?? []
   if (segments.length > 1) return new Response(null, { status: 404 })
 
-  const candidate = segments[0] ?? bearerToken(request)
-  if (!secretMatches(candidate, config.secret)) {
-    return new Response(null, { status: 401 })
-  }
+  const authorized =
+    segments.length === 1
+      ? !!config.mcpPathToken && secretMatches(segments[0], config.mcpPathToken)
+      : secretMatches(bearerToken(request), config.secret)
+  if (!authorized) return new Response(null, { status: 401 })
 
   const transport = new WebStandardStreamableHTTPServerTransport({
     sessionIdGenerator: undefined,

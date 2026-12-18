@@ -71,11 +71,11 @@ NODE_ENV=production pnpm start
 
 `/api/mcp` is an MCP server with one tool, `submit_blog_post`. It opens a pull request that adds `src/features/doc/content/blog/<slug>.mdx`; nothing goes live until that pull request is merged. `POST /api/blog-posts` takes the same JSON body (`title`, `description`, `content`, optional `slug` and `image`) for anything that is not ChatGPT.
 
-1. Set `BLOG_SUBMISSION_SECRET` and `BLOG_SUBMISSION_GITHUB_TOKEN` in Vercel (see `.env.example`) and redeploy. Both routes answer 404 until both are set.
-2. In ChatGPT, open Plugins, choose "Add custom MCP server", and enter `https://dnachavez.dev/api/mcp`. Use the secret as the bearer token, or, if only "No authentication" is offered, enter `https://dnachavez.dev/api/mcp/<secret>` instead.
+1. Set `BLOG_SUBMISSION_SECRET` and `BLOG_SUBMISSION_GITHUB_TOKEN` (and optionally `BLOG_SUBMISSION_MCP_PATH_TOKEN`) in Vercel (see `.env.example`) and redeploy. Both routes answer 404 until both are set.
+2. In ChatGPT, open Plugins, choose "Add custom MCP server", and enter `https://dnachavez.dev/api/mcp`. Use the secret as the bearer token, or, if only "No authentication" is offered, enter `https://dnachavez.dev/api/mcp/<BLOG_SUBMISSION_MCP_PATH_TOKEN>` instead.
 3. Enable the plugin for the dot or chat that writes posts.
 
-To rotate the secret, change the env var and update the plugin. The server sets `createdAt`, `updatedAt` and `new: true`, rejects `import`/`export` lines, and answers 409 if the slug is already used in any blog folder.
+To rotate the secret, change the env var and update the plugin. The server sets `createdAt`, `updatedAt` and `new: true`, rejects `import`/`export` lines and `file=` code fences, and answers 409 if the slug is already used in any blog folder.
 
 ## Before pushing
 
