@@ -173,11 +173,6 @@ export const CHAT_COPY = {
    */
   name: USER.displayName,
   role: "Ask me anything",
-  /**
-   * The mobile nav item's label, distinct from `name`: it has to say what it
-   * is, not who answers.
-   */
-  launcher: `Chat with ${USER.firstName}`,
   subtitle: "Answers come from what's published on this site.",
   placeholder: "Ask about my work…",
   error: `Something broke. Email me: ${CONTACT_EMAIL}`,

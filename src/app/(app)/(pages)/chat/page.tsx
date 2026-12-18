@@ -83,7 +83,6 @@ export default function Page() {
           spacer the composer sits underneath it once the page is scrolled to
           the end.
         */}
-        <div className="h-(--fade-bottom-height)" />
       </div>
     </>
   )

@@ -181,7 +181,6 @@ export function SiteFooterCad() {
           <SiteFooterInteractiveLogotype />
         </div>
         {/* Room for the bottom nav and its fade, which only phones get. */}
-        <div className="h-(--fade-bottom-height) sm:hidden" />
         <div className="pb-[env(safe-area-inset-bottom,0)] sm:hidden" />
       </div>
     </footer>

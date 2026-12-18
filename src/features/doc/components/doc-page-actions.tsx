@@ -166,7 +166,7 @@ export function ViewOptions({
       </DropdownMenuTrigger>
 
       <DropdownMenuContent
-        className="w-fit rounded-none border border-line bg-background p-1 font-mono text-sm shadow-none ring-0"
+        className="w-fit rounded-none border border-faint/40 bg-background p-1 font-mono text-sm shadow-none ring-0"
         align="end"
         collisionPadding={16}
         onCloseAutoFocus={(e) => e.preventDefault()}

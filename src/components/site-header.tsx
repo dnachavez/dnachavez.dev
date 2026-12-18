@@ -1,6 +1,7 @@
-import { MAIN_NAV } from "@/config/site"
+import { MAIN_NAV, MOBILE_NAV } from "@/config/site"
 import { HideOnHome, ShowOnHome } from "@/components/hide-on-home"
 import { NavDesktop } from "@/components/nav-desktop"
+import { NavMobile } from "@/components/nav-mobile"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { ProfileHeader } from "@/features/portfolio/components/profile-header"
 
@@ -23,6 +24,7 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-1">
           <ThemeToggle />
+          <NavMobile items={MOBILE_NAV} />
         </div>
       </div>
     </header>
