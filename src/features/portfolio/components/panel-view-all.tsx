@@ -1,8 +1,6 @@
 import type { Route } from "next"
-import Link from "next/link"
-import { ArrowRightIcon } from "lucide-react"
 
-import { Button } from "@/components/base/ui/button"
+import { IndexMore } from "@/components/index-list"
 
 /**
  * Footer link out of a homepage panel to its full listing page.
@@ -19,18 +17,5 @@ export function PanelViewAll({
   href: Route
   children: React.ReactNode
 }) {
-  return (
-    <div className="screen-line-top flex justify-center py-2">
-      <Button
-        className="gap-2 pr-2.5 pl-3"
-        variant="secondary"
-        size="sm"
-        nativeButton={false}
-        render={<Link href={href} />}
-      >
-        {children}
-        <ArrowRightIcon />
-      </Button>
-    </div>
-  )
+  return <IndexMore href={href}>{children}</IndexMore>
 }

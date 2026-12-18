@@ -1,16 +1,16 @@
 import { compareDesc } from "date-fns"
 
-import { CollapsibleList } from "@/components/collapsible-list"
+import { Prose } from "@/components/ui/typography"
+import { IndexDisclosure, IndexList, IndexRow } from "@/components/index-list"
+import { Markdown } from "@/components/markdown"
 import {
   Panel,
+  PanelContent,
   PanelHeader,
   PanelTitle,
-  PanelTitleSup,
 } from "@/features/portfolio/components/panel"
-import { PanelTitleCopy } from "@/features/portfolio/components/panel-title-copy"
 import { AWARDS } from "@/features/portfolio/data/awards"
-
-import { AwardItem } from "./award-item"
+import type { Award } from "@/features/portfolio/types/awards"
 
 const SORTED_AWARDS = [...AWARDS].sort((a, b) => {
   return compareDesc(new Date(a.date), new Date(b.date))
@@ -24,17 +24,50 @@ export function Awards() {
       <PanelHeader>
         <PanelTitle>
           <a href={`#${ID}`}>Awards</a>
-          <PanelTitleSup>({AWARDS.length})</PanelTitleSup>
-          <PanelTitleCopy id={ID} />
         </PanelTitle>
       </PanelHeader>
 
-      <CollapsibleList
-        items={SORTED_AWARDS}
-        max={6}
-        keyExtractor={(item) => item.id}
-        renderItem={(item) => <AwardItem award={item} />}
-      />
+      <PanelContent>
+        <IndexList lead="10ch">
+          {SORTED_AWARDS.map((item) => (
+            <AwardRow key={item.id} award={item} />
+          ))}
+        </IndexList>
+      </PanelContent>
     </Panel>
+  )
+}
+
+function AwardRow({ award }: { award: Award }) {
+  const date = <time dateTime={award.date}>{award.date.replace("-", ".")}</time>
+
+  if (!award.description) {
+    return (
+      <IndexRow
+        indent
+        href={award.referenceLink}
+        external
+        lead={date}
+        main={award.title}
+        sub={award.prize}
+        clip
+      />
+    )
+  }
+
+  return (
+    <IndexDisclosure lead={date} main={award.title} sub={award.prize}>
+      <AwardDescription>{award.description}</AwardDescription>
+    </IndexDisclosure>
+  )
+}
+
+function AwardDescription({ children }: { children: string }) {
+  return (
+    <Prose className="prose-sm leading-[1.72] prose-ul:my-0 prose-li:my-1">
+      <div className="plate">
+        <Markdown>{children}</Markdown>
+      </div>
+    </Prose>
   )
 }

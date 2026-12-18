@@ -38,9 +38,9 @@ export function NavMobile({ items }: { items: NavItem<Route>[] }) {
       </PopoverTrigger>
 
       <PopoverContent
-        className="w-48 rounded-xl p-1"
-        side="top"
-        align="center"
+        className="w-fit min-w-40 rounded-none border border-faint/40 bg-background p-1 font-mono text-sm shadow-none ring-0"
+        side="bottom"
+        align="end"
         sideOffset={8}
         onCloseAutoFocus={(e) => e.preventDefault()}
       >
@@ -57,7 +57,7 @@ export function NavMobile({ items }: { items: NavItem<Route>[] }) {
                 key={link.href}
                 href={link.href}
                 aria-current={isActive ? "page" : undefined}
-                className="rounded-lg px-3 py-1.5 text-base aria-[current=page]:bg-accent"
+                className="px-2 py-1 text-faint hover:bg-ink hover:text-background focus-visible:bg-ink focus-visible:text-background focus-visible:outline-none aria-[current=page]:text-ink hover:aria-[current=page]:text-background focus-visible:aria-[current=page]:text-background"
                 onClick={() => handleOpenChange(false)}
               >
                 {link.title}
@@ -77,7 +77,7 @@ function NavMobileTrigger(
 ) {
   return (
     <Button
-      className="group relative flex touch-manipulation flex-col gap-1 border-none before:absolute before:-inset-x-2 before:-top-8 before:-bottom-1 active:scale-none aria-expanded:bg-accent"
+      className="group relative flex touch-manipulation flex-col gap-1 border-none before:absolute before:-inset-x-2 before:-top-8 before:-bottom-1 active:scale-none aria-expanded:bg-transparent sm:hidden"
       variant="ghost"
       size="icon-sm"
       aria-label="Toggle Menu"

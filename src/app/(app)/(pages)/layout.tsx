@@ -3,9 +3,5 @@ export default function PagesLayout({
 }: {
   children: React.ReactNode
 }) {
-  return (
-    <div className="mx-auto border-x border-line pt-12 md:max-w-3xl">
-      {children}
-    </div>
-  )
+  return <div className="mx-auto pb-24 md:max-w-3xl">{children}</div>
 }

@@ -1,9 +1,6 @@
 "use client"
 
 import { useRef } from "react"
-import { ArrowUpIcon, SquareIcon } from "lucide-react"
-
-import { Button } from "@/components/base/ui/button"
 
 import { CHAT_COPY, MAX_MESSAGE_LENGTH } from "../config"
 import { htmlToMarkdown } from "../lib/html-to-markdown"
@@ -27,16 +24,6 @@ const WRAPPERS = {
 } as const
 
 type Selection = { value: string; start: number; end: number }
-
-/**
- * Squared off to the textarea's collapsed height: one line box plus `py-2` and
- * the border. Two values because the field is `text-base` below `md` to stop
- * iOS zooming it on focus, which makes that line box 4px taller there.
- *
- * Only the collapsed height — the row is `items-end`, so once the field grows
- * past one line the button stays this size and sits at the bottom of it.
- */
-const SEND_BUTTON_CLASS = "size-10.5 rounded-none md:size-9.5"
 
 /**
  * Toggles a wrapper around the selection, or inserts an empty pair with the
@@ -140,7 +127,7 @@ export function ChatComposer({
 
   return (
     <form
-      className="screen-line-top flex items-end gap-2 p-2"
+      className="flex items-end gap-3 px-4 py-3"
       onSubmit={(event) => {
         event.preventDefault()
         onSubmit()
@@ -158,7 +145,7 @@ export function ChatComposer({
         disabled={disabled}
         maxLength={MAX_MESSAGE_LENGTH}
         placeholder={CHAT_COPY.placeholder}
-        className="field-sizing-content max-h-32 min-h-9 flex-1 resize-none rounded-none border border-input bg-transparent px-2.5 py-2 text-base shadow-xs transition-[color,box-shadow] outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm dark:bg-input/30"
+        className="field-sizing-content max-h-32 min-h-7 flex-1 resize-none border-0 border-b border-faint/40 bg-transparent px-0 py-1 text-base text-ink outline-none placeholder:text-faint focus-visible:border-ink disabled:cursor-not-allowed disabled:opacity-50 md:text-sm"
         onChange={(event) => onChange(event.target.value)}
         onPaste={(event) => {
           const html = event.clipboardData.getData("text/html")
@@ -218,26 +205,21 @@ export function ChatComposer({
       />
 
       {isBusy ? (
-        <Button
-          className={SEND_BUTTON_CLASS}
+        <button
           type="button"
-          variant="secondary"
-          size="icon-sm"
-          aria-label="Stop generating"
+          className="faint-link shrink-0 py-1 text-sm"
           onClick={onStop}
         >
-          <SquareIcon />
-        </Button>
+          stop
+        </button>
       ) : (
-        <Button
-          className={SEND_BUTTON_CLASS}
+        <button
           type="submit"
-          size="icon-sm"
-          aria-label="Send message"
+          className="faint-link shrink-0 py-1 text-sm disabled:cursor-not-allowed disabled:opacity-50"
           disabled={!value.trim() || disabled}
         >
-          <ArrowUpIcon />
-        </Button>
+          send <span aria-hidden>→</span>
+        </button>
       )}
     </form>
   )

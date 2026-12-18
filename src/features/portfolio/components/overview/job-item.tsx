@@ -1,12 +1,11 @@
 import { addQueryParams } from "@/utils/url"
-import { BriefcaseBusinessIcon, CodeXmlIcon, LightbulbIcon } from "lucide-react"
 
 import { UTM_PARAMS } from "@/config/site"
 
 import {
   IntroItem,
   IntroItemContent,
-  IntroItemIcon,
+  IntroItemLabel,
   IntroItemLink,
 } from "./intro-item"
 
@@ -24,8 +23,8 @@ export function JobItem({
   experienceId,
 }: JobItemProps) {
   return (
-    <IntroItem className="sm:col-span-2">
-      <IntroItemIcon>{getJobIcon(title)}</IntroItemIcon>
+    <IntroItem>
+      <IntroItemLabel>Work</IntroItemLabel>
 
       <IntroItemContent>
         {title} <span aria-label="at">@</span>
@@ -46,16 +45,4 @@ export function JobItem({
       </IntroItemContent>
     </IntroItem>
   )
-}
-
-function getJobIcon(title: string) {
-  if (/(developer|engineer)/i.test(title)) {
-    return <CodeXmlIcon />
-  }
-
-  if (/(founder|co-founder)/i.test(title)) {
-    return <LightbulbIcon />
-  }
-
-  return <BriefcaseBusinessIcon />
 }

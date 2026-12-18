@@ -25,10 +25,10 @@ export function DocByline({
   const wasUpdated = updated.getTime() > published.getTime()
 
   return (
-    <div className="screen-line-bottom flex flex-wrap items-center gap-x-2 gap-y-1 px-4 py-3 font-mono text-sm text-muted-foreground">
+    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 px-4 pt-2 font-mono text-sm text-faint">
       <span>
         By{" "}
-        <Link className="text-foreground link" href="/" rel="author">
+        <Link className="text-ink link-underline" href="/" rel="author">
           {USER.displayName}
         </Link>
       </span>

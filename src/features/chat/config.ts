@@ -173,12 +173,6 @@ export const CHAT_COPY = {
    */
   name: USER.displayName,
   role: "Ask me anything",
-  /**
-   * The floating launcher's own label, distinct from `name`: the header names
-   * who is answering once the panel is open, the button has to say what it is
-   * from across the page.
-   */
-  launcher: `Chat with ${USER.firstName}`,
   subtitle: "Answers come from what's published on this site.",
   placeholder: "Ask about my work…",
   error: `Something broke. Email me: ${CONTACT_EMAIL}`,

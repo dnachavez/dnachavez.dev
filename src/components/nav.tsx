@@ -19,7 +19,7 @@ export function Nav({
   return (
     <nav
       data-active-id={activeId}
-      className={cn("flex items-center gap-4", className)}
+      className={cn("plate flex items-center gap-[2.5ch]", className)}
     >
       {items.map(({ title, href }) => {
         const isActive = exactMatch
@@ -50,7 +50,7 @@ export function NavItem({
   return (
     <Link
       className={cn(
-        "text-sm font-medium tracking-wide text-muted-foreground transition-[color] hover:text-foreground aria-[current=page]:text-foreground",
+        "faint-link text-sm aria-[current=page]:text-ink aria-[current=page]:underline aria-[current=page]:decoration-1 aria-[current=page]:underline-offset-[5px]",
         className
       )}
       {...props}

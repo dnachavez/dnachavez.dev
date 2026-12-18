@@ -6,25 +6,24 @@ export function IntroItem({
 }: React.ComponentProps<"div">) {
   return (
     <div
-      className={cn("flex items-center gap-4 font-mono text-sm", className)}
+      className={cn(
+        "grid grid-cols-[12ch_minmax(0,1fr)] items-baseline gap-x-[3ch] font-mono text-sm text-ink max-sm:grid-cols-[10ch_minmax(0,1fr)] max-sm:gap-x-[2ch]",
+        className
+      )}
       {...props}
     />
   )
 }
 
-export function IntroItemIcon({
+export function IntroItemLabel({
   className,
+  children,
   ...props
-}: React.ComponentProps<"div">) {
+}: React.ComponentProps<"span">) {
   return (
-    <div
-      className={cn(
-        "flex size-6 shrink-0 items-center justify-center rounded-md border border-muted-foreground/15 bg-muted ring-1 ring-line ring-offset-1 ring-offset-background",
-        "[&_svg]:pointer-events-none [&_svg]:text-muted-foreground [&_svg:not([class*='size-'])]:size-4",
-        className
-      )}
-      {...props}
-    />
+    <span className={cn("text-faint", className)} {...props}>
+      <span className="plate-inline">{children}</span>
+    </span>
   )
 }
 
@@ -41,7 +40,7 @@ export function IntroItemLink({
 }: React.ComponentProps<"a">) {
   return (
     <a
-      className={cn("link", className)}
+      className={cn("text-link", className)}
       target="_blank"
       rel="noopener"
       {...props}

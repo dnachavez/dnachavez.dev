@@ -1,17 +1,9 @@
 "use client"
 
 import { useEffect } from "react"
-import { XIcon } from "lucide-react"
 import { useHotkeys } from "react-hotkeys-hook"
 
 import { trackEvent } from "@/lib/events"
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupButton,
-  InputGroupInput,
-} from "@/components/ui/input-group"
-import { SearchIcon } from "@/components/icons"
 
 import { useSearchQuery } from "../hooks/use-search-query"
 
@@ -37,34 +29,24 @@ export function PostSearchInput() {
   }, [query])
 
   return (
-    <InputGroup className="rounded-lg shadow-none">
-      <InputGroupInput
-        placeholder="Search blog…"
+    <div className="flex items-center gap-2 border-b border-faint/40 bg-background pb-0.5 font-mono text-sm focus-within:border-ink">
+      <input
+        type="search"
+        aria-label="Search blog"
+        placeholder="search…"
         value={query}
-        onChange={(e) => {
-          setQuery(e.target.value)
-        }}
+        onChange={(e) => setQuery(e.target.value)}
+        className="w-full min-w-0 bg-transparent text-right text-ink outline-none placeholder:text-faint [&::-webkit-search-cancel-button]:hidden"
       />
-
-      <InputGroupAddon align="inline-start">
-        <SearchIcon />
-      </InputGroupAddon>
-
-      <InputGroupAddon
-        className="pr-2.25 data-[disabled=true]:hidden"
-        align="inline-end"
-        data-disabled={!query.length}
-      >
-        <InputGroupButton
-          className="rounded-sm border-none"
-          size="icon-xs"
-          title="Clear"
-          aria-label="Clear"
+      {query.length > 0 && (
+        <button
+          type="button"
+          className="faint-link"
           onClick={() => setQuery(null)}
         >
-          <XIcon />
-        </InputGroupButton>
-      </InputGroupAddon>
-    </InputGroup>
+          clear
+        </button>
+      )}
+    </div>
   )
 }

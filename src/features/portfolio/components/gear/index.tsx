@@ -1,70 +1,52 @@
+import { Fragment } from "react"
+
 import {
   Panel,
-  PanelDescription,
   PanelHeader,
   PanelTitle,
-  PanelTitleSup,
 } from "@/features/portfolio/components/panel"
-import { PanelTitleCopy } from "@/features/portfolio/components/panel-title-copy"
 import { GEAR } from "@/features/portfolio/data/gear"
 import type { Gear } from "@/features/portfolio/types/gear"
-
-import { GearItem } from "./gear-item"
 
 const ID = "gear"
 
 export function Gear() {
-  const groups = groupByCategory(GEAR)
-
   return (
     <Panel id={ID}>
       <PanelHeader>
         <PanelTitle>
           <a href={`#${ID}`}>Gear</a>
-          <PanelTitleSup>({GEAR.length})</PanelTitleSup>
-          <PanelTitleCopy id={ID} />
         </PanelTitle>
-
-        <PanelDescription>
-          The hardware and tools I use to build, create and stay productive — my
-          desk configuration, daily carry.
-        </PanelDescription>
       </PanelHeader>
 
-      {Object.entries(groups).map(([category, items], index) => {
-        const categoryId = `${ID}-${category
-          .toLowerCase()
-          .replace(/[^a-z0-9]+/g, "-")
-          .replace(/(^-|-$)/g, "")}`
-
-        return (
-          <div key={category} className="border-b border-line last:border-b-0">
-            <div
-              id={categoryId}
-              className="px-4 py-2.5 font-mono text-xs tracking-wider text-muted-foreground uppercase"
-            >
-              <span
-                className="mr-1.5 text-muted-foreground/50 select-none"
-                aria-hidden
-              >
-                {(index + 1).toString().padStart(2, "0")}
-              </span>
-              {category}
-            </div>
-
-            <ul
-              aria-labelledby={categoryId}
-              className="grid grid-cols-2 gap-3 px-4 pb-4 sm:grid-cols-3"
-            >
-              {items.map((item) => (
-                <li key={item.name} className="flex">
-                  <GearItem className="w-full" gear={item} />
-                </li>
+      <dl className="grid gap-y-2 px-4 pt-3 font-mono text-sm sm:grid-cols-[22ch_minmax(0,1fr)] sm:gap-x-[3ch]">
+        {Object.entries(groupByCategory(GEAR)).map(([category, items]) => (
+          <div key={category} className="contents">
+            <dt className="text-faint max-sm:mt-2">
+              <span className="plate-inline">{category}</span>
+            </dt>
+            <dd className="text-ink">
+              {items.map((item, index) => (
+                <Fragment key={item.name}>
+                  {item.link ? (
+                    <a
+                      href={item.link}
+                      target="_blank"
+                      rel="noopener"
+                      className="underline-offset-4 hover:underline"
+                    >
+                      {item.name}
+                    </a>
+                  ) : (
+                    item.name
+                  )}
+                  {index < items.length - 1 && ", "}
+                </Fragment>
               ))}
-            </ul>
+            </dd>
           </div>
-        )
-      })}
+        ))}
+      </dl>
     </Panel>
   )
 }

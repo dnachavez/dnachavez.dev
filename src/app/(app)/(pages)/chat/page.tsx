@@ -61,23 +61,21 @@ export default function Page() {
       />
 
       <div className="min-h-svh">
-        <PageHeading>
-          <PageHeadingBackLink href="/">Home</PageHeadingBackLink>
-          <PageHeadingTitle>{tagline}</PageHeadingTitle>
-        </PageHeading>
+        <div className="relative z-2 bg-background">
+          <PageHeading>
+            <PageHeadingBackLink href="/" label="Home" />
+            <PageHeadingTitle>{title}</PageHeadingTitle>
+          </PageHeading>
 
-        <p className="screen-line-bottom p-4 text-base text-balance text-muted-foreground">
-          {description}
-        </p>
-
-        {/*
+          {/*
           A fixed height rather than a viewport calculation. The heading above
           wraps differently at every width, so any `100dvh - chrome` figure is
           wrong at some size — and being wrong here clips the composer. At this
           height the region is comfortable on a laptop and the page simply
           scrolls on anything shorter.
         */}
-        <ChatConversationClient className="h-[32rem]" />
+          <ChatConversationClient className="h-[32rem]" />
+        </div>
 
         {/*
           The bottom fade in the app layout is `fixed`, so it covers the last
@@ -85,7 +83,6 @@ export default function Page() {
           spacer the composer sits underneath it once the page is scrolled to
           the end.
         */}
-        <div className="h-(--fade-bottom-height)" />
       </div>
     </>
   )

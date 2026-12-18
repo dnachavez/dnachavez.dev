@@ -28,19 +28,17 @@ export function ChatSuggestions({
   if (questions.length === 0) return null
 
   return (
-    <ul className="flex flex-wrap gap-1.5">
+    <ul className="flex flex-col items-start gap-1 text-sm">
       {questions.map((question) => (
-        <li key={question} className="flex">
+        <li key={question}>
           <button
             type="button"
             disabled={disabled}
-            // `tag-base` is the site-wide pill; squared off here to match the
-            // rest of the chat surface, which `cn` cannot do for us because the
-            // `rounded-full` is inside the utility rather than on the element.
-            className="tag-base cursor-pointer rounded-none text-left transition-[background-color,color] ease-out hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+            className="faint-link plate flex cursor-pointer gap-[1ch] text-left disabled:cursor-not-allowed disabled:opacity-50"
             onClick={() => onSelect(question)}
           >
-            {question}
+            <span aria-hidden>→</span>
+            <span>{question}</span>
           </button>
         </li>
       ))}

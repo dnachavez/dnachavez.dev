@@ -4,7 +4,7 @@ import type { ProfilePage, WithContext } from "schema-dts"
 
 import { JSON_LD_ID } from "@/config/json-ld"
 import { JsonLdScript } from "@/lib/json-ld"
-import { absoluteUrl, cn } from "@/lib/utils"
+import { absoluteUrl } from "@/lib/utils"
 import { Awards } from "@/features/portfolio/components/awards"
 import { Blog } from "@/features/portfolio/components/blog"
 import { Certifications } from "@/features/portfolio/components/certifications"
@@ -18,7 +18,6 @@ import {
   InsightsSkeleton,
 } from "@/features/portfolio/components/insights"
 import { Overview } from "@/features/portfolio/components/overview"
-import { ProfileHeader } from "@/features/portfolio/components/profile-header"
 import { Projects } from "@/features/portfolio/components/projects"
 import { SocialLinks } from "@/features/portfolio/components/social-links"
 import { TechStack } from "@/features/portfolio/components/tech-stack"
@@ -36,49 +35,42 @@ export default function HomePage() {
     <>
       <JsonLdScript data={getProfilePageJsonLd()} />
 
-      <div className="[--separator-height:--spacing(8)] **:data-[slot=panel]:scroll-mt-[calc(var(--header-height)+var(--separator-height))]">
-        <div className="mx-auto md:max-w-3xl">
-          <ProfileHeader />
-          <Separator />
-
-          <Overview />
-          <SocialLinks />
-          <GitHubContributions />
-          <Separator />
+      <div className="**:data-[slot=panel]:scroll-mt-(--header-height)">
+        <div className="mx-auto pb-24 md:max-w-3xl">
+          {/*
+            Opaque and raised above the backdrop (z-index 1 in globals.css),
+            so the cloud never crosses the details or the GitHub skyline.
+          */}
+          <div className="relative z-2 bg-background pb-2">
+            <Overview />
+            <GitHubContributions />
+          </div>
 
           <Hello />
-          <Separator />
 
           <Testimonials />
-          <Separator />
 
           <Blog />
-          <Separator />
 
           <TechStack />
-          <Separator />
 
           <Gear />
-          <Separator />
 
           <Experiences />
-          <Separator />
 
           <Education />
-          <Separator />
 
           <Projects />
-          <Separator />
 
           <Awards />
-          <Separator />
 
           <Certifications />
-          <Separator />
 
           <Suspense fallback={<InsightsSkeleton />}>
             <Insights />
           </Suspense>
+
+          <SocialLinks />
         </div>
       </div>
     </>
@@ -96,24 +88,4 @@ function getProfilePageJsonLd(): WithContext<ProfilePage> {
     // the root layout) so both blocks resolve to the same entity.
     mainEntity: { "@id": JSON_LD_ID.person },
   }
-}
-
-function Separator({ className }: { className?: string }) {
-  return (
-    <div
-      className={cn(
-        "stripe-divider h-(--separator-height) w-full border-x border-line",
-        className
-      )}
-    >
-      {/* <div
-        className="absolute -top-1.25 -left-1.25 z-2 flex size-2.25 border bg-background"
-        aria-hidden
-      />
-      <div
-        className="absolute -top-1.25 -right-1.25 z-2 flex size-2.25 border bg-background"
-        aria-hidden
-      /> */}
-    </div>
-  )
 }

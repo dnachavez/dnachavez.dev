@@ -1,17 +1,14 @@
-import Link from "next/link"
-import { ArrowRightIcon } from "lucide-react"
+import { format } from "date-fns"
 
-import { cn } from "@/lib/utils"
-import { Button } from "@/components/base/ui/button"
-import { PostItem } from "@/features/blog/components/post-item"
+import { IndexList, IndexRow } from "@/components/index-list"
 import { getBlogPosts } from "@/features/doc/data/documents"
 import {
   Panel,
+  PanelContent,
   PanelHeader,
   PanelTitle,
-  PanelTitleSup,
 } from "@/features/portfolio/components/panel"
-import { PanelTitleCopy } from "@/features/portfolio/components/panel-title-copy"
+import { PanelViewAll } from "@/features/portfolio/components/panel-view-all"
 
 const ID = "blog"
 
@@ -23,44 +20,31 @@ export function Blog() {
       <PanelHeader>
         <PanelTitle>
           <a href={`#${ID}`}>Blog</a>
-          <PanelTitleSup>({allPosts.length})</PanelTitleSup>
-          <PanelTitleCopy id={ID} />
         </PanelTitle>
       </PanelHeader>
 
-      <div className="relative py-4">
-        <div className="pointer-events-none absolute inset-0 -z-1 grid grid-cols-1 gap-4 max-sm:hidden sm:grid-cols-2">
-          <div className="border-r border-line"></div>
-          <div className="border-l border-line"></div>
-        </div>
-
-        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <PanelContent>
+        <IndexList lead="10ch">
           {allPosts.slice(0, 6).map((post) => (
-            <li
+            <IndexRow
               key={post.slug}
-              className={cn(
-                "max-sm:screen-line-top max-sm:screen-line-bottom",
-                "sm:nth-[2n+1]:screen-line-top sm:nth-[2n+1]:screen-line-bottom"
-              )}
-            >
-              <PostItem post={post} headingAs="h3" imageLoading="lazy" />
-            </li>
+              href={`/blog/${post.slug}`}
+              lead={
+                <time
+                  dateTime={new Date(post.metadata.createdAt).toISOString()}
+                >
+                  {format(new Date(post.metadata.createdAt), "yyyy.MM.dd")}
+                </time>
+              }
+              main={post.metadata.title}
+              trail={post.metadata.new ? "new" : undefined}
+              clip
+            />
           ))}
-        </ul>
-      </div>
+        </IndexList>
+      </PanelContent>
 
-      <div className="screen-line-top flex justify-center py-2">
-        <Button
-          className="gap-2 pr-2.5 pl-3"
-          variant="secondary"
-          size="sm"
-          nativeButton={false}
-          render={<Link href="/blog" />}
-        >
-          All posts
-          <ArrowRightIcon />
-        </Button>
-      </div>
+      <PanelViewAll href="/blog">All posts</PanelViewAll>
     </Panel>
   )
 }

@@ -7,10 +7,7 @@ function Panel({ className, ...props }: React.ComponentProps<"section">) {
   return (
     <section
       data-slot="panel"
-      className={cn(
-        "screen-line-top screen-line-bottom border-x border-line",
-        className
-      )}
+      className={cn("relative pt-14 first:pt-10", className)}
       {...props}
     />
   )
@@ -20,10 +17,7 @@ function PanelHeader({ className, ...props }: React.ComponentProps<"header">) {
   return (
     <header
       data-slot="panel-header"
-      className={cn(
-        "screen-line-bottom px-4 has-data-[slot=panel-description]:*:data-[slot=panel-title]:screen-line-bottom",
-        className
-      )}
+      className={cn("px-4", className)}
       {...props}
     />
   )
@@ -40,7 +34,7 @@ function PanelTitle({
     <Comp
       data-slot="panel-title"
       className={cn(
-        "group/panel-title font-heading text-3xl font-medium tracking-tight text-balance",
+        "group/panel-title plate w-fit font-mono text-sm font-normal text-faint",
         className
       )}
       {...props}
@@ -51,10 +45,7 @@ function PanelTitle({
 function PanelTitleSup({ className, ...props }: React.ComponentProps<"sup">) {
   return (
     <sup
-      className={cn(
-        "top-[-0.75em] ml-1 text-sm font-medium tracking-normal text-muted-foreground",
-        className
-      )}
+      className={cn("top-0 ml-1 text-sm font-normal text-faint/80", className)}
       {...props}
     />
   )
@@ -67,10 +58,7 @@ function PanelDescription({
   return (
     <div
       data-slot="panel-description"
-      className={cn(
-        "py-4 text-base text-balance text-muted-foreground",
-        className
-      )}
+      className={cn("pt-2 text-sm text-balance text-body", className)}
       {...props}
     />
   )
@@ -78,7 +66,11 @@ function PanelDescription({
 
 function PanelContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
-    <div data-slot="panel-body" className={cn("p-4", className)} {...props} />
+    <div
+      data-slot="panel-body"
+      className={cn("px-4 pt-3", className)}
+      {...props}
+    />
   )
 }
 

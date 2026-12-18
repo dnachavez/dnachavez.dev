@@ -31,6 +31,8 @@ export type Experience = {
   /** URL to the company's website. */
   companyWebsite?: string
   location?: string
+  /** Short form for compact lists, e.g. "CEB, PH". */
+  locationShort?: string
   locationType?: "On-site" | "Hybrid" | "Remote"
   /** Roles held at this company; keep newest first for display. */
   positions: ExperiencePosition[]

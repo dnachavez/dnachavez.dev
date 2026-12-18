@@ -5,7 +5,7 @@ export type { Event } from "./events-schema"
 
 /**
  * Every SDK import here is deferred. `trackEvent` is reachable from the copy
- * buttons, the command menu and the overview items, so a static import would
+ * buttons and the overview items, so a static import would
  * pull posthog-js, @openpanel/web and zod into the first chunk of any page
  * rendering one of them -- roughly 250 KB evaluated during hydration to
  * support something that only runs on a click.

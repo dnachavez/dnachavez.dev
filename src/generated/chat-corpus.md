@@ -527,12 +527,12 @@ Skills: AWS, OpenAI, Cloud-Native Architecture, Serverless, AI Agents, IoT, Dist
 - Kind: education
 - Title: Dumalag Central National High School
 - URL: /#education
-- Tokens: ~109
-- Keywords: Dumalag Central National High School, dumalag-cnhs, Senior High School, STEM Strand, App Development, Mobile Development, STEM, Prototyping, school, degree, study, university, education, gpa, graduate, thesis
+- Tokens: ~119
+- Keywords: Dumalag Central National High School, dumalag-cnhs, Senior High School, Science, Technology, Engineering, and Mathematics, App Development, Mobile Development, STEM, Prototyping, school, degree, study, university, education, gpa, graduate, thesis
 - Follow-ups: What did you achieve at Dumalag Central National High School? / What did you study at University of Southern Philippines Foundation? / What did you build for TCS Digital Innovation goIT App Development? / What did you build for DICT REGION VII HACKFORGOV2: Capture-the-Flag?
 
 School: Dumalag Central National High School
-Degree: Senior High School, STEM Strand
+Degree: Senior High School, Science, Technology, Engineering, and Mathematics
 Period: 08.2020 – 07.2022
 Skills: App Development, Mobile Development, STEM, Prototyping
 
@@ -642,12 +642,12 @@ Stage: University
 - Kind: certification
 - Title: TOPCIT Level 4 (Test of Practical Competency in ICT)
 - URL: /#certs
-- Tokens: ~68
-- Keywords: TOPCIT Level 4 (Test of Practical Competency in ICT), IITP/Ministry of Science and ICT (Korea), certification, certificate, credential, course
+- Tokens: ~61
+- Keywords: TOPCIT Level 4 (Test of Practical Competency in ICT), IITP Korea, certification, certificate, credential, course
 - Follow-ups: What other certifications do you hold? / Tell me about your Google Data Analytics Professional Certificate.
 
 Certification: TOPCIT Level 4 (Test of Practical Competency in ICT)
-Issuer: IITP/Ministry of Science and ICT (Korea)
+Issuer: IITP Korea
 Issued: 2025-12-10
 Credential URL: https://www.linkedin.com/posts/dnachavez_i-am-excited-to-announce-that-i-have-recently-activity-7425749891106353153-7eEK
 

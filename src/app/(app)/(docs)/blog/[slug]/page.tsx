@@ -2,7 +2,6 @@ import type { Metadata, Route } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { getTableOfContents } from "fumadocs-core/content/toc"
-import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react"
 import type { BlogPosting as PageSchema, WithContext } from "schema-dts"
 
 import { JSON_LD_ID } from "@/config/json-ld"
@@ -10,14 +9,7 @@ import { X_HANDLE } from "@/config/site"
 import { jsonLdBreadcrumbList, JsonLdScript } from "@/lib/json-ld"
 import { baseOpenGraph } from "@/lib/metadata"
 import { absoluteUrl } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
-import { Kbd } from "@/components/ui/kbd"
 import { Prose } from "@/components/ui/typography"
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/base/ui/tooltip"
 import { MDX } from "@/components/mdx"
 import { TOCInline } from "@/components/toc-inline"
 import { TOCMinimap } from "@/components/toc-minimap"
@@ -164,23 +156,13 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
       />
 
       <DocPageRoot>
-        <DocContainer>
-          <div className="screen-line-bottom h-px" />
+        <DocContainer className="relative z-2 bg-background">
+          <div className="flex items-center justify-between gap-4 px-4 pt-10">
+            <Link href="/blog" className="faint-link plate font-mono text-sm">
+              <span aria-hidden>←</span> Blog
+            </Link>
 
-          <div className="flex items-center justify-between p-2 pl-4">
-            <Button
-              className="h-7 gap-2 border-none px-0 tracking-wider text-muted-foreground hover:text-foreground hover:no-underline"
-              variant="link"
-              size="sm"
-              asChild
-            >
-              <Link href="/blog">
-                <ArrowLeftIcon />
-                Blog
-              </Link>
-            </Button>
-
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-[2ch]">
               <LLMCopyButtonWithViewOptions
                 markdownUrl={`/blog/${doc.slug}.mdx`}
               />
@@ -189,84 +171,12 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
                 title={doc.metadata.title}
                 url={`/blog/${doc.slug}`}
               />
-
-              {previous && (
-                <Tooltip>
-                  <TooltipTrigger
-                    render={
-                      <Button
-                        className="relative size-8 touch-manipulation border-none"
-                        variant="secondary"
-                        size="icon-sm"
-                        asChild
-                      >
-                        <Link
-                          href={`/blog/${previous.slug}`}
-                          aria-label="Previous post"
-                        >
-                          <span
-                            className="absolute size-12 pointer-fine:hidden"
-                            aria-hidden
-                          />
-                          <ArrowLeftIcon />
-                        </Link>
-                      </Button>
-                    }
-                  />
-                  <TooltipContent className="pr-2 pl-3">
-                    <div className="flex items-center gap-3">
-                      Previous post
-                      <Kbd>
-                        <ArrowLeftIcon />
-                      </Kbd>
-                    </div>
-                  </TooltipContent>
-                </Tooltip>
-              )}
-
-              {next && (
-                <Tooltip>
-                  <TooltipTrigger
-                    render={
-                      <Button
-                        className="relative size-8 touch-manipulation border-none"
-                        variant="secondary"
-                        size="icon-sm"
-                        asChild
-                      >
-                        <Link
-                          href={`/blog/${next.slug}`}
-                          aria-label="Next post"
-                        >
-                          <span
-                            className="absolute size-12 pointer-fine:hidden"
-                            aria-hidden
-                          />
-                          <ArrowRightIcon />
-                        </Link>
-                      </Button>
-                    }
-                  />
-                  <TooltipContent className="pr-2 pl-3">
-                    <div className="flex items-center gap-3">
-                      Next post
-                      <Kbd>
-                        <ArrowRightIcon />
-                      </Kbd>
-                    </div>
-                  </TooltipContent>
-                </Tooltip>
-              )}
             </div>
-          </div>
-
-          <div className="screen-line-top screen-line-bottom py-px">
-            <div className="h-4" />
           </div>
 
           <h1
             data-slot="doc-title"
-            className="screen-line-bottom px-4 text-4xl font-medium tracking-tight text-balance"
+            className="px-4 pt-8 text-xl font-medium text-balance text-ink"
           >
             {doc.metadata.title}
           </h1>
@@ -281,8 +191,8 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
         <DocGrid>
           <DocLeftCol />
 
-          <DocContentCol>
-            <Prose className="px-(--page-padding) pt-8 [--page-padding:--spacing(4)]">
+          <DocContentCol className="relative z-2 bg-background">
+            <Prose className="prose-sm px-(--page-padding) pt-4 [--page-padding:--spacing(4)] prose-h2:text-base prose-h2:font-medium prose-h3:text-sm prose-h3:font-medium [&_figure+p:has(>em:only-child)]:mt-2 [&_figure:has(+p>em:only-child)]:mb-2">
               <p className="text-muted-foreground">
                 {doc.metadata.description}
               </p>
@@ -294,7 +204,31 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
               </div>
             </Prose>
 
-            <div className="screen-line-top h-4" />
+            {(previous || next) && (
+              <nav
+                aria-label="More posts"
+                className="flex justify-between gap-4 px-4 pt-10 pb-4 font-mono text-sm"
+              >
+                {previous ? (
+                  <Link
+                    href={`/blog/${previous.slug}`}
+                    className="faint-link plate"
+                  >
+                    <span aria-hidden>←</span> {previous.metadata.title}
+                  </Link>
+                ) : (
+                  <span />
+                )}
+                {next && (
+                  <Link
+                    href={`/blog/${next.slug}`}
+                    className="faint-link plate text-right"
+                  >
+                    {next.metadata.title} <span aria-hidden>→</span>
+                  </Link>
+                )}
+              </nav>
+            )}
           </DocContentCol>
 
           <DocRightCol>
