@@ -3,9 +3,8 @@ title: What I still check before merging AI-written code
 description: >-
   I delegate planning, implementation, and QA to coding agents. Here’s what I
   still verify myself before a change with real consequences goes in.
-createdAt: '2026-12-18'
-updatedAt: '2026-12-18'
-new: true
+createdAt: "2026-12-18"
+updatedAt: "2026-12-18"
 ---
 
 If agents planned the change, wrote the code, and ran QA, what’s left for me to review?
@@ -32,6 +31,6 @@ I don’t need to redo the agent’s entire review. I do need to inspect the evi
 
 Take a booking API. This is a simplified example: our app sends a request to create a booking, the provider saves it, and the response never reaches us. From our side, it looks like a timeout. If we retry as a new operation, we might create a second booking.
 
-A test where the provider fails *before* saving anything won’t catch that. I’d ask QA to simulate the provider saving the booking and then dropping the response. On retry, I’d want proof that there’s still only one booking. If the provider supports idempotency keys, I’d also check that both attempts reuse the same key. If it doesn’t, I wouldn’t assume retrying is safe.
+A test where the provider fails _before_ saving anything won’t catch that. I’d ask QA to simulate the provider saving the booking and then dropping the response. On retry, I’d want proof that there’s still only one booking. If the provider supports idempotency keys, I’d also check that both attempts reuse the same key. If it doesn’t, I wouldn’t assume retrying is safe.
 
 That’s a small test, but it answers the question I care about before merging. The agent can write it and run it. My job is to make sure we’re testing the right failure.
