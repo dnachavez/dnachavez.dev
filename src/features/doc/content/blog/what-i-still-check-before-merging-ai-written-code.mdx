@@ -1,0 +1,36 @@
+---
+title: What I still check before merging AI-written code
+description: >-
+  I delegate planning, implementation, and QA to coding agents. Here’s what I
+  still verify myself before a change with real consequences goes in.
+createdAt: "2026-12-18"
+updatedAt: "2026-12-18"
+---
+
+If agents planned the change, wrote the code, and ran QA, what’s left for me to review?
+
+I use coding agents for all three. I also have them review the plan before implementation. By the time I see a diff, a lot of work has already happened. The part I still want to understand is whether the change behaves the way I meant it to, especially when something goes wrong.
+
+## Catch the bad assumption before it becomes a test
+
+I separate planning from implementation because it’s easier to challenge a decision before there’s a diff to defend. A plan can say “retry failed requests” and sound reasonable. But did the request actually fail, or did we just stop waiting for the response? Those aren’t the same thing.
+
+That distinction belongs in the plan. If the plan treats every timeout as a failed operation, the implementation can follow it exactly and the tests can still pass. QA will tell me that the code does what the plan says. It won’t necessarily tell me the plan was wrong.
+
+## Check the behavior I’d be on the hook for
+
+Before I merge a consequential change, I want to be able to answer three questions:
+
+- **What changes for the user?** I should be able to explain the new behavior without reading the diff back to someone.
+- **What happens if the operation only partly succeeds?** I look for the point where our system and another system can disagree about what happened.
+- **What did QA actually prove?** “Tests passed” is useful, but I want to know which behavior the tests would catch if it broke tomorrow.
+
+I don’t need to redo the agent’s entire review. I do need to inspect the evidence for the behavior I’m relying on.
+
+## A timeout isn’t proof that nothing happened
+
+Take a booking API. This is a simplified example: our app sends a request to create a booking, the provider saves it, and the response never reaches us. From our side, it looks like a timeout. If we retry as a new operation, we might create a second booking.
+
+A test where the provider fails _before_ saving anything won’t catch that. I’d ask QA to simulate the provider saving the booking and then dropping the response. On retry, I’d want proof that there’s still only one booking. If the provider supports idempotency keys, I’d also check that both attempts reuse the same key. If it doesn’t, I wouldn’t assume retrying is safe.
+
+That’s a small test, but it answers the question I care about before merging. The agent can write it and run it. My job is to make sure we’re testing the right failure.
