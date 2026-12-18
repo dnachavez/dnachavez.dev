@@ -125,7 +125,7 @@ export function Photo({
   className?: string
 }) {
   return (
-    <figure className={cn("m-0 flex flex-col gap-2", className)}>
+    <figure className={cn("m-0 flex flex-col gap-1.5", className)}>
       <div className="relative [&_img]:rounded-xl">
         <ImageZoom>
           <Image
@@ -148,7 +148,7 @@ export function Photo({
       </div>
 
       {caption ? (
-        <figcaption className="text-center text-xs text-pretty text-muted-foreground">
+        <figcaption className="font-mono text-xs text-pretty text-faint italic">
           {caption}
         </figcaption>
       ) : null}
