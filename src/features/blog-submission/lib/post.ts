@@ -37,9 +37,12 @@ export const postInputShape = {
     .refine((value) => !/^\s*(import|export)\s/m.test(value), {
       message: "must not contain import or export statements",
     })
-    /** remark-code-import reads `file=` fences from disk at build time. */
-    .refine((value) => !/^\s*(`{3,}|~{3,}).*\bfile=/m.test(value), {
-      message: "code fences must not use file=",
+    /**
+     * remark-code-import reads `file=` fences from disk at build time. Matched
+     * anywhere, not per fence, since fences nest in lists and blockquotes.
+     */
+    .refine((value) => !value.includes("file="), {
+      message: "must not contain file=",
     })
     .describe(
       "Post body in MDX without frontmatter. Use Markdown; start sections at ## headings."
