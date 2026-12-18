@@ -12,16 +12,6 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import {
-  ClaudeIcon,
-  CursorIcon,
-  GitHubIcon,
-  GrokIcon,
-  MarkdownIcon,
-  OpenAIIcon,
-  SciraIcon,
-  V0Icon,
-} from "@/components/icons"
 
 const cache = new Map<string, string>()
 
@@ -114,12 +104,10 @@ export function ViewOptions({
       {
         title: "View as Markdown",
         href: fullMarkdownUrl,
-        icon: MarkdownIcon,
       },
       {
         title: "Open in GitHub",
         href: `https://github.com/dnachavez/dnachavez.dev/blob/main/src/features/doc/content/${markdownUrl.replace(/^\//, "")}`,
-        icon: GitHubIcon,
       },
       {
         title: "Open in ChatGPT",
@@ -127,35 +115,30 @@ export function ViewOptions({
           hints: "search",
           q,
         })}`,
-        icon: OpenAIIcon,
       },
       {
         title: "Open in Claude",
         href: `https://claude.ai/new?${new URLSearchParams({
           q,
         })}`,
-        icon: ClaudeIcon,
       },
       {
         title: "Open in Cursor",
         href: `https://cursor.com/link/prompt?${new URLSearchParams({
           text: q,
         })}`,
-        icon: CursorIcon,
       },
       {
         title: "Open in Grok",
         href: `https://grok.com/?${new URLSearchParams({
           q,
         })}`,
-        icon: GrokIcon,
       },
       {
         title: "Open in Scira AI",
         href: `https://scira.ai/?${new URLSearchParams({
           q,
         })}`,
-        icon: SciraIcon,
       },
     ]
 
@@ -165,7 +148,6 @@ export function ViewOptions({
         href: `https://v0.app/?${new URLSearchParams({
           q,
         })}`,
-        icon: V0Icon,
       })
     }
 
@@ -184,16 +166,18 @@ export function ViewOptions({
       </DropdownMenuTrigger>
 
       <DropdownMenuContent
-        className="w-fit"
-        align="start"
-        alignOffset={-6}
+        className="w-fit rounded-none border border-line bg-background p-1 font-mono text-sm shadow-none ring-0"
+        align="end"
         collisionPadding={16}
         onCloseAutoFocus={(e) => e.preventDefault()}
       >
-        {items.map(({ title, href, icon: Icon }) => (
-          <DropdownMenuItem key={href} asChild>
+        {items.map(({ title, href }) => (
+          <DropdownMenuItem
+            className="rounded-none text-faint focus:bg-ink focus:text-background"
+            key={href}
+            asChild
+          >
             <a href={href} rel="noopener" target="_blank">
-              <Icon />
               {title}
             </a>
           </DropdownMenuItem>
