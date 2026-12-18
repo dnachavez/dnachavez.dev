@@ -63,12 +63,10 @@ export default function Page() {
       <div className="min-h-svh">
         <PageHeading>
           <PageHeadingBackLink href="/">Home</PageHeadingBackLink>
-          <PageHeadingTitle>{tagline}</PageHeadingTitle>
+          <PageHeadingTitle>{title}</PageHeadingTitle>
         </PageHeading>
 
-        <p className="screen-line-bottom p-4 text-base text-balance text-muted-foreground">
-          {description}
-        </p>
+        <div className="h-3" />
 
         {/*
           A fixed height rather than a viewport calculation. The heading above

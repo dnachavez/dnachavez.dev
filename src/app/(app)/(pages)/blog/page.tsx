@@ -101,12 +101,8 @@ export default function Page() {
             <PageHeadingBackLink href="/">Home</PageHeadingBackLink>
             <div className="flex w-full items-center justify-between gap-4">
               <PageHeadingTitle>{title}</PageHeadingTitle>
-              <div className="w-full max-w-64 *:data-[slot=input-group]:h-8">
-                <Suspense
-                  fallback={
-                    <div className="flex h-8 w-full rounded-lg border border-input dark:bg-input/30" />
-                  }
-                >
+              <div className="w-full max-w-48">
+                <Suspense fallback={<div className="h-5" />}>
                   <PostSearchInput />
                 </Suspense>
               </div>
