@@ -34,10 +34,11 @@ export function ChatSuggestions({
           <button
             type="button"
             disabled={disabled}
-            className="faint-link plate cursor-pointer text-left disabled:cursor-not-allowed disabled:opacity-50"
+            className="faint-link plate flex cursor-pointer gap-[1ch] text-left disabled:cursor-not-allowed disabled:opacity-50"
             onClick={() => onSelect(question)}
           >
-            <span aria-hidden>→</span> {question}
+            <span aria-hidden>→</span>
+            <span>{question}</span>
           </button>
         </li>
       ))}
