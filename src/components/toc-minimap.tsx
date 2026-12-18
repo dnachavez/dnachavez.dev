@@ -51,7 +51,7 @@ export function TOCMinimap({
           />
 
           <HoverCardContent
-            className="w-56 overflow-hidden p-0 duration-200 data-[side=left]:slide-in-from-right-3 data-[side=left]:slide-out-to-right-3 data-open:zoom-in-100 data-closed:zoom-out-100"
+            className="w-56 overflow-hidden rounded-none border border-faint/40 bg-background p-0 font-mono shadow-none ring-0 duration-200 data-[side=left]:slide-in-from-right-3 data-[side=left]:slide-out-to-right-3 data-open:zoom-in-100 data-closed:zoom-out-100"
             align="start"
             alignOffset={0}
             side="left"
@@ -84,10 +84,10 @@ function Minimap() {
           data-depth={item.original.depth}
           data-active={item.active}
           className={cn(
-            "pointer-events-none h-0.5 w-6 shrink-0 rounded-xs bg-ring/50 transition-[background-color] duration-200 ease-out",
+            "pointer-events-none h-px w-6 shrink-0 bg-faint/50 transition-[background-color] duration-200 ease-out",
             "data-[depth=3]:ml-2 data-[depth=3]:w-4",
             "data-[depth=4]:ml-4 data-[depth=4]:w-2",
-            "data-active:bg-foreground"
+            "data-active:bg-ink"
           )}
           aria-hidden
         />
@@ -119,17 +119,17 @@ function TOCList() {
   const items = useItems()
 
   return (
-    <ul className="flex size-full flex-col px-6 py-4 text-sm">
+    <ul className="flex size-full flex-col px-3 py-2 text-sm">
       {items.map((item) => (
-        <li key={item.id} className="flex py-1">
+        <li key={item.id} className="flex py-0.5">
           <a
             href={item.original.url}
             data-depth={item.original.depth}
             data-active={item.active}
             className={cn(
               "line-clamp-2 w-full transition-[color] duration-200",
-              "text-muted-foreground hover:text-foreground data-active:text-foreground",
-              "data-[depth=3]:pl-4 data-[depth=4]:pl-8"
+              "text-faint hover:text-ink data-active:text-ink",
+              "data-[depth=3]:pl-[2ch] data-[depth=4]:pl-[4ch]"
             )}
             onClick={handleItemClick}
           >
