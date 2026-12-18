@@ -1,4 +1,7 @@
 import matter from "gray-matter"
+import * as markdownPlugin from "prettier/plugins/markdown"
+import * as yamlPlugin from "prettier/plugins/yaml"
+import { format } from "prettier/standalone"
 import { z } from "zod"
 
 import { findUnsafeMdx } from "./mdx-safety"
@@ -85,10 +88,10 @@ export function manilaDate(now: Date) {
   }).format(now)
 }
 
-export function preparePost(
+export async function preparePost(
   input: PostInput,
   now = new Date()
-): PreparedPost | { error: string } {
+): Promise<PreparedPost | { error: string }> {
   const slug = input.slug ?? slugify(input.title)
   if (!slugSchema.safeParse(slug).success) {
     return { error: "slug: could not derive a valid slug; pass one explicitly" }
@@ -104,7 +107,13 @@ export function preparePost(
   }
   const body = input.content.trim()
 
-  const file = matter.stringify(`\n${body}\n`, frontmatter)
+  // CI runs `prettier --check` on content, so the committed file must already be formatted.
+  // Embedded code is left alone, matching the .prettierrc override for content.
+  const file = await format(matter.stringify(`\n${body}\n`, frontmatter), {
+    parser: "mdx",
+    plugins: [markdownPlugin, yamlPlugin],
+    embeddedLanguageFormatting: "off",
+  })
 
   /** The schema saw the raw input; this checks the body exactly as the site will read it. */
   const unsafe = findUnsafeMdx(matter(file).content)

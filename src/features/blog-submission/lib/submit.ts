@@ -19,7 +19,7 @@ export async function submitBlogPost(
   target: GitHubTarget,
   input: PostInput
 ): Promise<SubmissionOutcome> {
-  const post = preparePost(input)
+  const post = await preparePost(input)
   if ("error" in post) return { status: 400, body: { error: post.error } }
 
   const result = await submitPost(target, post)

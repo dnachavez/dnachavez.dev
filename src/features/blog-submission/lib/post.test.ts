@@ -1,4 +1,7 @@
 import matter from "gray-matter"
+import * as markdownPlugin from "prettier/plugins/markdown"
+import * as yamlPlugin from "prettier/plugins/yaml"
+import { format } from "prettier/standalone"
 import { describe, expect, it } from "vitest"
 
 import { manilaDate, postInputSchema, preparePost, slugify } from "./post"
@@ -69,8 +72,8 @@ describe("manilaDate", () => {
 })
 
 describe("preparePost", () => {
-  it("builds a file that parses back to string dates", () => {
-    const post = preparePost(valid, new Date("2026-12-18T04:00:00Z"))
+  it("builds a file that parses back to string dates", async () => {
+    const post = await preparePost(valid, new Date("2026-12-18T04:00:00Z"))
     if ("error" in post) throw new Error(post.error)
 
     expect(post.path).toBe(
@@ -89,15 +92,40 @@ describe("preparePost", () => {
   it.each([
     ["ESM", "    export const a = 1"],
     ["file= fence", "    ```ts file=x\n    ```"],
-  ])("rejects %s hidden behind indentation the trim removes", (_, content) => {
-    expect(preparePost({ ...valid, content })).toEqual({
-      error: expect.stringContaining("content:"),
+  ])(
+    "rejects %s hidden behind indentation the trim removes",
+    async (_, content) => {
+      expect(await preparePost({ ...valid, content })).toEqual({
+        error: expect.stringContaining("content:"),
+      })
+    }
+  )
+
+  it("errors when no slug can be derived", async () => {
+    expect(await preparePost({ ...valid, title: "!!!" })).toEqual({
+      error: expect.stringContaining("slug"),
     })
   })
 
-  it("errors when no slug can be derived", () => {
-    expect(preparePost({ ...valid, title: "!!!" })).toEqual({
-      error: expect.stringContaining("slug"),
-    })
+  it("writes a file that passes the repository's prettier check", async () => {
+    const post = await preparePost(
+      {
+        ...valid,
+        content:
+          "Some *emphasis* and a list:\n\n* one\n* two\n\n```ts\nconst a = 'x'\n```",
+      },
+      new Date("2026-12-18T04:00:00Z")
+    )
+    if ("error" in post) throw new Error(post.error)
+
+    expect(post.file).toContain("_emphasis_")
+    expect(post.file).toContain("const a = 'x'")
+    expect(
+      await format(post.file, {
+        parser: "mdx",
+        plugins: [markdownPlugin, yamlPlugin],
+        embeddedLanguageFormatting: "off",
+      })
+    ).toBe(post.file)
   })
 })
