@@ -81,7 +81,7 @@ curl -X POST https://dnachavez.dev/api/blog-posts \
   -d '{"title":"Hello","description":"One line.","content":"## Intro\n\nBody."}'
 ```
 
-Responses: `201` with `pullRequestUrl`, `branch`, `slug` and `previewPath`; `400` with field issues; `401`; `409` if the slug is already used in any blog folder or its branch exists; `502` if GitHub fails. The server sets `createdAt`, `updatedAt` and `new: true`, parses the body as MDX, and rejects `import`/`export`, `{expressions}` and `file=` code fences.
+Responses: `201` with `pullRequestUrl`, `branch`, `slug` and `previewPath`; `400` with field issues; `401`; `409` if the slug is already used in any blog folder or its branch exists; `502` if GitHub fails. The server sets `createdAt` and `updatedAt` (the "new" badge goes to the latest post automatically), parses the body as MDX, and rejects `import`/`export`, `{expressions}` and `file=` code fences.
 
 ## Before pushing
 
