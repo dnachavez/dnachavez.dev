@@ -97,7 +97,7 @@ export default function Page() {
             <PageHeadingTitle>{title}</PageHeadingTitle>
           </PageHeading>
 
-          <div className="px-4 pt-4">
+          <div className="px-4 pt-3">
             <IndexList lead="10ch">
               {PROJECTS.map((project) => (
                 <ProjectRow key={project.id} project={project} />

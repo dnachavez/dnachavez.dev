@@ -9,7 +9,7 @@ import { baseOpenGraph } from "@/lib/metadata"
 import { absoluteUrl } from "@/lib/utils"
 import {
   PageHeading,
-  PageHeadingTagline,
+  PageHeadingDescription,
   PageHeadingTitle,
 } from "@/components/page-heading"
 import { PostList } from "@/features/blog/components/post-list"
@@ -98,11 +98,11 @@ export default function Page() {
       <div className="min-h-svh">
         <div className="relative z-2 bg-background pb-4">
           <PageHeading>
-            <PageHeadingTagline>{title}</PageHeadingTagline>
-            <PageHeadingTitle>{description}</PageHeadingTitle>
+            <PageHeadingTitle>{title}</PageHeadingTitle>
+            <PageHeadingDescription>{description}</PageHeadingDescription>
           </PageHeading>
 
-          <div className="h-4" />
+          <div className="h-3" />
 
           <div className="px-4">
             <Suspense

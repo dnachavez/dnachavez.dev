@@ -148,7 +148,7 @@ export default function Page() {
             <PageHeadingTitle>{title}</PageHeadingTitle>
           </PageHeading>
 
-          <div className="px-4 pt-4">
+          <div className="px-4 pt-3">
             <ExperienceList experiences={EXPERIENCES} />
           </div>
         </div>

@@ -72,10 +72,10 @@ export default function TestimonialsPage() {
         <div className="relative z-2 bg-background pb-4">
           <PageHeading>
             <PageHeadingBackLink href="/">Home</PageHeadingBackLink>
-            <PageHeadingTitle>Trusted by clients</PageHeadingTitle>
+            <PageHeadingTitle>Testimonials</PageHeadingTitle>
           </PageHeading>
 
-          <div className="px-4 pt-4">
+          <div className="px-4 pt-3">
             <TestimonialList items={TESTIMONIALS} />
           </div>
         </div>
