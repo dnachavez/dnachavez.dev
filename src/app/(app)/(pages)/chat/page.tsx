@@ -62,7 +62,7 @@ export default function Page() {
 
       <div className="min-h-svh">
         <PageHeading>
-          <PageHeadingBackLink href="/">Home</PageHeadingBackLink>
+          <PageHeadingBackLink href="/" label="Home" />
           <PageHeadingTitle>{title}</PageHeadingTitle>
         </PageHeading>
 

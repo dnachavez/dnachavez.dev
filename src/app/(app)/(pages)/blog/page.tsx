@@ -98,14 +98,12 @@ export default function Page() {
       <div className="min-h-svh">
         <div className="relative z-2 bg-background pb-4">
           <PageHeading>
-            <PageHeadingBackLink href="/">Home</PageHeadingBackLink>
-            <div className="flex w-full items-center justify-between gap-4">
-              <PageHeadingTitle>{title}</PageHeadingTitle>
-              <div className="w-full max-w-48">
-                <Suspense fallback={<div className="h-5" />}>
-                  <PostSearchInput />
-                </Suspense>
-              </div>
+            <PageHeadingBackLink href="/" label="Home" />
+            <PageHeadingTitle>{title}</PageHeadingTitle>
+            <div className="ml-auto w-full max-w-48">
+              <Suspense fallback={<div className="h-5" />}>
+                <PostSearchInput />
+              </Suspense>
             </div>
           </PageHeading>
 

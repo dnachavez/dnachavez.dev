@@ -12,7 +12,7 @@ export function PageHeading({
   return (
     <div
       data-slot="page-heading"
-      className={cn("flex flex-col items-start gap-3 px-4 pt-10", className)}
+      className={cn("flex items-center gap-2 px-4 pt-10", className)}
       {...props}
     >
       {children}
@@ -22,21 +22,23 @@ export function PageHeading({
 
 export function PageHeadingBackLink({
   href,
-  children,
+  label,
   className,
   ...props
 }: Omit<React.ComponentProps<"a">, "href" | "children"> & {
   href: Route
-  children: React.ReactNode
+  label: string
 }) {
   return (
     <Link
       data-slot="page-heading-back-link"
       href={href}
       className={cn("faint-link plate font-mono text-sm", className)}
+      aria-label={label}
+      title={label}
       {...props}
     >
-      <span aria-hidden>←</span> {children}
+      <span aria-hidden>←</span>
     </Link>
   )
 }

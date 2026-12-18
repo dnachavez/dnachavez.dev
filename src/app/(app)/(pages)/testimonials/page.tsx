@@ -71,7 +71,7 @@ export default function TestimonialsPage() {
       <div className="min-h-svh">
         <div className="relative z-2 bg-background pb-4">
           <PageHeading>
-            <PageHeadingBackLink href="/">Home</PageHeadingBackLink>
+            <PageHeadingBackLink href="/" label="Home" />
             <PageHeadingTitle>Testimonials</PageHeadingTitle>
           </PageHeading>
 
