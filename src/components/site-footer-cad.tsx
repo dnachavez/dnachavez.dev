@@ -56,114 +56,118 @@ export function SiteFooterCad() {
             <BackToTop className="faint-link plate" />
           </div>
 
-          <dl className="flex flex-col gap-0.5 px-4 font-mono text-sm">
-            <Field label="Crafted by">
-              <a
-                className="link-underline"
-                href={xLink.href}
-                target="_blank"
-                rel="noopener"
-              >
-                {xLink.handle}
-              </a>
-            </Field>
+          <dl className="grid gap-x-[3ch] gap-y-0.5 px-4 font-mono text-sm sm:grid-cols-2">
+            <div className="flex flex-col gap-0.5">
+              <Field label="Crafted by">
+                <a
+                  className="link-underline"
+                  href={xLink.href}
+                  target="_blank"
+                  rel="noopener"
+                >
+                  {xLink.handle}
+                </a>
+              </Field>
 
-            <Field label="Build">
-              <BuildValue build={build} />
-            </Field>
+              <Field label="Build">
+                <BuildValue build={build} />
+              </Field>
 
-            <Field label="Date">
-              <time dateTime={build.date}>{build.date}</time>
-            </Field>
+              <Field label="Date">
+                <time dateTime={build.date}>{build.date}</time>
+              </Field>
 
-            <Field label="Writing">
-              <Link className="link-underline" href="/blog">
-                {postCount} {postCount === 1 ? "post" : "posts"}
-              </Link>
-            </Field>
+              <Field label="Writing">
+                <Link className="link-underline" href="/blog">
+                  {postCount} {postCount === 1 ? "post" : "posts"}
+                </Link>
+              </Field>
 
-            <Field label="Deployed on">Vercel</Field>
+              <Field label="Deployed on">Vercel</Field>
 
-            <Field label="Source code">
-              <a
-                className="link-underline"
-                href={SOURCE_CODE_GITHUB_URL}
-                target="_blank"
-                rel="noopener"
-              >
-                GitHub
-              </a>
-            </Field>
+              <Field label="Source code">
+                <a
+                  className="link-underline"
+                  href={SOURCE_CODE_GITHUB_URL}
+                  target="_blank"
+                  rel="noopener"
+                >
+                  GitHub
+                </a>
+              </Field>
 
-            <Field label="License">
-              <a
-                className="link-underline"
-                href={LICENSE.url}
-                target="_blank"
-                rel="noopener"
-              >
-                {LICENSE.name}
-              </a>
-            </Field>
+              <Field label="License">
+                <a
+                  className="link-underline"
+                  href={LICENSE.url}
+                  target="_blank"
+                  rel="noopener"
+                >
+                  {LICENSE.name}
+                </a>
+              </Field>
 
-            <Field label="Typeface">Geist Mono, Geist Pixel</Field>
+              <Field label="Typeface">Geist Mono, Geist Pixel</Field>
 
-            <Field label="Stack">
-              <ul className="flex flex-col gap-0.5">
-                {stack.map((entry) => (
-                  <li key={entry}>{entry}</li>
-                ))}
-              </ul>
-            </Field>
+              <Field label="Stack">
+                <ul className="flex flex-col gap-0.5">
+                  {stack.map((entry) => (
+                    <li key={entry}>{entry}</li>
+                  ))}
+                </ul>
+              </Field>
+            </div>
 
-            <Field label="Analytics">
-              <ul className="flex flex-col gap-0.5">
-                <li>
-                  <a
-                    className="link-underline"
-                    href={OPENPANEL_URL}
-                    target="_blank"
-                    rel="noopener"
-                  >
-                    OpenPanel
-                  </a>
-                </li>
-                <li>PostHog</li>
-              </ul>
-            </Field>
-
-            {/* A badge has no text baseline, so this row centers on the line box. */}
-            <Field label="Protected by" className="items-center">
-              <a
-                className="flex h-5 items-center text-faint transition-[color] hover:text-ink"
-                href={
-                  process.env.NEXT_PUBLIC_DMCA_URL ||
-                  "https://www.dmca.com/ProtectionPro.aspx"
-                }
-                target="_blank"
-                rel="noopener"
-                aria-label="DMCA.com Protection Status"
-              >
-                <DmcaIcon className="h-4 w-auto" />
-              </a>
-            </Field>
-
-            <Field label="Inspired by">
-              <ol className="flex flex-col gap-0.5">
-                {INSPIRED_BY.map((name, index) => (
-                  <li className="flex gap-2" key={name}>
-                    {/* Hidden: the list element already conveys the position. */}
-                    <span
-                      className="font-mono text-muted-foreground/80"
-                      aria-hidden
+            <div className="flex flex-col gap-0.5">
+              <Field label="Analytics">
+                <ul className="flex flex-col gap-0.5">
+                  <li>
+                    <a
+                      className="link-underline"
+                      href={OPENPANEL_URL}
+                      target="_blank"
+                      rel="noopener"
                     >
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    {name}
+                      OpenPanel
+                    </a>
                   </li>
-                ))}
-              </ol>
-            </Field>
+                  <li>PostHog</li>
+                </ul>
+              </Field>
+
+              {/* A badge has no text baseline, so this row centers on the line box. */}
+              <Field label="Protected by" className="items-center">
+                <a
+                  className="flex h-5 items-center text-faint transition-[color] hover:text-ink"
+                  href={
+                    process.env.NEXT_PUBLIC_DMCA_URL ||
+                    "https://www.dmca.com/ProtectionPro.aspx"
+                  }
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="DMCA.com Protection Status"
+                >
+                  <DmcaIcon className="h-4 w-auto" />
+                </a>
+              </Field>
+
+              <Field label="Inspired by">
+                <ol className="flex flex-col gap-0.5">
+                  {INSPIRED_BY.map((name, index) => (
+                    <li className="flex gap-2" key={name}>
+                      {/* Hidden: the list element already conveys the position. */}
+                      <span
+                        className="font-mono text-muted-foreground/80"
+                        aria-hidden
+                      >
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      {name}
+                    </li>
+                  ))}
+                </ol>
+              </Field>
+            </div>
           </dl>
         </div>
       </div>
