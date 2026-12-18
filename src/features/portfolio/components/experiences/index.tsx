@@ -5,7 +5,6 @@ import {
   PanelContent,
   PanelHeader,
   PanelTitle,
-  PanelTitleSup,
 } from "@/features/portfolio/components/panel"
 import { PanelViewAll } from "@/features/portfolio/components/panel-view-all"
 import { EXPERIENCES } from "@/features/portfolio/data/experiences"
@@ -25,7 +24,6 @@ export function Experiences() {
       <PanelHeader>
         <PanelTitle>
           <a href={`#${ID}`}>Experience</a>
-          <PanelTitleSup>({EXPERIENCES.length})</PanelTitleSup>
         </PanelTitle>
       </PanelHeader>
 

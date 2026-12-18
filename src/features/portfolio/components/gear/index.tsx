@@ -4,7 +4,6 @@ import {
   Panel,
   PanelHeader,
   PanelTitle,
-  PanelTitleSup,
 } from "@/features/portfolio/components/panel"
 import { GEAR } from "@/features/portfolio/data/gear"
 import type { Gear } from "@/features/portfolio/types/gear"
@@ -17,7 +16,6 @@ export function Gear() {
       <PanelHeader>
         <PanelTitle>
           <a href={`#${ID}`}>Gear</a>
-          <PanelTitleSup>({GEAR.length})</PanelTitleSup>
         </PanelTitle>
       </PanelHeader>
 

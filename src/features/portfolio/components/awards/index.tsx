@@ -8,7 +8,6 @@ import {
   PanelContent,
   PanelHeader,
   PanelTitle,
-  PanelTitleSup,
 } from "@/features/portfolio/components/panel"
 import { AWARDS } from "@/features/portfolio/data/awards"
 import type { Award } from "@/features/portfolio/types/awards"
@@ -25,7 +24,6 @@ export function Awards() {
       <PanelHeader>
         <PanelTitle>
           <a href={`#${ID}`}>Awards</a>
-          <PanelTitleSup>({AWARDS.length})</PanelTitleSup>
         </PanelTitle>
       </PanelHeader>
 

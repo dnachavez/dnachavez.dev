@@ -6,7 +6,6 @@ import {
   PanelContent,
   PanelHeader,
   PanelTitle,
-  PanelTitleSup,
 } from "@/features/portfolio/components/panel"
 import { CERTIFICATIONS } from "@/features/portfolio/data/certifications"
 
@@ -18,7 +17,6 @@ export function Certifications() {
       <PanelHeader>
         <PanelTitle>
           <a href={`#${ID}`}>Certifications</a>
-          <PanelTitleSup>({CERTIFICATIONS.length})</PanelTitleSup>
         </PanelTitle>
       </PanelHeader>
 
