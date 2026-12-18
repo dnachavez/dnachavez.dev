@@ -57,7 +57,7 @@ export function NavMobile({ items }: { items: NavItem<Route>[] }) {
                 key={link.href}
                 href={link.href}
                 aria-current={isActive ? "page" : undefined}
-                className="px-2 py-1 text-faint hover:bg-ink hover:text-background focus-visible:bg-ink focus-visible:text-background focus-visible:outline-none aria-[current=page]:text-ink"
+                className="px-2 py-1 text-faint hover:bg-ink hover:text-background focus-visible:bg-ink focus-visible:text-background focus-visible:outline-none aria-[current=page]:text-ink hover:aria-[current=page]:text-background focus-visible:aria-[current=page]:text-background"
                 onClick={() => handleOpenChange(false)}
               >
                 {link.title}
