@@ -4,26 +4,13 @@ import Link from "next/link"
 import { MAIN_NAV } from "@/config/site"
 import { NavDesktop } from "@/components/nav-desktop"
 import { ThemeToggle } from "@/components/theme-toggle"
-import { getAllDocs } from "@/features/doc/data/documents"
-import type { DocPreview } from "@/features/doc/types/document"
 import { USER } from "@/features/portfolio/data/user"
 
 const BrandContextMenu = dynamic(
   () => import("@/components/brand-context-menu")
 )
 
-const CommandMenu = dynamic(() => import("@/components/command-menu"))
-
 export function SiteHeader() {
-  const docs = getAllDocs()
-
-  // Minimize data serialized to client component - only send necessary fields
-  const docPreviews: DocPreview[] = docs.map((doc) => ({
-    slug: doc.slug,
-    title: doc.metadata.title,
-    category: doc.metadata.category,
-  }))
-
   // Not sticky: like jarocki.me, the header sits below a tall band of open
   // space where the backdrop shows.
   return (
@@ -42,8 +29,7 @@ export function SiteHeader() {
 
         <NavDesktop items={MAIN_NAV} />
 
-        <div className="flex items-center gap-1 max-sm:*:data-[slot=command-menu-trigger]:hidden">
-          <CommandMenu docs={docPreviews} enabledHotkeys />
+        <div className="flex items-center gap-1">
           <ThemeToggle />
         </div>
       </div>

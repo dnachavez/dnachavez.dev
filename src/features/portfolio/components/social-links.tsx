@@ -11,6 +11,9 @@ import {
 import { SOCIAL_LINKS } from "@/features/portfolio/data/social-links"
 import { USER } from "@/features/portfolio/data/user"
 
+const CV_URL =
+  "https://drive.google.com/file/d/1v-59VtqLKi38X3ws97qXN-oW4ch5qMEw/view?usp=sharing"
+
 export function SocialLinks() {
   return (
     <Panel>
@@ -43,6 +46,27 @@ export function SocialLinks() {
             lead="Contact"
             main="Save as .vcf"
             trail={<span aria-hidden>↓</span>}
+          />
+          <IndexRow
+            href={CV_URL}
+            external
+            lead="CV"
+            main="View or download"
+            trail={<span aria-hidden>↗</span>}
+          />
+          <IndexRow
+            href="/llms.txt"
+            external
+            lead="llms.txt"
+            main="This site, for LLMs"
+            trail={<span aria-hidden>↗</span>}
+          />
+          <IndexRow
+            href="/rss"
+            external
+            lead="RSS"
+            main="Blog feed"
+            trail={<span aria-hidden>↗</span>}
           />
         </IndexList>
       </PanelContent>
