@@ -6,7 +6,6 @@ import {
   PanelTitle,
   PanelTitleSup,
 } from "@/features/portfolio/components/panel"
-import { PanelTitleCopy } from "@/features/portfolio/components/panel-title-copy"
 import { GEAR } from "@/features/portfolio/data/gear"
 import type { Gear } from "@/features/portfolio/types/gear"
 
@@ -19,7 +18,6 @@ export function Gear() {
         <PanelTitle>
           <a href={`#${ID}`}>Gear</a>
           <PanelTitleSup>({GEAR.length})</PanelTitleSup>
-          <PanelTitleCopy id={ID} />
         </PanelTitle>
       </PanelHeader>
 

@@ -8,7 +8,6 @@ import {
   PanelTitle,
   PanelTitleSup,
 } from "@/features/portfolio/components/panel"
-import { PanelTitleCopy } from "@/features/portfolio/components/panel-title-copy"
 import { CERTIFICATIONS } from "@/features/portfolio/data/certifications"
 
 const ID = "certs"
@@ -20,7 +19,6 @@ export function Certifications() {
         <PanelTitle>
           <a href={`#${ID}`}>Certifications</a>
           <PanelTitleSup>({CERTIFICATIONS.length})</PanelTitleSup>
-          <PanelTitleCopy id={ID} />
         </PanelTitle>
       </PanelHeader>
 

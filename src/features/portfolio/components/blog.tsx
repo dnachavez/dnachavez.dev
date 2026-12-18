@@ -9,7 +9,6 @@ import {
   PanelTitle,
   PanelTitleSup,
 } from "@/features/portfolio/components/panel"
-import { PanelTitleCopy } from "@/features/portfolio/components/panel-title-copy"
 import { PanelViewAll } from "@/features/portfolio/components/panel-view-all"
 
 const ID = "blog"
@@ -23,7 +22,6 @@ export function Blog() {
         <PanelTitle>
           <a href={`#${ID}`}>Blog</a>
           <PanelTitleSup>({allPosts.length})</PanelTitleSup>
-          <PanelTitleCopy id={ID} />
         </PanelTitle>
       </PanelHeader>
 

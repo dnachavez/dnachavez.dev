@@ -6,7 +6,6 @@ import {
   PanelHeader,
   PanelTitle,
 } from "@/features/portfolio/components/panel"
-import { PanelTitleCopy } from "@/features/portfolio/components/panel-title-copy"
 import { EDUCATION } from "@/features/portfolio/data/education"
 import type { Education as EducationType } from "@/features/portfolio/types/education"
 
@@ -18,7 +17,6 @@ export function Education() {
       <PanelHeader>
         <PanelTitle>
           <a href={`#${ID}`}>Education</a>
-          <PanelTitleCopy id={ID} />
         </PanelTitle>
       </PanelHeader>
 

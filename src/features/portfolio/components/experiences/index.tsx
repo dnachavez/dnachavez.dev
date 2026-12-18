@@ -7,7 +7,6 @@ import {
   PanelTitle,
   PanelTitleSup,
 } from "@/features/portfolio/components/panel"
-import { PanelTitleCopy } from "@/features/portfolio/components/panel-title-copy"
 import { PanelViewAll } from "@/features/portfolio/components/panel-view-all"
 import { EXPERIENCES } from "@/features/portfolio/data/experiences"
 import type {
@@ -27,7 +26,6 @@ export function Experiences() {
         <PanelTitle>
           <a href={`#${ID}`}>Experience</a>
           <PanelTitleSup>({EXPERIENCES.length})</PanelTitleSup>
-          <PanelTitleCopy id={ID} />
         </PanelTitle>
       </PanelHeader>
 
