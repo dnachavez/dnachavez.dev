@@ -9,7 +9,7 @@ import { baseOpenGraph } from "@/lib/metadata"
 import { absoluteUrl } from "@/lib/utils"
 import {
   PageHeading,
-  PageHeadingDescription,
+  PageHeadingBackLink,
   PageHeadingTitle,
 } from "@/components/page-heading"
 import { PostList } from "@/features/blog/components/post-list"
@@ -98,21 +98,20 @@ export default function Page() {
       <div className="min-h-svh">
         <div className="relative z-2 bg-background pb-4">
           <PageHeading>
-            <PageHeadingTitle>{title}</PageHeadingTitle>
-            <PageHeadingDescription>{description}</PageHeadingDescription>
+            <PageHeadingBackLink href="/">Home</PageHeadingBackLink>
+            <div className="flex w-full items-center justify-between gap-4">
+              <PageHeadingTitle>{title}</PageHeadingTitle>
+              <div className="w-full max-w-64 *:data-[slot=input-group]:h-8">
+                <Suspense
+                  fallback={
+                    <div className="flex h-8 w-full rounded-lg border border-input dark:bg-input/30" />
+                  }
+                >
+                  <PostSearchInput />
+                </Suspense>
+              </div>
+            </div>
           </PageHeading>
-
-          <div className="h-3" />
-
-          <div className="px-4">
-            <Suspense
-              fallback={
-                <div className="flex h-9 w-full rounded-lg border border-input dark:bg-input/30" />
-              }
-            >
-              <PostSearchInput />
-            </Suspense>
-          </div>
 
           <Suspense fallback={<PostList posts={allPosts} />}>
             <PostListWithSearch posts={allPosts} />
