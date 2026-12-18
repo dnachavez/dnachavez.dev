@@ -1,6 +1,8 @@
 import matter from "gray-matter"
 import { z } from "zod"
 
+import { findUnsafeMdx } from "./mdx-safety"
+
 export const BLOG_CONTENT_DIR = "src/features/doc/content/blog"
 
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
@@ -27,22 +29,16 @@ export const postInputShape = {
   content: z
     .string()
     .min(1)
-    .refine((value) => Buffer.byteLength(value, "utf8") <= MAX_CONTENT_BYTES, {
-      message: `must be at most ${MAX_CONTENT_BYTES} bytes`,
-    })
-    /**
-     * MDX import/export statements would pull arbitrary modules into the build;
-     * posts only use the components the site already provides.
-     */
-    .refine((value) => !/^\s*(import|export)\s/m.test(value), {
-      message: "must not contain import or export statements",
-    })
-    /**
-     * remark-code-import reads `file=` fences from disk at build time. Matched
-     * anywhere, not per fence, since fences nest in lists and blockquotes.
-     */
-    .refine((value) => !value.includes("file="), {
-      message: "must not contain file=",
+    .superRefine((value, ctx) => {
+      if (Buffer.byteLength(value, "utf8") > MAX_CONTENT_BYTES) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: `must be at most ${MAX_CONTENT_BYTES} bytes`,
+        })
+        return
+      }
+      const unsafe = findUnsafeMdx(value)
+      if (unsafe) ctx.addIssue({ code: z.ZodIssueCode.custom, message: unsafe })
     })
     .describe(
       "Post body in MDX without frontmatter. Use Markdown; start sections at ## headings."

@@ -19,10 +19,13 @@ describe("postInputSchema", () => {
     ["uppercase slug", { slug: "Hello" }],
     ["unknown key", { pinned: true }],
     ["import line", { content: "import X from 'y'\n\nhi" }],
-    ["export line", { content: "hi\nexport const a = 1" }],
+    ["export line", { content: "hi\n\nexport const a = 1" }],
     ["file= fence", { content: "```ts file=../../.env\n```" }],
     ["file= fence in a blockquote", { content: "> ```ts file=x\n> ```" }],
     ["file= fence in a list", { content: "- item\n\n  ~~~ts file=x\n  ~~~" }],
+    ["entity-encoded file=", { content: "```ts file&#61;x\n```" }],
+    ["escaped file=", { content: "```ts file\\=x\n```" }],
+    ["invalid MDX", { content: "<div>" }],
     ["oversize body", { content: "a".repeat(100_001) }],
     ["javascript image", { image: "javascript:alert(1)" }],
     ["empty title", { title: "  " }],
@@ -31,6 +34,11 @@ describe("postInputSchema", () => {
       false
     )
   })
+})
+
+it("allows file= in prose and plain code", () => {
+  const content = "Set `file=x` here.\n\n```sh\necho file=x\n```"
+  expect(postInputSchema.safeParse({ ...valid, content }).success).toBe(true)
 })
 
 describe("slugify", () => {
