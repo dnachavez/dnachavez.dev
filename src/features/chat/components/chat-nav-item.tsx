@@ -10,8 +10,8 @@ import { Button } from "@/components/ui/button"
 import { CHAT_COPY } from "../config"
 
 /**
- * The phone's way into chat, sitting in the bottom nav beside search and the
- * menu rather than floating over the page next to it.
+ * The phone's way into chat, sitting in the bottom nav beside the
+ * menu.
  *
  * Styled off `NavMobileTrigger`, which it stands next to.
  */

@@ -27,7 +27,8 @@ A pixel-perfect dev portfolio showcasing my work as a Full Stack & AI Engineer.
 
 ### Featured
 
-- Clean & modern design
+- Minimal, all-lowercase monospace design
+- Three.js backdrop and a GitHub contribution skyline
 - Light, dark, and system themes
 - AI chat grounded in the site's own content
 - Projects, experience, testimonials, and gear
@@ -51,7 +52,7 @@ Centralized document system powered by MDX:
 
 ### Chat
 
-A chat widget, also at [/chat](https://dnachavez.dev/chat), that answers questions about my work in the first person:
+A chat page at [/chat](https://dnachavez.dev/chat) that answers questions about my work in the first person:
 
 - Answers only from what the site publishes, searched from a corpus built at `pnpm build`
 - Inline citations that link back to the page they came from

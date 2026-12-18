@@ -43,7 +43,7 @@ cp .env.example .env.local
 
 Then, update the necessary environment variables inside `.env.local`.
 
-Everything optional degrades rather than breaks: without `OPENROUTER_API_KEY` the chat widget shows a "chat is off" message, and without the `LANGFUSE_*` keys it serves the system prompt from the repo.
+Everything optional degrades rather than breaks: without `OPENROUTER_API_KEY` the chat page shows a "chat is off" message, and without the `LANGFUSE_*` keys it serves the system prompt from the repo.
 
 ### 5. Run the development server
 
