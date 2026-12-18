@@ -79,7 +79,7 @@ export function LLMCopyButton({ markdownUrl }: { markdownUrl: string }) {
   return (
     <Button
       className="relative h-7 touch-manipulation gap-1.5 border-none px-2 text-[0.8125rem] active:scale-none"
-      variant="secondary"
+      variant="ghost"
       size="sm"
       aria-busy={isCopying}
       disabled={isCopying}
@@ -193,7 +193,7 @@ export function ViewOptions({
       <DropdownMenuTrigger asChild>
         <Button
           className="relative size-8 touch-manipulation border-none active:scale-none"
-          variant="secondary"
+          variant="ghost"
           size="icon-sm"
           aria-label="View Options"
         >

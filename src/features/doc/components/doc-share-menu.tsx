@@ -27,7 +27,7 @@ export function DocShareMenu({ title, url }: { title: string; url: string }) {
       <DropdownMenuTrigger asChild>
         <Button
           className="relative size-8 touch-manipulation border-none active:scale-none"
-          variant="secondary"
+          variant="ghost"
           size="icon-sm"
         >
           <span className="absolute size-12 pointer-fine:hidden" aria-hidden />
