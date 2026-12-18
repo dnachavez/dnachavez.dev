@@ -40,6 +40,17 @@ describe("postInputSchema", () => {
   })
 })
 
+it.each([
+  ["prose", "You can import data and export a report."],
+  ["inline code", "Use `import x from 'y'` here."],
+  [
+    "a fenced code sample",
+    '```ts\nimport { z } from "zod"\nexport const a = 1\n```',
+  ],
+])("allows import and export in %s", (_, content) => {
+  expect(postInputSchema.safeParse({ ...valid, content }).success).toBe(true)
+})
+
 it("allows file= in prose and plain code", () => {
   const content = "Set `file=x` here.\n\n```sh\necho file=x\n```"
   expect(postInputSchema.safeParse({ ...valid, content }).success).toBe(true)
