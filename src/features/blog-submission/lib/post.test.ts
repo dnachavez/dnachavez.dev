@@ -1,0 +1,69 @@
+import matter from "gray-matter"
+import { describe, expect, it } from "vitest"
+
+import { manilaDate, postInputSchema, preparePost, slugify } from "./post"
+
+const valid = {
+  title: "Hello, World: Señor's post",
+  description: "A short description.",
+  content: "## Intro\n\nBody text.",
+}
+
+describe("postInputSchema", () => {
+  it("accepts a minimal post", () => {
+    expect(postInputSchema.safeParse(valid).success).toBe(true)
+  })
+
+  it.each([
+    ["path traversal slug", { slug: "../../etc" }],
+    ["uppercase slug", { slug: "Hello" }],
+    ["unknown key", { pinned: true }],
+    ["import line", { content: "import X from 'y'\n\nhi" }],
+    ["export line", { content: "hi\nexport const a = 1" }],
+    ["oversize body", { content: "a".repeat(100_001) }],
+    ["javascript image", { image: "javascript:alert(1)" }],
+    ["empty title", { title: "  " }],
+  ])("rejects %s", (_, override) => {
+    expect(postInputSchema.safeParse({ ...valid, ...override }).success).toBe(
+      false
+    )
+  })
+})
+
+describe("slugify", () => {
+  it("strips accents and punctuation", () => {
+    expect(slugify(valid.title)).toBe("hello-world-senor-s-post")
+  })
+})
+
+describe("manilaDate", () => {
+  it("uses the Manila calendar day", () => {
+    expect(manilaDate(new Date("2026-12-18T17:00:00Z"))).toBe("2026-12-19")
+  })
+})
+
+describe("preparePost", () => {
+  it("builds a file that parses back to string dates", () => {
+    const post = preparePost(valid, new Date("2026-12-18T04:00:00Z"))
+    if ("error" in post) throw new Error(post.error)
+
+    expect(post.path).toBe(
+      "src/features/doc/content/blog/hello-world-senor-s-post.mdx"
+    )
+    const parsed = matter(post.file)
+    expect(parsed.data).toEqual({
+      title: valid.title,
+      description: valid.description,
+      createdAt: "2026-12-18",
+      updatedAt: "2026-12-18",
+      new: true,
+    })
+    expect(parsed.content.trim()).toBe(valid.content)
+  })
+
+  it("errors when no slug can be derived", () => {
+    expect(preparePost({ ...valid, title: "!!!" })).toEqual({
+      error: expect.stringContaining("slug"),
+    })
+  })
+})
