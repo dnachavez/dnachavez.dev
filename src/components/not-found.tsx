@@ -1,29 +1,15 @@
 import Link from "next/link"
-import { ArrowRightIcon } from "lucide-react"
-
-import { Button } from "@/components/base/ui/button"
-import { Daikanoid } from "@/components/daikanoid"
 
 export function NotFound() {
   return (
-    <div className="grid min-h-svh place-items-center py-6">
-      <section className="max-lg:hidden">
-        <Daikanoid />
-      </section>
-
-      <section className="flex flex-col items-center gap-6 lg:hidden">
-        <h1 className="font-mono text-8xl font-medium">404</h1>
-        <Button
-          variant="outline"
-          nativeButton={false}
-          render={
-            <Link href="/">
-              Go to Home
-              <ArrowRightIcon />
-            </Link>
-          }
-        />
-      </section>
+    <div className="grid min-h-svh place-items-center px-4 font-mono text-sm">
+      <div className="flex flex-col gap-2">
+        <h1 className="font-normal text-ink">404</h1>
+        <p className="text-faint">this page doesn&apos;t exist.</p>
+        <Link href="/" className="faint-link plate w-fit">
+          <span aria-hidden>←</span> home
+        </Link>
+      </div>
     </div>
   )
 }
