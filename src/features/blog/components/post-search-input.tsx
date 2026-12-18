@@ -29,7 +29,7 @@ export function PostSearchInput() {
   }, [query])
 
   return (
-    <div className="plate flex items-center gap-2 font-mono text-sm">
+    <div className="flex items-center gap-2 border-b border-faint/40 bg-background pb-0.5 font-mono text-sm focus-within:border-ink">
       <input
         type="search"
         aria-label="Search blog"
