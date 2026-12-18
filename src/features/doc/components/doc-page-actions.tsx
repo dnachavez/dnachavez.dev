@@ -4,19 +4,14 @@
 
 import { useMemo, useRef, useState } from "react"
 import { useTiks } from "@rexa-developer/tiks/react"
-import { IconCheck, IconCopy, IconX } from "@tabler/icons-react"
-import { ChevronDownIcon } from "lucide-react"
 
 import type { CopyState } from "@/hooks/use-copy-to-clipboard"
-import { Button } from "@/components/ui/button"
-import { ButtonGroup, ButtonGroupSeparator } from "@/components/ui/button-group"
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { CopyStateIcon } from "@/components/copy-button-primitive"
 import {
   ClaudeIcon,
   CursorIcon,
@@ -77,26 +72,15 @@ export function LLMCopyButton({ markdownUrl }: { markdownUrl: string }) {
   }
 
   return (
-    <Button
-      className="relative h-7 touch-manipulation gap-1.5 border-none px-2 text-[0.8125rem] active:scale-none"
-      variant="ghost"
-      size="sm"
+    <button
+      type="button"
+      className="faint-link plate cursor-pointer font-mono text-sm"
       aria-busy={isCopying}
       disabled={isCopying}
       onClick={handleCopy}
     >
-      <span
-        className="absolute inset-x-0 h-12 pointer-fine:hidden"
-        aria-hidden
-      />
-      <CopyStateIcon
-        state={state}
-        idleIcon={<IconCopy />}
-        doneIcon={<IconCheck />}
-        errorIcon={<IconX />}
-      />
-      <span className="max-[28rem]:hidden">Copy page</span>
-    </Button>
+      {state === "done" ? "copied" : state === "error" ? "failed" : "copy page"}
+    </button>
   )
 }
 
@@ -191,15 +175,12 @@ export function ViewOptions({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button
-          className="relative size-8 touch-manipulation border-none active:scale-none"
-          variant="ghost"
-          size="icon-sm"
-          aria-label="View Options"
+        <button
+          type="button"
+          className="faint-link plate cursor-pointer font-mono text-sm"
         >
-          <span className="absolute size-12 pointer-fine:hidden" aria-hidden />
-          <ChevronDownIcon className="mt-0.5 size-4" />
-        </Button>
+          open in ↓
+        </button>
       </DropdownMenuTrigger>
 
       <DropdownMenuContent
@@ -230,10 +211,9 @@ export function LLMCopyButtonWithViewOptions({
   isComponent?: boolean
 }) {
   return (
-    <ButtonGroup>
+    <>
       <LLMCopyButton markdownUrl={markdownUrl} />
-      <ButtonGroupSeparator className="border-y-4 border-secondary dark:bg-white/20 data-vertical:my-0" />
       <ViewOptions markdownUrl={markdownUrl} isComponent={isComponent} />
-    </ButtonGroup>
+    </>
   )
 }

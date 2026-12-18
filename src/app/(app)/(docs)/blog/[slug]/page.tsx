@@ -162,7 +162,7 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
               <span aria-hidden>←</span> Blog
             </Link>
 
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-[2ch]">
               <LLMCopyButtonWithViewOptions
                 markdownUrl={`/blog/${doc.slug}.mdx`}
               />

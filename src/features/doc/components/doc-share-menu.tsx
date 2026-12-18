@@ -1,10 +1,9 @@
 "use client"
 
 import { copyText } from "@/utils/copy"
-import { EllipsisIcon, LinkIcon, ShareIcon } from "lucide-react"
+import { EllipsisIcon, LinkIcon } from "lucide-react"
 import { toast } from "sonner"
 
-import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -25,14 +24,12 @@ export function DocShareMenu({ title, url }: { title: string; url: string }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button
-          className="relative size-8 touch-manipulation border-none active:scale-none"
-          variant="ghost"
-          size="icon-sm"
+        <button
+          type="button"
+          className="faint-link plate cursor-pointer font-mono text-sm"
         >
-          <span className="absolute size-12 pointer-fine:hidden" aria-hidden />
-          <ShareIcon />
-        </Button>
+          share ↓
+        </button>
       </DropdownMenuTrigger>
 
       <DropdownMenuContent
