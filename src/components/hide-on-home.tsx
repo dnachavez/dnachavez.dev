@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation"
 
-/** The homepage swaps the plain name for the profile, avatar and all. */
+/** Only the homepage gives the header name the page h1. */
 export function HideOnHome({ children }: { children: React.ReactNode }) {
   return usePathname() === "/" ? null : children
 }

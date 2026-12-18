@@ -1,16 +1,8 @@
-import dynamic from "next/dynamic"
-import Link from "next/link"
-
 import { MAIN_NAV } from "@/config/site"
 import { HideOnHome, ShowOnHome } from "@/components/hide-on-home"
 import { NavDesktop } from "@/components/nav-desktop"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { ProfileHeader } from "@/features/portfolio/components/profile-header"
-import { USER } from "@/features/portfolio/data/user"
-
-const BrandContextMenu = dynamic(
-  () => import("@/components/brand-context-menu")
-)
 
 export function SiteHeader() {
   // Not sticky: like jarocki.me, the header sits below a tall band of open
@@ -22,14 +14,7 @@ export function SiteHeader() {
           <ProfileHeader />
         </ShowOnHome>
         <HideOnHome>
-          <BrandContextMenu>
-            <Link
-              href="/"
-              className="font-pixel text-[28px] leading-none text-ink"
-            >
-              {USER.displayName}
-            </Link>
-          </BrandContextMenu>
+          <ProfileHeader nameAs="p" />
         </HideOnHome>
 
         <div className="flex-1" />
