@@ -229,7 +229,7 @@ function Field({
   return (
     <div
       className={cn(
-        "grid grid-cols-[12ch_minmax(0,1fr)] items-baseline gap-x-[3ch] max-sm:grid-cols-[10ch_minmax(0,1fr)] max-sm:gap-x-[2ch]",
+        "grid grid-cols-[12ch_minmax(0,1fr)] items-baseline gap-x-[3ch] max-sm:grid-cols-[13ch_minmax(0,1fr)] max-sm:gap-x-[1ch]",
         className
       )}
     >
