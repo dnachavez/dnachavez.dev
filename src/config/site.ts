@@ -44,6 +44,10 @@ export const MAIN_NAV: NavItem<Route>[] = [
     title: "Testimonials",
     href: "/testimonials",
   },
+  {
+    title: "Chat",
+    href: "/chat",
+  },
 ]
 
 /**

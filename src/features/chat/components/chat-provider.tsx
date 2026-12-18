@@ -25,12 +25,8 @@ import { MAX_TURNS_PER_SESSION } from "../config"
 /**
  * Owns the one conversation on the page.
  *
- * `useChat` used to live inside the panel, which meant closing the panel
- * unmounted the hook and threw the thread away — reopening it looked like the
- * visitor had never asked anything. Hoisting it into a provider mounted in the
- * app layout makes the panel a view of the conversation rather than its owner,
- * and lets the launcher and /chat share one thread instead of quietly keeping
- * two.
+ * Mounted in the app layout rather than on /chat, so leaving the page does
+ * not unmount the hook and throw the thread away.
  */
 
 const STORAGE_KEY = "chat:messages"

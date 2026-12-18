@@ -174,9 +174,8 @@ export const CHAT_COPY = {
   name: USER.displayName,
   role: "Ask me anything",
   /**
-   * The floating launcher's own label, distinct from `name`: the header names
-   * who is answering once the panel is open, the button has to say what it is
-   * from across the page.
+   * The mobile nav item's label, distinct from `name`: it has to say what it
+   * is, not who answers.
    */
   launcher: `Chat with ${USER.firstName}`,
   subtitle: "Answers come from what's published on this site.",

@@ -13,9 +13,7 @@ import { CHAT_COPY } from "../config"
  * The phone's way into chat, sitting in the bottom nav beside search and the
  * menu rather than floating over the page next to it.
  *
- * A link rather than a trigger: `chat-launcher.tsx` explains why the panel is
- * `sm`-only and phones get the page instead. Styled off `NavMobileTrigger`,
- * which it stands next to.
+ * Styled off `NavMobileTrigger`, which it stands next to.
  */
 export function ChatNavItem() {
   const pathname = usePathname()

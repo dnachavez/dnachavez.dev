@@ -1,4 +1,3 @@
-import { FloatingActions } from "@/components/floating-actions"
 import { EmbeddingsBackdrop } from "@/components/scenes/embeddings-backdrop"
 import { SiteBottomNav } from "@/components/site-bottom-nav"
 import { SiteFooterCad } from "@/components/site-footer-cad"
@@ -12,9 +11,8 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     // - https://base-ui.com/react/overview/quick-start#portals
     // - https://base-ui.com/react/overview/quick-start#ios-26-safari
     /*
-      `ChatProvider` wraps the whole layout, not just the launcher, so the
-      launcher and the /chat page read the same conversation — and so closing the
-      panel does not unmount the thread.
+      `ChatProvider` wraps the whole layout rather than the /chat page, so the
+      thread survives navigating away and back.
     */
     <ChatProvider>
       <div className="group/layout relative isolate">
@@ -39,12 +37,6 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           /testimonials, the homepage anchors and every blog post.
         */}
         <HighlightOnArrival />
-        {/*
-          Mounted after the bottom fade so the launcher paints above it. Both
-          sit at z-50; the fade is pointer-events-none, so only stacking order
-          matters.
-        */}
-        <FloatingActions />
       </div>
     </ChatProvider>
   )

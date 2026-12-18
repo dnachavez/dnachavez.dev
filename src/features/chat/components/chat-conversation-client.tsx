@@ -19,9 +19,6 @@ import { CHAT_COPY } from "../config"
  * page's heading and description are server-rendered around it, so what a
  * crawler sees is unchanged.
  *
- * The launcher takes the same route, via the `ssr: false` import in
- * `FloatingActions`.
- *
  * Kept in its own module because `ssr: false` is not allowed in a Server
  * Component, and the page that mounts this is one.
  */
