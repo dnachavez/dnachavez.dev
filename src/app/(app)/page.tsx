@@ -18,7 +18,6 @@ import {
   InsightsSkeleton,
 } from "@/features/portfolio/components/insights"
 import { Overview } from "@/features/portfolio/components/overview"
-import { ProfileHeader } from "@/features/portfolio/components/profile-header"
 import { Projects } from "@/features/portfolio/components/projects"
 import { SocialLinks } from "@/features/portfolio/components/social-links"
 import { TechStack } from "@/features/portfolio/components/tech-stack"
@@ -42,7 +41,6 @@ export default function HomePage() {
             Opaque and raised above the backdrop (z-index 1 in globals.css),
             so the cloud never crosses the details or the GitHub skyline.
           */}
-          <ProfileHeader />
           <div className="relative z-2 bg-background pb-2">
             <Overview />
             <GitHubContributions />

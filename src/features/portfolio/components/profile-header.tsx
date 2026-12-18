@@ -8,24 +8,20 @@ import { VerifiedIcon } from "./verified-icon"
 
 export function ProfileHeader() {
   return (
-    <div
-      // Raised above the backdrop and opaque behind the name, then fading out
-      // to the right so the cloud reaches the empty part of the row.
-      className="relative z-2 flex items-center gap-5 bg-background px-4 pt-6 pb-2 md:bg-transparent md:bg-linear-to-r md:from-background md:from-60% md:to-transparent"
-    >
+    <div className="flex shrink-0 items-center gap-4">
       <AvatarLightsToggle className="group/avatar-lights-toggle flex shrink-0 rounded-full outline-none">
         <AvatarLights
-          className="size-16 ring-border ring-offset-background group-focus-visible/avatar-lights-toggle:ring-1 group-focus-visible/avatar-lights-toggle:ring-offset-2 min-[24rem]:size-16 sm:size-20"
+          className="size-14 ring-border ring-offset-background group-focus-visible/avatar-lights-toggle:ring-1 group-focus-visible/avatar-lights-toggle:ring-offset-2 min-[24rem]:size-14 sm:size-14"
           variants={USER.avatarVariants}
         />
       </AvatarLightsToggle>
 
       <div className="min-w-0">
         <div className="flex items-center gap-2">
-          <h1 className="font-pixel text-[28px] leading-none text-ink">
+          <h1 className="font-pixel text-[22px] leading-none whitespace-nowrap text-ink">
             {USER.displayName}
           </h1>
-          <VerifiedIcon className="size-4 select-none" aria-hidden />
+          <VerifiedIcon className="size-4 shrink-0 select-none" aria-hidden />
           {USER.namePronunciationUrl && (
             <PronounceMyName namePronunciationUrl={USER.namePronunciationUrl} />
           )}
