@@ -192,7 +192,7 @@ export default function RootLayout({
         <JsonLdScript data={getWebSiteJsonLd()} />
       </head>
 
-      <body>
+      <body className="lowercase [&_code]:normal-case [&_pre]:normal-case">
         <Providers>
           <NuqsAdapter>{children}</NuqsAdapter>
         </Providers>

@@ -192,7 +192,7 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
           <DocLeftCol />
 
           <DocContentCol className="relative z-2 bg-background">
-            <Prose className="prose-sm px-(--page-padding) pt-4 [--page-padding:--spacing(4)]">
+            <Prose className="prose-sm px-(--page-padding) pt-4 normal-case [--page-padding:--spacing(4)]">
               <p className="text-muted-foreground">
                 {doc.metadata.description}
               </p>
