@@ -75,7 +75,7 @@ NODE_ENV=production pnpm start
 2. In ChatGPT, open Plugins, choose "Add custom MCP server", and enter `https://dnachavez.dev/api/mcp`. Use the secret as the bearer token, or, if only "No authentication" is offered, enter `https://dnachavez.dev/api/mcp/<BLOG_SUBMISSION_MCP_PATH_TOKEN>` instead.
 3. Enable the plugin for the dot or chat that writes posts.
 
-To rotate the secret, change the env var and update the plugin. The server sets `createdAt`, `updatedAt` and `new: true`, parses the body as MDX and rejects `import`/`export` and `file=` code fences, and answers 409 if the slug is already used in any blog folder.
+To rotate the secret, change the env var and update the plugin. The server sets `createdAt`, `updatedAt` and `new: true`, parses the body as MDX and rejects `import`/`export`, `{expressions}` and `file=` code fences, and answers 409 if the slug is already used in any blog folder.
 
 ## Before pushing
 

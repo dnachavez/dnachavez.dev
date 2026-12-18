@@ -26,6 +26,10 @@ describe("postInputSchema", () => {
     ["entity-encoded file=", { content: "```ts file&#61;x\n```" }],
     ["escaped file=", { content: "```ts file\\=x\n```" }],
     ["invalid MDX", { content: "<div>" }],
+    ["flow expression", { content: "{process.env.SECRET}" }],
+    ["text expression", { content: "hi {1 + 1}" }],
+    ["attribute expression", { content: "<FramedImage src={x} />" }],
+    ["spread attribute", { content: "<FramedImage {...x} />" }],
     ["oversize body", { content: "a".repeat(100_001) }],
     ["javascript image", { image: "javascript:alert(1)" }],
     ["empty title", { title: "  " }],
@@ -70,6 +74,15 @@ describe("preparePost", () => {
       new: true,
     })
     expect(parsed.content.trim()).toBe(valid.content)
+  })
+
+  it.each([
+    ["ESM", "    export const a = 1"],
+    ["file= fence", "    ```ts file=x\n    ```"],
+  ])("rejects %s hidden behind indentation the trim removes", (_, content) => {
+    expect(preparePost({ ...valid, content })).toEqual({
+      error: expect.stringContaining("content:"),
+    })
   })
 
   it("errors when no slug can be derived", () => {

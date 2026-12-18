@@ -105,11 +105,17 @@ export function preparePost(
   }
   const body = input.content.trim()
 
+  const file = matter.stringify(`\n${body}\n`, frontmatter)
+
+  /** The schema saw the raw input; this checks the body exactly as the site will read it. */
+  const unsafe = findUnsafeMdx(matter(file).content)
+  if (unsafe) return { error: `content: ${unsafe}` }
+
   return {
     slug,
     path: `${BLOG_CONTENT_DIR}/${slug}.mdx`,
     title: input.title,
-    file: matter.stringify(`\n${body}\n`, frontmatter),
+    file,
   }
 }
 

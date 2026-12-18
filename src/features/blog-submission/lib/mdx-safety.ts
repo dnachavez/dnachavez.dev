@@ -25,6 +25,13 @@ export function findUnsafeMdx(content: string): string | null {
     if (node.type === "mdxjsEsm") {
       reason = "must not contain import or export statements"
     } else if (
+      node.type === "mdxFlowExpression" ||
+      node.type === "mdxTextExpression" ||
+      hasExpressionAttribute(node)
+    ) {
+      /** next-mdx-remote strips these today (blockJS); refuse rather than rely on it. */
+      reason = "must not contain {expressions}; escape literal braces as \\{"
+    } else if (
       node.type === "code" &&
       /** remark-code-import reads these from disk at build time. */
       /(^|\s)file=/.test((node as { meta?: string | null }).meta ?? "")
@@ -33,4 +40,20 @@ export function findUnsafeMdx(content: string): string | null {
     }
   })
   return reason
+}
+
+type MaybeJsxNode = {
+  type: string
+  attributes?: { type: string; value?: unknown }[]
+}
+
+function hasExpressionAttribute(node: MaybeJsxNode) {
+  if (node.type !== "mdxJsxFlowElement" && node.type !== "mdxJsxTextElement") {
+    return false
+  }
+  return (node.attributes ?? []).some(
+    (attribute) =>
+      attribute.type === "mdxJsxExpressionAttribute" ||
+      (typeof attribute.value === "object" && attribute.value !== null)
+  )
 }
