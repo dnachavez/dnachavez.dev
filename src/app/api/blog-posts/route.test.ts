@@ -50,6 +50,7 @@ function githubOk(existing: string[] = []) {
 beforeEach(() => {
   vi.stubEnv("BLOG_SUBMISSION_SECRET", SECRET)
   vi.stubEnv("BLOG_SUBMISSION_GITHUB_TOKEN", "github_pat_test")
+  vi.stubEnv("BLOG_SUBMISSION_GITHUB_REPO", "owner/blog-repo")
   fetchMock.mockReset()
   vi.stubGlobal("fetch", fetchMock)
   vi.spyOn(console, "error").mockImplementation(() => {})
@@ -64,6 +65,14 @@ afterEach(() => {
 describe("POST /api/blog-posts", () => {
   it("is 404 when unconfigured", async () => {
     vi.stubEnv("BLOG_SUBMISSION_GITHUB_TOKEN", "")
+    expect((await POST(request(post))).status).toBe(404)
+  })
+
+  it.each([
+    ["unset", ""],
+    ["malformed", "owner/../x/y"],
+  ])("is 404 when the repo is %s", async (_, repo) => {
+    vi.stubEnv("BLOG_SUBMISSION_GITHUB_REPO", repo)
     expect((await POST(request(post))).status).toBe(404)
   })
 
@@ -96,6 +105,12 @@ describe("POST /api/blog-posts", () => {
       slug: "new-post",
       previewPath: "/blog/new-post",
     })
+
+    expect(
+      fetchMock.mock.calls.every(([url]) =>
+        String(url).startsWith("https://api.github.com/repos/owner/blog-repo/")
+      )
+    ).toBe(true)
 
     const put = fetchMock.mock.calls.find(([, init]) => init?.method === "PUT")!
     expect(put[0]).toContain(

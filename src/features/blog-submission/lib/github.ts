@@ -1,8 +1,10 @@
 import type { PreparedPost } from "./post"
 import { BLOG_CONTENT_DIR } from "./post"
 
-const REPO_API = "https://api.github.com/repos/dnachavez/dnachavez.dev"
 const BASE_BRANCH = "main"
+
+/** `repo` is `owner/name`, validated where the config is read. */
+export type GitHubTarget = { token: string; repo: string }
 
 export type SubmitResult =
   | { status: "created"; pullRequestUrl: string; branch: string }
@@ -19,12 +21,12 @@ class GitHubError extends Error {
 }
 
 async function github(
-  token: string,
+  { token, repo }: GitHubTarget,
   step: string,
   path: string,
   init: { method?: string; body?: unknown } = {}
 ) {
-  const response = await fetch(`${REPO_API}${path}`, {
+  const response = await fetch(`https://api.github.com/repos/${repo}${path}`, {
     method: init.method ?? "GET",
     headers: {
       Accept: "application/vnd.github+json",
@@ -48,9 +50,9 @@ async function json<T>(call: Promise<{ step: string; response: Response }>) {
  * build rejects duplicate slugs across folders, so checking only the target
  * path would let a submission break the whole site.
  */
-async function existingSlugs(token: string, commitSha: string) {
+async function existingSlugs(target: GitHubTarget, commitSha: string) {
   const { step, response } = await github(
-    token,
+    target,
     "list posts",
     `/git/trees/${commitSha}:${BLOG_CONTENT_DIR}?recursive=1`
   )
@@ -76,25 +78,25 @@ async function existingSlugs(token: string, commitSha: string) {
 }
 
 export async function submitPost(
-  token: string,
+  target: GitHubTarget,
   post: PreparedPost
 ): Promise<SubmitResult> {
   const branch = `blog/${post.slug}`
 
   try {
     const ref = await json<{ object: { sha: string } }>(
-      github(token, "read main", `/git/ref/heads/${BASE_BRANCH}`)
+      github(target, "read main", `/git/ref/heads/${BASE_BRANCH}`)
     )
     const baseSha = ref.object.sha
 
-    if ((await existingSlugs(token, baseSha)).has(post.slug)) {
+    if ((await existingSlugs(target, baseSha)).has(post.slug)) {
       return {
         status: "conflict",
         reason: `a post with slug "${post.slug}" already exists`,
       }
     }
 
-    const created = await github(token, "create branch", "/git/refs", {
+    const created = await github(target, "create branch", "/git/refs", {
       method: "POST",
       body: { ref: `refs/heads/${branch}`, sha: baseSha },
     })
@@ -110,7 +112,7 @@ export async function submitPost(
     }
 
     await json(
-      github(token, "write post", `/contents/${post.path}`, {
+      github(target, "write post", `/contents/${post.path}`, {
         method: "PUT",
         body: {
           message: `feat(blog): add "${post.title}" post`,
@@ -121,7 +123,7 @@ export async function submitPost(
     )
 
     const pull = await json<{ html_url: string }>(
-      github(token, "open pull request", "/pulls", {
+      github(target, "open pull request", "/pulls", {
         method: "POST",
         body: {
           title: `feat(blog): add "${post.title}" post`,

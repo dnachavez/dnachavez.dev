@@ -36,6 +36,6 @@ export async function POST(request: Request) {
     )
   }
 
-  const outcome = await submitBlogPost(config.githubToken, parsed.data)
+  const outcome = await submitBlogPost(config.github, parsed.data)
   return Response.json(outcome.body, { status: outcome.status })
 }

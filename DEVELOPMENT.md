@@ -67,15 +67,21 @@ After building, start the application with:
 NODE_ENV=production pnpm start
 ```
 
-## Blog submission from ChatGPT
+## Blog submission endpoint
 
-`/api/mcp` is an MCP server with one tool, `submit_blog_post`. It opens a pull request that adds `src/features/doc/content/blog/<slug>.mdx`; nothing goes live until that pull request is merged. `POST /api/blog-posts` takes the same JSON body (`title`, `description`, `content`, optional `slug` and `image`) for anything that is not ChatGPT.
+`POST /api/blog-posts` opens a pull request that adds `src/features/doc/content/blog/<slug>.mdx`; nothing goes live until that pull request is merged.
 
-1. Set `BLOG_SUBMISSION_SECRET` and `BLOG_SUBMISSION_GITHUB_TOKEN` (and optionally `BLOG_SUBMISSION_MCP_PATH_TOKEN`) in Vercel (see `.env.example`) and redeploy. Both routes answer 404 until both are set.
-2. In ChatGPT, open Plugins, choose "Add custom MCP server", and enter `https://dnachavez.dev/api/mcp`. Use the secret as the bearer token, or, if only "No authentication" is offered, enter `https://dnachavez.dev/api/mcp/<BLOG_SUBMISSION_MCP_PATH_TOKEN>` instead.
-3. Enable the plugin for the dot or chat that writes posts.
+1. Set `BLOG_SUBMISSION_SECRET`, `BLOG_SUBMISSION_GITHUB_TOKEN` and `BLOG_SUBMISSION_GITHUB_REPO` (`owner/name`) in Vercel (see `.env.example`) and redeploy. The route answers 404 until all three are set.
+2. Send `Authorization: Bearer <BLOG_SUBMISSION_SECRET>` and a JSON body with `title`, `description`, `content` (MDX without frontmatter), and optional `slug` and `image`.
 
-To rotate the secret, change the env var and update the plugin. The server sets `createdAt`, `updatedAt` and `new: true`, parses the body as MDX and rejects `import`/`export`, `{expressions}` and `file=` code fences, and answers 409 if the slug is already used in any blog folder.
+```bash
+curl -X POST https://dnachavez.dev/api/blog-posts \
+  -H "Authorization: Bearer $BLOG_SUBMISSION_SECRET" \
+  -H "Content-Type: application/json" \
+  -d '{"title":"Hello","description":"One line.","content":"## Intro\n\nBody."}'
+```
+
+Responses: `201` with `pullRequestUrl`, `branch`, `slug` and `previewPath`; `400` with field issues; `401`; `409` if the slug is already used in any blog folder or its branch exists; `502` if GitHub fails. The server sets `createdAt`, `updatedAt` and `new: true`, parses the body as MDX, and rejects `import`/`export`, `{expressions}` and `file=` code fences.
 
 ## Before pushing
 

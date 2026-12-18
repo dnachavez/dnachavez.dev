@@ -1,3 +1,4 @@
+import type { GitHubTarget } from "./github"
 import { submitPost } from "./github"
 import type { PostInput } from "./post"
 import { preparePost } from "./post"
@@ -15,13 +16,13 @@ export type SubmissionOutcome =
   | { status: 400 | 409 | 502; body: { error: string } }
 
 export async function submitBlogPost(
-  githubToken: string,
+  target: GitHubTarget,
   input: PostInput
 ): Promise<SubmissionOutcome> {
   const post = preparePost(input)
   if ("error" in post) return { status: 400, body: { error: post.error } }
 
-  const result = await submitPost(githubToken, post)
+  const result = await submitPost(target, post)
 
   if (result.status === "conflict") {
     return { status: 409, body: { error: result.reason } }
