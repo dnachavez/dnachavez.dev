@@ -43,7 +43,7 @@ export function SpinningCircularText({
   return (
     <div
       className={cn(
-        "grid size-(--sc-container-size) place-items-center font-mono font-medium uppercase select-none",
+        "grid size-(--sc-container-size) place-items-center font-mono font-medium select-none",
         className
       )}
       style={

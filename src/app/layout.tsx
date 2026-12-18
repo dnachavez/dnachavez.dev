@@ -192,7 +192,7 @@ export default function RootLayout({
         <JsonLdScript data={getWebSiteJsonLd()} />
       </head>
 
-      <body className="lowercase [&_:is(button,select)]:[text-transform:inherit]">
+      <body className="lowercase [&_::placeholder]:lowercase [&_:is(button,select,input,textarea)]:[text-transform:inherit]">
         <Providers>
           <NuqsAdapter>{children}</NuqsAdapter>
         </Providers>
