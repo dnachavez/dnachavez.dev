@@ -207,7 +207,13 @@ export function IndexDisclosure({
           </span>
           <span className="index-clip text-ink">{main}</span>
           {trail && (
-            <span className="index-trail index-trail-stack text-faint">
+            <span
+              className={cn(
+                "index-trail index-trail-stack text-faint",
+                alignDetail === "lead" &&
+                  "max-sm:col-span-full max-sm:col-start-1 max-sm:pl-[2ch]"
+              )}
+            >
               <span className="plate-inline">{trail}</span>
             </span>
           )}
