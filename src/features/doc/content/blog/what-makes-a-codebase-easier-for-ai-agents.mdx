@@ -1,0 +1,64 @@
+---
+title: What makes a codebase easier for AI agents to work with
+description: >-
+  A blog post takes one file to publish. Here’s how this site moves a badge,
+  catches URL collisions, and gives a coding agent a useful error to act on.
+createdAt: "2026-12-20"
+updatedAt: "2026-12-20"
+---
+
+If I ask a coding agent to add a post to this blog and it edits yesterday’s post too, I want to know why.
+
+There’s a perfectly reasonable explanation. The latest post has a `new` badge. Yesterday’s post needs to lose it.
+
+On this site, that second edit would still be a mistake.
+
+## Give the agent one place to make the change
+
+I use agents for planning, implementation, and QA. One way I judge how easy a repo is to work in is to look at what an agent has to remember after it’s already done the obvious part of a task.
+
+Say I stored `new: true` in the frontmatter of each new post. An agent could copy the latest post, replace the title, date, and body, and end up with two perfectly valid MDX files. Both would claim to be new.
+
+I could add a reminder to `AGENTS.md` to clear the flag on the previous post. I’d still have to deal with two branches that each cleared the same old flag and added a new one.
+
+This blog already has the information it needs. [`getBlogPosts()`](https://github.com/dnachavez/dnachavez.dev/blob/74de3143ab69655745e07e1201f7b69fe5947d45/src/features/doc/data/documents.ts) finds the post with the latest `createdAt` date. It sets the badge as it copies each post.
+
+```ts
+return posts.map((post) => ({
+  ...post,
+  metadata: { ...post.metadata, new: post === newest },
+}))
+```
+
+There’s a limit to what the date tells me. If I publish twice on the same day, the first post the function encounters for that date wins the tie. If I cared about the order within a day, I’d store a timestamp.
+
+## Make the error useful on the first try
+
+Two posts can live in different folders and still have the same URL. Imagine an agent adds a post about retrying queue jobs to a repo that already has a post about HTTP retries.
+
+- `blog/http/retries.mdx`
+- `blog/queues/retries.mdx`
+
+Both resolve to `/blog/retries`. The folder tells the site what the topic is. Only the filename determines the slug.
+
+Each file looks fine in isolation. The loader sees both, so that’s where this site checks for collisions. Here’s the error from running `assertUniqueSlugs()` with those two examples.
+
+```text
+Duplicate doc slug "retries": "blog/http/retries" and "blog/queues/retries" would both resolve to the same URL. Rename one of the files.
+```
+
+That last sentence leaves a decision open. Either rename would get the build passing. Only one preserves the URL people already have.
+
+I’d rename the new file to `queue-retries.mdx` and leave the published post alone.
+
+## What I’d put in AGENTS.md
+
+That decision is worth a line in the repo instructions.
+
+> When adding a post, preserve existing public URLs. If a slug collides, rename the incoming file.
+
+I’d also point the agent to the content loader and the command that runs the check. On this site, `pnpm build` exercises the loader. Formatting both files won’t tell you they share a URL.
+
+For a quick audit of your own repo, open the last few pull requests that added the same kind of thing. Look for the unrelated file that had to change every time.
+
+If it’s a list the build could generate, I’d start there. If it’s a list of who gets access to a new feature, I’d keep that decision explicit.
