@@ -1,0 +1,76 @@
+---
+title: How I structure a task before handing it to a coding agent
+description: >-
+  Four sample orders turn a vague CSV export request into a task a coding agent
+  can check. The implementation plan supplies the next test.
+createdAt: "2026-12-21"
+updatedAt: "2026-12-21"
+---
+
+Add a CSV export to the orders table.
+
+I can think of three ways to implement that. I can export the rows on the current page, every order that matches the filters, or every order in the account.
+
+All three give me the same file if I test with a handful of orders, no filters, and one page of results.
+
+That’s the part of the task I want to sort out before a coding agent starts planning.
+
+## Pick an example where the answers differ
+
+I use coding agents for planning, implementation, and QA. When I hand off a task, I want the agent to be able to tell a reasonable implementation from the one I actually want.
+
+Take a hypothetical orders table. The account has four orders, sorted by ID.
+
+```csv
+id,status
+A,paid
+B,pending
+C,paid
+D,paid
+```
+
+Set the page size to two. Filter by `paid` and go to page two. The only row on screen is D.
+
+Now click export.
+
+- If the file contains only D, the export used the current page.
+- If it contains A, B, C, and D, the export ignored the filter.
+- If it contains A, C, and D, the export kept the filter and ignored pagination.
+
+For this feature, I want the third result. I can put that in the task without knowing anything about the table component or the API.
+
+## Give the agent a task it can check
+
+Here’s what I’d hand over for that example.
+
+```text
+Add a CSV export to the orders table.
+
+Export every order matching the active filters and sort order,
+across all pages. Keep the same account and permission checks
+as the orders list.
+
+Leave the table's pagination and the list API's default page
+size alone.
+
+Create A (paid), B (pending), C (paid) and D (paid).
+Sort by ID ascending. Filter by paid. Show two rows per page.
+Export from page two. Expect A, C, D in that order.
+Repeat from page one. Expect the same rows in the same order.
+
+Before editing, trace how the list applies filters, permissions,
+sorting and pagination. Show me which parts the export can reuse
+and where the two paths need to diverge.
+```
+
+I’d give the agent the route to the orders screen if the repo had more than one.
+
+## Leave the implementation open
+
+There’s still a hole in that task. The export could request a much larger page without changing the API default. It would pass both checks. The first account with more orders than the new limit would get a truncated file.
+
+That’s where I’d have another agent [review the plan](/blog/what-i-still-check-before-merging-ai-written-code). I’d ask it to find the first order the proposed export would miss.
+
+If the plan fetches one page of 1,000 matching orders, the answer is order 1,001. QA can generate that case. If the plan walks the pages, I’d want to know what happens when two orders have the same sort value at a page boundary.
+
+I don’t need a thousand rows in the original task. Four are enough to decide what the button means. The plan tells me which test to add next.
