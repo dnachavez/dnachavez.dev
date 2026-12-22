@@ -1,0 +1,61 @@
+---
+title: How I decide whether a feature actually needs AI
+description: >-
+  I tested a simple search against six blog posts. One query showed how easily
+  a model could get credit for a better index.
+createdAt: "2026-12-22"
+updatedAt: "2026-12-22"
+---
+
+I use AI to write all my code. I’d still ship the first version of a blog search without a model.
+
+I tried a small experiment with the six posts on this site before publishing this one. I wanted to see how hard it would be to find [yesterday’s post](/blog/how-i-structure-a-task-for-a-coding-agent) if I remembered the CSV example but forgot the title.
+
+## Start with the cheapest thing that could work
+
+I took the titles and raw MDX bodies from the repo and ran this in Node.js.
+
+```js
+function search(posts, query) {
+  const term = query.trim().toLowerCase()
+  if (!term) return []
+
+  return posts
+    .filter(({ title, body }) =>
+      [title, body].some((text) => text.toLowerCase().includes(term))
+    )
+    .map((post) => post.title)
+}
+```
+
+Searching for `csv` returned exactly one post. The right one.
+
+The title is “How I structure a task before handing it to a coding agent.” A title-only search would have returned nothing.
+
+If I’d started with title search and compared it to embeddings of the full articles, I could have credited the model for a win I got by indexing the body.
+
+## Look at what a miss actually costs
+
+I tried a few more queries. I picked these myself. They didn’t come from reader analytics.
+
+- `spreadsheet` returned nothing.
+- `idempotency` found [the post about reviewing AI-written code](/blog/what-i-still-check-before-merging-ai-written-code).
+- `tiktok` found both [my hiring story](/blog/i-failed-the-coding-test-and-still-got-hired) and [my graduation story](/blog/the-long-way-to-magna-cum-laude).
+
+I’d leave the TikTok results alone. Both articles mention it. The titles give me enough information to pick the one I meant.
+
+The empty result for `spreadsheet` is more interesting. If I’m looking for the CSV example, I’d be happy to find it. If I’m looking for help with spreadsheet formulas, that same result is noise.
+
+I could add `spreadsheet` as a keyword on yesterday’s post. That would fix my handpicked example and tell me very little about whether search got better for anyone else.
+
+## Decide what would change my mind
+
+I’d look for readers who can describe a passage but don’t know the terms I used. Say someone remembers a request that timed out even though the server had already saved the booking. They might never type `idempotency`.
+
+That’s a case where I’d try semantic search. I’d give a ranked keyword search and a semantic search the same article text. I’d test both with questions where I know which post the reader wanted. I’d keep some questions aside while tuning both versions.
+
+For each question, I’d check whether the intended post appears in the first few results. I’d also include questions the blog doesn’t answer, like how to write a spreadsheet formula. A ranking that always produces a plausible link can look great if every test question has a match.
+
+Then I’d look at the queries where the two versions disagree. How often does the model rescue a miss? How often does it bury an exact match? What does it add to response time and cost per search?
+
+For six posts, there’s one more comparison I’d make. I’d put the [blog index](/blog) in front of someone and see if they can find the article before they finish typing the question.
