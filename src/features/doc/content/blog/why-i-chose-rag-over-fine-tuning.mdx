@@ -24,7 +24,7 @@ I’d want to see the passage it read before I touched the prompt.
 
 When I build this site, a script reads the same MDX the blog renders. It splits posts at section headings and breaks long sections into smaller chunks. Each entry keeps the article URL.
 
-The model gets a short index on every request. It can use `search` to find entries and `read` to fetch the text. The index can tell it I wrote a post called “Do I need AI?” It can’t tell it what happened when I ran that query.
+The model gets a short index on every request. It tells the model it can search the blog by title and section. I leave the individual titles out of that index. The model can use `search` to find the relevant section of “Do I need AI?” and `read` to fetch the passage with the results.
 
 That gives me a few places to look when the answer is wrong.
 
