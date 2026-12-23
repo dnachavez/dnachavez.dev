@@ -1,0 +1,61 @@
+---
+title: Why I chose RAG over fine-tuning
+description: >-
+  How I’d debug a wrong answer in my portfolio chat by changing one passage, keeping the question fixed and checking what the model actually read.
+createdAt: "2026-12-23"
+updatedAt: "2026-12-23"
+---
+
+If I correct a sentence on my site, I want the answer in [my chat](/chat) to change with it.
+
+I also want to know which sentence the answer came from. I chose retrieval-augmented generation (RAG) for this job. Fine-tuning on question and answer pairs wouldn’t give me a record of which version of a post supported a particular answer.
+
+## A correct answer can still fail the test
+
+Take [yesterday’s post](/blog/does-this-feature-need-ai). I tried a few search terms against the posts on this site. Suppose someone asks which article came up when I searched for `spreadsheet`.
+
+The answer is none.
+
+The tricky part is that the post also talks about finding a CSV example. It even suggests adding `spreadsheet` as a keyword. A model could link to the right article and still tell you the search found the CSV example.
+
+I’d want to see the passage it read before I touched the prompt.
+
+## What the chat actually gets
+
+When I build this site, a script reads the same MDX the blog renders. It splits posts at section headings and breaks long sections into smaller chunks. Each entry keeps the article URL.
+
+The model gets a short index on every request. It can use `search` to find entries and `read` to fetch the text. The index can tell it I wrote a post called “Do I need AI?” It can’t tell it what happened when I ran that query.
+
+That gives me a few places to look when the answer is wrong.
+
+- Did `search` return the section with the results?
+- Did the model call `read` on that entry?
+- Did the text it got back include the line saying `spreadsheet` returned nothing?
+
+If all three checks pass, I can stop adjusting the search ranking for this failure. The model had the evidence.
+
+## Change one line and ask again
+
+I’d take the retrieved passage out of the live system and make two copies for a test. I’d change one line in the second copy. I’d also run a third case with no passage at all.
+
+| Evidence in the test                      | Answer I’d accept            |
+| ----------------------------------------- | ---------------------------- |
+| Original result                           | No posts matched.            |
+| Edited result saying the CSV post matched | The CSV post matched.        |
+| No passage, only the article title        | I can’t tell from the title. |
+
+I’d run each case in a fresh conversation with the same question and retrieval disabled. I’m supplying the evidence directly so a second search can’t pull the original result back in.
+
+If the model says nothing matched all three times, it got the first case right for a reason I can’t trust.
+
+## Where I’d consider fine-tuning
+
+Say the model consistently finds the right passage but keeps describing proposed changes as things I already shipped. I’d collect examples where that distinction matters, including cases where I actually did ship the change.
+
+I’d try a few of those examples in the prompt first. If the same mistake kept showing up across different articles, I’d consider fine-tuning and evaluate it on articles I held out.
+
+I’d still keep retrieval. And I’d be careful about which question I’m testing.
+
+What did my search for `spreadsheet` return yesterday? Nothing.
+
+What would it return if I ran the same code against the blog now? At least two posts. Yesterday’s write-up and the one you’re reading both contain the word.
