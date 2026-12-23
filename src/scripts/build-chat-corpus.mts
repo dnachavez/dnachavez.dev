@@ -622,9 +622,6 @@ function buildIndex() {
     .join(", ")
 
   const gear = [...new Set(GEAR.map((item) => item.category))].join(", ")
-  const posts = getBlogPosts()
-    .map((post) => `"${post.metadata.title}"`)
-    .join(", ")
 
   return `# What is on ${USER.displayName}'s site
 
@@ -640,7 +637,7 @@ for it and then \`read\` the entries that come back.
 - Certifications: ${certifications}. Page /#certs.
 - Testimonials from: ${people}. Page /testimonials.
 - Gear, by category: ${gear}. Page /#gear.
-- Blog posts: ${posts}. Page /blog, and each post is searchable by section.
+- Blog posts on /blog are searchable by title and section.
 - Bio, location, pronouns, contact details and profile links. Page /#hello.
 `
 }
