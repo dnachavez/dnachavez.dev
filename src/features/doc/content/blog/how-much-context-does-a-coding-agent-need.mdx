@@ -1,0 +1,73 @@
+---
+title: How much context does a coding agent actually need?
+description: >-
+  A field rename can pass every test and still break a queue. Here’s what I’d
+  give a coding agent before it changes the worker and how I’d test the rollout.
+createdAt: "2026-12-24"
+updatedAt: "2026-12-24"
+---
+
+I could give a coding agent the entire repo and it still wouldn’t know what’s sitting in the queue.
+
+Say I want to rename `userId` to `recipientId` in an email job. The producer and the worker live in the same TypeScript project. The agent updates the shared type, changes both ends and runs the tests. Everything passes.
+
+Then the new worker picks up a job the old producer scheduled yesterday. It reads `recipientId` and gets `undefined`.
+
+## What the repo can tell the agent
+
+Here’s a simplified version of the test I’d expect to stay green through the rename.
+
+```ts
+const job = makeEmailJob("u_42")
+expect(getRecipient(job)).toBe("u_42")
+```
+
+Both functions changed in the same diff. The test tells me the new producer and the new worker agree. It says nothing about yesterday’s producer.
+
+I use AI for planning, implementation and QA. I’d let the agent trace the job from the enqueue call to the worker and find out how the payload gets validated. Pasting those files into the prompt buys me very little if the agent can already read them.
+
+What I’d check myself is whether the repo describes how we deploy. A single `package.json` doesn’t tell me whether the worker and the producer roll out together.
+
+## What I’d add to the prompt
+
+For this example, assume the queue survives a deploy, jobs can be delayed or retried, and I can deploy the worker separately.
+
+```text
+Rename userId to recipientId in email jobs. Delayed jobs and
+retries must survive the deploy. We can roll out workers before
+producers. We can't drain the queue.
+
+Show me which versions can run together before changing code.
+```
+
+I’d expect a plan like this.
+
+| Producer             | Worker              | Result |
+| -------------------- | ------------------- | ------ |
+| Writes `userId`      | Reads `userId`      | Works  |
+| Writes `userId`      | Reads either field  | Works  |
+| Writes `recipientId` | Reads either field  | Works  |
+| Writes `recipientId` | Reads only `userId` | Breaks |
+
+I’d deploy the worker that accepts both shapes and wait until every old worker is gone before switching the producer.
+
+The last row is also a rollback plan gone wrong. Once the first new job lands, rolling back the producer won’t make it safe to roll back the worker.
+
+## Give the agent one old job
+
+For QA, I’d give the agent a synthetic example of the old wire format. I’d run it through the same decoder the worker uses. In this simplified example, `getRecipient` handles validation too.
+
+```ts
+const queuedYesterday: unknown = JSON.parse('{"userId":"u_42"}')
+expect(getRecipient(queuedYesterday)).toBe("u_42")
+```
+
+I wouldn’t generate that fixture with `makeEmailJob`. I want it to stay exactly the same the next time the producer changes.
+
+## When I’d go looking for more context
+
+Now suppose the agent asks when it can delete the `userId` fallback.
+
+I don’t need that answer to ship the first worker. I do need it to approve the cleanup. I’d check the longest delay, the retry policy and whether anyone can replay jobs from a dead-letter queue.
+
+If old jobs can be replayed indefinitely, waiting another week won’t help. I’d keep the reader compatible until the replay path can convert those jobs too.
