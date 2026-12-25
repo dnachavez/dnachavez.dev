@@ -6,6 +6,7 @@ import { getLLMText } from "@/features/doc/lib/get-llm-text"
 import { AWARDS } from "@/features/portfolio/data/awards"
 import { CERTIFICATIONS } from "@/features/portfolio/data/certifications"
 import { EXPERIENCES } from "@/features/portfolio/data/experiences"
+import { PRODUCTS } from "@/features/portfolio/data/products"
 import { PROJECTS } from "@/features/portfolio/data/projects"
 import { SOCIAL_LINKS } from "@/features/portfolio/data/social-links"
 import { TECH_STACK } from "@/features/portfolio/data/tech-stack"
@@ -42,6 +43,14 @@ ${EXPERIENCES.map((item) =>
       return `### ${position.title} | ${item.companyName}\n\nDuration: ${position.employmentPeriod.start} - ${position.employmentPeriod.end || "Present"}\n\nSkills: ${skills}\n\n${position.description?.trim()}`
     })
     .join("\n\n")
+).join("\n\n")}
+`
+
+const productsText = `## Products
+
+${PRODUCTS.map(
+  (item) =>
+    `### ${item.title}\n\nProduct URL: ${item.link}\n\nCategory: ${item.category}\n\nPlatform: ${item.platform}\n\nSkills: ${item.skills.join(", ")}\n\n${item.description}`
 ).join("\n\n")}
 `
 
@@ -87,6 +96,7 @@ async function getContent() {
 
 ${aboutText}
 ${experienceText}
+${productsText}
 ${projectsText}
 ${awardsText}
 ${certificationsText}

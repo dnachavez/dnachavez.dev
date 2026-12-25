@@ -10,6 +10,7 @@
 export type CorpusEntryKind =
   | "about"
   | "experience"
+  | "product"
   | "project"
   | "education"
   | "award"

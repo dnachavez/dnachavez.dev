@@ -18,9 +18,9 @@ export function SiteHeader() {
           <ProfileHeader nameAs="p" />
         </HideOnHome>
 
-        <div className="flex-1" />
-
-        <NavDesktop items={MAIN_NAV} />
+        <div className="ml-auto">
+          <NavDesktop items={MAIN_NAV} />
+        </div>
 
         <div className="flex items-center gap-1">
           <ThemeToggle />
