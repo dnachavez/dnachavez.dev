@@ -9,5 +9,7 @@ import { Nav } from "@/components/nav"
 export function NavDesktop({ items }: { items: NavItem<Route>[] }) {
   const pathname = usePathname()
 
-  return <Nav className="max-sm:hidden" items={items} activeId={pathname} />
+  return (
+    <Nav className="max-[50rem]:hidden" items={items} activeId={pathname} />
+  )
 }

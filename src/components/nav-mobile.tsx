@@ -18,7 +18,7 @@ import {
 export function NavMobile({ items }: { items: NavItem<Route>[] }) {
   const [open, setOpen] = useState(false)
 
-  const isDesktop = useMediaQuery("(min-width: 40rem)") // sm breakpoint
+  const isDesktop = useMediaQuery("(min-width: 50rem)") // Where NavDesktop fits
 
   const pathname = usePathname()
 
@@ -77,7 +77,7 @@ function NavMobileTrigger(
 ) {
   return (
     <Button
-      className="group relative flex touch-manipulation flex-col gap-1 border-none before:absolute before:-inset-x-2 before:-top-8 before:-bottom-1 active:scale-none aria-expanded:bg-transparent sm:hidden"
+      className="group relative flex touch-manipulation flex-col gap-1 border-none before:absolute before:-inset-x-2 before:-top-8 before:-bottom-1 active:scale-none aria-expanded:bg-transparent min-[50rem]:hidden"
       variant="ghost"
       size="icon-sm"
       aria-label="Toggle Menu"

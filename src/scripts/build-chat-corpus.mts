@@ -49,6 +49,7 @@ import { CERTIFICATIONS } from "@/features/portfolio/data/certifications"
 import { EDUCATION } from "@/features/portfolio/data/education"
 import { EXPERIENCES } from "@/features/portfolio/data/experiences"
 import { GEAR } from "@/features/portfolio/data/gear"
+import { PRODUCTS } from "@/features/portfolio/data/products"
 import { PROJECTS } from "@/features/portfolio/data/projects"
 import { SOCIAL_LINKS } from "@/features/portfolio/data/social-links"
 import {
@@ -188,6 +189,34 @@ function experienceEntries(): CorpusEntry[] {
       }
     })
   )
+}
+
+function productEntries(): CorpusEntry[] {
+  return PRODUCTS.map<CorpusEntry>((product) => ({
+    id: `product-${product.id}`,
+    kind: "product",
+    title: product.title,
+    url: `/products#product-${product.id}`,
+    keywords: [
+      product.title,
+      product.id,
+      product.category,
+      product.platform,
+      ...product.skills,
+      "product",
+      "app",
+      "built",
+    ],
+    text: `Product: ${product.title}
+Category: ${product.category}
+Platform: ${product.platform}
+External link: ${product.link}
+Skills: ${product.skills.join(", ")}
+
+${product.description}`,
+    question: `What is ${product.title}?`,
+    followUps: [`What did you build ${product.title} with?`],
+  }))
 }
 
 function projectEntries(): CorpusEntry[] {
@@ -496,6 +525,7 @@ async function buildCorpus(): Promise<CorpusEntry[]> {
   const entries = [
     ...aboutEntries(),
     ...experienceEntries(),
+    ...productEntries(),
     ...projectEntries(),
     ...educationEntries(),
     ...awardEntries(),
@@ -610,6 +640,7 @@ function buildIndex() {
       `${company.companyName}${company.isCurrentEmployer ? " (current)" : ""}`
   ).join(", ")
 
+  const products = PRODUCTS.map((product) => product.title).join(", ")
   const projects = PROJECTS.map((project) => project.title).join(", ")
   const schools = EDUCATION.map((entry) => entry.school).join(", ")
   const awards = AWARDS.map((award) => award.title).join(", ")
@@ -631,6 +662,7 @@ This is a contents listing, not the content. To say anything specific, \`search\
 for it and then \`read\` the entries that come back.
 
 - Employers, newest first: ${companies}. Page /experience, one entry per role.
+- Products: ${products}. Page /products.
 - Projects: ${projects}. Page /projects.
 - Education: ${schools}. Page /#education.
 - Awards: ${awards}. Page /#awards.
@@ -656,8 +688,8 @@ for it and then \`read\` the entries that come back.
  *
  * Only pathnames are listed. Fragments and query strings are checked against
  * the pathname they hang off, which covers the homepage anchors (`/#gear`), the
- * per-entry anchors on /experience and /projects, and the `?hl=` highlight
- * parameter without enumerating every id.
+ * per-entry anchors on /experience, /products and /projects, and the `?hl=`
+ * highlight parameter without enumerating every id.
  */
 function linkablePaths() {
   return [
@@ -665,6 +697,7 @@ function linkablePaths() {
     "/blog",
     "/chat",
     "/experience",
+    "/products",
     "/projects",
     "/testimonials",
     ...getBlogPosts().map((post) => `/blog/${post.slug}`),

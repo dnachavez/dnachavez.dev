@@ -31,7 +31,7 @@ A pixel-perfect dev portfolio showcasing my work as a Full Stack & AI Engineer.
 - Three.js backdrop and a GitHub contribution skyline
 - Light, dark, and system themes
 - AI chat grounded in the site's own content
-- Projects, experience, testimonials, and gear
+- Products, projects, experience, testimonials, and gear
 - vCard integration
 - SEO optimized ([JSON-LD schema](https://json-ld.org), sitemap, robots)
 - AI-ready with [/llms.txt](https://llmstxt.org)
