@@ -1,0 +1,82 @@
+---
+title: When an AI agent should just be a function
+description: >-
+  An empty page can hide a matching record on the next one. A small TypeScript
+  example shows where I’d put the loop and what I’d leave to an agent.
+createdAt: "2026-12-26"
+updatedAt: "2026-12-26"
+---
+
+I’d give an AI agent a tool called `findFailedRuns`. I wouldn’t make it call `listRuns` until it thinks it’s done.
+
+Say I’m building a chat interface for a CI dashboard. I want to ask what went wrong in the last three failed builds on `main`. The agent can read logs, compare commits and decide which test to look at next.
+
+First it has to find the failed runs.
+
+## The empty page
+
+Suppose the API reads a page of runs, filters by status and returns a cursor if there’s more to scan. Here’s what two consecutive responses might look like.
+
+```json
+[
+  { "runs": [], "nextCursor": "p2" },
+  { "runs": [{ "id": "run_42" }], "nextCursor": null }
+]
+```
+
+The first page is empty. The search isn’t finished.
+
+I could add a line to the tool description telling the agent to stop once it finds three failures or `nextCursor` is `null`. I’d still have to test whether it follows that instruction. And I’d have to send the first page back to the model so it can decide to call the same tool again with `"p2"`.
+
+What decision am I asking it to make here?
+
+## Put the stopping rule in the tool
+
+For this example, assume the API returns failed runs newest first from a stable snapshot, with no overlap between pages. I’d bind the branch and status filters when I create `fetchPage`.
+
+```ts
+type Run = { id: string }
+type Page = { runs: Run[]; nextCursor: string | null }
+
+async function findFailedRuns(
+  fetchPage: (cursor: string | null) => Promise<Page>
+) {
+  const limit = 3
+  const runs: Run[] = []
+  const seen = new Set<string>()
+  let cursor: string | null = null
+
+  for (let page = 0; page < 10; page++) {
+    const { runs: batch, nextCursor }: Page = await fetchPage(cursor)
+    runs.push(...batch)
+    if (runs.length >= limit || nextCursor === null) {
+      return { runs: runs.slice(0, limit), complete: true }
+    }
+    if (seen.has(nextCursor)) break
+    seen.add(nextCursor)
+    cursor = nextCursor
+  }
+
+  return { runs, complete: false }
+}
+```
+
+The ten-page cap is a budget I picked for the example. If a cursor repeats, I stop early so I don’t count the same batch twice.
+
+Here, `complete` means I can answer the request for the latest three failures. I don’t need to scan the entire history if I’ve already found three.
+
+An empty array with `complete: true` means I found no failed runs. An empty array with `complete: false` means I stopped early. There could still be a failure on the next page.
+
+## Test the part the model never sees
+
+I’d use the two responses above as a fixture. I’d check that the function requested `null` and then `"p2"`, in that order, and returned `run_42`.
+
+Then I’d have the fake API keep returning an empty page with a fresh cursor. I’d check that the tool stopped after ten requests and reported an incomplete search.
+
+I can run both tests without a model. I’d save a separate test for the agent. Give it the incomplete result and see if it tells me the builds are green.
+
+## Where I’d hand it back
+
+Suppose the first failed run has a test timeout. The second failed before the test runner even started. I’d want the agent to decide whether to inspect the test, compare the build environments or look for a shared dependency.
+
+If all I wanted was a list of failed builds on a dashboard, I’d call the same function from the route handler. I wouldn’t need the agent at all.
