@@ -1,0 +1,75 @@
+---
+title: What running a development agency taught me about writing software
+description: >-
+  Changing a price takes one update. Keeping yesterday’s quote intact takes a
+  design decision. Here’s how I’d scope that feature under a deadline.
+createdAt: "2026-12-27"
+updatedAt: "2026-12-27"
+---
+
+We had a potential client before we had a logo.
+
+When I [co-founded Develop Kreativity](/blog/the-long-way-to-magna-cum-laude), we were putting together the name, the pages and the portfolio while trying to land the work. We got it.
+
+Sometimes we finished entire systems in three days. Sometimes it took a week. I remember the sleepless nights as clearly as the deadlines.
+
+One lesson from running the agency still affects how I write software. When I need to cut scope, I look for work I can do later with the data I’ll still have.
+
+## The price field
+
+Say I’m building a quoting tool for a small business. This is a hypothetical example.
+
+The owner wants to edit the price of a service. I can picture the whole feature already. An input, a save button and an update query.
+
+Before I estimate it, I’d ask the owner to pull up a quote they sent yesterday.
+
+If you change the price today, what should your customer see when they reopen yesterday’s quote?
+
+If they send a PDF, I’d ask where they keep it. If they send a link, I’d want to see what happens when the customer opens it twice.
+
+## The bug is in the read
+
+Suppose a quote line stores a service ID and a quantity. The customer page runs this query.
+
+```sql
+SELECT s.name, q.quantity, s.price_cents * q.quantity AS total_cents
+FROM quote_lines q
+JOIN services s ON s.id = q.service_id
+WHERE q.quote_id = 42;
+```
+
+The owner changes the price. The save works. Nobody touches quote 42.
+
+The customer refreshes the page and gets a different total.
+
+I could spend the afternoon testing who’s allowed to edit a service and whether the form accepts negative prices. I’d still miss this.
+
+## What I’d cut to make the deadline
+
+Assume the owner wants a quote to stay fixed once it’s sent. I’d save the approved service name, unit price and quantity in `issued_quote_lines` in the same transaction that marks the quote as issued. I’d make those lines immutable. The customer page can read those values directly.
+
+```sql
+SELECT service_name, quantity, unit_price_cents * quantity AS total_cents
+FROM issued_quote_lines
+WHERE quote_id = 42;
+```
+
+I’d keep the service ID for reporting. I’d also make sure changing the catalog can’t cascade into deleting an issued line.
+
+I can leave out the price history screen. I can skip scheduling future price changes. If the owner needs to correct a quote, we can agree to issue a replacement for now.
+
+I can’t put off saving the price. If I only keep the current one, I might have no way to recover what the customer saw.
+
+## The handoff
+
+I’d give the owner two browser tabs. One has the customer’s link. The other has the price editor.
+
+Change the price. Refresh the customer’s tab. Issue a new quote for the same service.
+
+The old quote should keep the old price. The new one should pick up the change.
+
+Then I’d ask them to open a draft they started before the change and send it.
+
+Which price should that one use?
+
+I’d save the proposed price on the draft line when the owner adds the service. If the catalog price changes, I’d show the owner both prices and ask them to confirm one before sending. If I silently picked the latest price, the customer could get a total the owner never approved.
