@@ -1,0 +1,77 @@
+---
+title: Why I still care about software architecture when AI writes all my code
+description: >-
+  A blog title broke the build for my portfolio chat. Here’s the dependency
+  behind it and the regression test I’d ask a coding agent to write.
+createdAt: "2026-12-28"
+updatedAt: "2026-12-28"
+---
+
+I tried to publish [a post about retrieval](/blog/why-i-chose-rag-over-fine-tuning) and the build failed because my chat prompt was too long.
+
+I could have deleted every paragraph in that post and still had the same problem.
+
+## What a title cost
+
+My [portfolio chat](/chat) gets a short index of what’s on the site. It can search the full text when it needs more detail.
+
+The build used to put every blog title in that index. This was the interesting part of the script.
+
+```ts
+const posts = getBlogPosts()
+  .map((post) => `"${post.metadata.title}"`)
+  .join(", ")
+```
+
+That string went into the prompt even if someone just wanted to know where I went to school.
+
+The site builds the chat data before it runs `next build`. The script estimates the size of the index by dividing its length by four and rounding up. It fails the build if the estimate exceeds 450 tokens.
+
+With the retrieval post added, the site index came in at 458.
+
+That was a limit in my own code. No model had rejected a request. The site couldn’t ship a new article because the list of things the chat could talk about had gotten too long.
+
+## The shorter title bought me one post
+
+The previous post had gone through this too. [PR #44](https://github.com/dnachavez/dnachavez.dev/pull/44) started with “How I decide whether a feature actually needs AI.” It shipped as “Do I need AI?” The index came in at 449.
+
+That left one estimated token for the next title, including the quotes and separator.
+
+I could raise the limit. That would give me more room, and every chat request would still carry a growing list of titles.
+
+The change in [PR #45](https://github.com/dnachavez/dnachavez.dev/pull/45) kept the titles in the searchable entries. The index now has one line for the blog.
+
+```text
+- Blog posts on /blog are searchable by title and section.
+```
+
+The passing build for that PR estimated 372 tokens. The limit stayed at 450.
+
+There’s a tradeoff. If someone asks which posts I’ve written, the model can’t just read the list out of the prompt anymore. It needs to look them up. I’m fine paying for that lookup when someone asks about the blog.
+
+## What I’d ask the agent to prove
+
+AI writes all my code. I use it for planning and QA too. If I asked an agent to fix the failing build, the agent could give me a perfectly reasonable patch that raises the limit and leaves the dependency in place.
+
+The question I care about is whether publishing another post changes what the model gets on every request.
+
+I ran the old and current versions of `buildIndex()` in isolation with the other site data stubbed out. I started with one post, [Do I need AI?](/blog/does-this-feature-need-ai), then added the title of the article you’re reading.
+
+The old index grew by 75 characters. The current one stayed identical.
+
+I’d turn that comparison into a regression test. I’d also add a second assertion because the easiest way to pass the first one is to stop indexing the blog entirely.
+
+```text
+Given a site with one post
+When I add a second post with a unique title and rebuild
+Then the index sent on every request stays byte-for-byte identical
+And searching for the new title returns the new post’s URL
+```
+
+## Where I’d look next
+
+The same function still lists individual projects and products. I’d leave those alone for now. A short list of product names might be useful when someone asks about one by name.
+
+But if I added a page for every release of every product, I know what I’d look for in the diff.
+
+Does shipping a patch put another line in the prompt?
