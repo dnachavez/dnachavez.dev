@@ -1,0 +1,84 @@
+---
+title: When I’d version a queue payload instead of accepting both fields
+description: >-
+  A worker can handle a rename and still get a delay wrong by a factor of 1,000.
+  Here’s how I’d test an AI-generated decoder with the same number in two versions.
+createdAt: "2026-12-30"
+updatedAt: "2026-12-30"
+---
+
+I’d accept both field names for the email job in [my last post about queues](/blog/how-much-context-does-a-coding-agent-need).
+
+A reader asked whether I’d version the payload instead. My answer changes if the producer keeps the field name and changes what the value means.
+
+## A rename gives the worker a clue
+
+In the email example, `userId` and `recipientId` both identify the person who should get the message. I’d accept either name and give the rest of the worker one `recipientId`.
+
+There’s one case I wouldn’t leave to `recipientId ?? userId`.
+
+```json
+{ "userId": "u_42", "recipientId": "u_91" }
+```
+
+That expression picks a winner. I’d reject the job. If the two fields are supposed to be aliases, I don’t have enough information to decide who should get the email.
+
+## Now keep the name and change the unit
+
+Suppose a producer used to schedule retries in seconds. A new producer needs milliseconds. Both send this.
+
+```json
+{ "delay": 30 }
+```
+
+One wants the worker to wait half a minute. The other wants it to wait 30 milliseconds.
+
+Suppose an AI-generated decoder treats anything below 1,000 as seconds and everything else as milliseconds. It passes a test for 30 seconds and another for 30,000 milliseconds. Both tests expect the same wait. Neither forces the decoder to distinguish the two meanings of `30`.
+
+If I can change the field name, I’d consider `delayMs` first. The unit travels with the value. If I have to keep `delay`, I’d put a version on the message.
+
+## The tests I’d give the agent
+
+For this example, both producers send an explicit version. Version 1 uses seconds. Version 2 uses milliseconds. The worker takes a nonnegative integer in milliseconds.
+
+I’d start with the same number in both versions. These Python tests use synthetic inputs and assume `pytest` is in scope.
+
+```python
+def test_delay_units():
+    assert delay_ms({"version": 1, "delay": 30}) == 30_000
+    assert delay_ms({"version": 2, "delay": 30}) == 30
+    assert delay_ms({"version": 2, "delay": 30_000}) == 30_000
+```
+
+I’d also want the agent to show me what happens when it can’t tell.
+
+```python
+def test_ambiguous_delay():
+    with pytest.raises(ValueError):
+        delay_ms({"delay": 30})
+```
+
+The size-based guess fails on version 2 with a delay of `30`. It returns `30_000`. Here’s a decoder that passes.
+
+```python
+def delay_ms(job: dict) -> int:
+    version = job.get("version")
+    delay = job.get("delay")
+
+    if type(version) is not int or version not in (1, 2):
+        raise ValueError("missing or unsupported version")
+    if type(delay) is not int or delay < 0:
+        raise ValueError("invalid delay")
+
+    return delay * 1_000 if version == 1 else delay
+```
+
+I used `type` because `isinstance(True, int)` is true in Python. I don’t want `true` to select version 1.
+
+## What about the jobs already in the queue?
+
+If I can guarantee that only the old producer can write unversioned jobs and it always uses seconds, I’d document that rule and test it. The missing version would mean seconds. I’d change the rejection test above to expect `30_000` for that queue.
+
+If both producers already wrote unversioned jobs, adding a version today won’t fix yesterday’s messages. I’d set the ambiguous ones aside and look for a reliable record of which producer sent each one.
+
+Retrying the same JSON won’t tell me what `30` meant.
