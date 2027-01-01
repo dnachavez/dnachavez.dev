@@ -1,0 +1,76 @@
+---
+title: What I would learn first if I started programming in 2027
+description: >-
+  I’d build a bill splitter and put it online.
+  A missing cent gives a reviewer a bug to reproduce, a decision to question and a test to run.
+createdAt: "2027-01-01"
+updatedAt: "2027-01-01"
+---
+
+I’d build a bill splitter and put it online. I’d make the first thing you see a $10 bill split three ways.
+
+You could edit the amount, add a name and see what each person owes. No account. No setup. I’d put a link to the code next to the result.
+
+The first thing I’d want to learn is how to tell when the program is wrong.
+
+## Where did the last cent go?
+
+Say I ask a coding agent to split the bill equally. It works in cents and gives each person the same rounded share.
+
+```js
+function split(cents, people) {
+  return Array(people).fill(Math.round(cents / people));
+}
+```
+
+The demo shows $3.33 next to each name. That looks right until someone adds up the shares.
+
+I’d put the sum on the page, right under the bill total. Now you can see $10.00 and $9.99 at the same time.
+
+Try $10.01. The same code collects a cent too much.
+
+## Who pays the extra cent?
+
+I’d give the first person the extra cent. If there are two cents left over, the first two people each pay one more cent.
+
+That’s easy to explain for a single dinner. If the same group splits lunch every day and the app always sorts names alphabetically, I’d expect the person at the top to have a question.
+
+For this version, I’d use the order people were added. I’d show the extra cent next to the name of whoever pays it.
+
+## The link I’d put in the README
+
+I’d link straight to the change that fixes the bug. I’d want someone to be able to check out the commit that adds the failing test, run `node --test` and see this fail.
+
+```js
+const test = require("node:test");
+const assert = require("node:assert/strict");
+
+test("split the whole bill in entry order", () => {
+  assert.deepEqual(split(1000, 3), [334, 333, 333]);
+  assert.deepEqual(split(1001, 3), [334, 334, 333]);
+});
+```
+
+To try it, save the first function and the test together in `split.test.cjs`. Run `node --test split.test.cjs`. Then replace just the function with this one and run it again. I’m assuming a small bill in nonnegative whole cents and a positive integer head count.
+
+```js
+function split(cents, people) {
+  const base = Math.floor(cents / people);
+  const extra = cents % people;
+  return Array.from({ length: people }, (_, i) => base + (i < extra ? 1 : 0));
+}
+```
+
+Checking the sum alone would let a function charge the first person the entire bill. Checking the exact shares also tells the reviewer which rule I picked.
+
+## What I’d put on my portfolio
+
+My portfolio helped get my application a second look when I was in college. If I were starting today, I’d give someone a specific thing to try before they even opened GitHub.
+
+Split $10 three ways. Then add a cent and watch whose share changes.
+
+I use AI to plan, write all my code and run QA. I’d use it here too. But I’d want to be able to answer one question without opening the chat.
+
+If I sort the list by name, should that change who pays the extra cent?
+
+I’d say no. I’d calculate the shares in entry order, attach each share to a person, then sort the rows for display.
